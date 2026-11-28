@@ -37,6 +37,11 @@
     transition: background 0.2s, color 0.2s;
 }
 
+/* without javascript nothing can copy, so there is no button (firstPaint.js adds can-theme when it runs) */
+:root:not(.can-theme) .mail-copy {
+    display: none;
+}
+
 /* hover: the other way round */
 .mail-copy:hover {
     background: var(--surface);

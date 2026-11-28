@@ -22,5 +22,5 @@ mailForm.addEventListener("submit", function (e) {
 
     window.location.href = mailLink;
     // nothing opened (no mail app)? mailHint.js offers mail.html
-    if (window.watchMailOpen) window.watchMailOpen();
+    watchMailOpen();
 });

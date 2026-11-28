@@ -15,6 +15,9 @@
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#040507">
 
+    <!-- runs first, before the page is drawn: https, and the saved light / dark choice (firstPaint.js) -->
+    <script src="scripts/firstPaint.js"></script>
+
     <link rel="icon" href="favicon.ico" sizes="48x48">
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -32,8 +35,8 @@
     <!-- footer year: updates itself when JavaScript runs, otherwise the year written in the footer shows -->
     <script src="scripts/getYear.js" defer></script>
 
-    <!-- the saved light / dark choice, and the copy button -->
-    <script src="scripts/mailPage.js"></script>
+    <!-- the copy button -->
+    <script src="scripts/copy.js" defer></script>
 </head>
 
 <body>
@@ -112,8 +115,8 @@
                 </div>
 
                 <div class="mail-address">
-                    <span class="mail-address-text" id="mail-address">dias.stas@pm.me</span>
-                    <button class="mail-copy" type="button" data-copied="gekopieerd!" hidden>kopieer</button>
+                    <span class="mail-address-text">dias.stas@pm.me</span>
+                    <button class="mail-copy" type="button" data-copy="dias.stas@pm.me" data-copied="gekopieerd!" data-copy-failed="selecteer het">kopieer</button>
                 </div>
 
                 <p class="window-or">plak het in de webmail die je al gebruikt (Gmail, Outlook, Proton…), of installeer een gratis, open-source mail-app:</p>

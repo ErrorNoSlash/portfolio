@@ -176,16 +176,16 @@ The main colours, the same as the contact page:
     ├── asciiDonut.js     # spinning ascii donut that follows the mouse
     ├── scrollSnap.js     # soft snapping to the start of a screen
     ├── navOnScroll.js    # nav prompt, active pill and progress line
-    ├── copyMail.js       # copy button next to the mail address
     ├── mailComposer.js   # mail window on the contact screen
     ├── localTime.js      # my local time in the status window
-    ├── menu.js           # menu panel on phones
+    ├── popup.js          # opens and closes the menu panel on phones (the same file on all three sites)
     ├── cardSpotlight.js  # spotlight on the pass
     ├── pictureSymbols.js # possessed pictures (portrait, SlashyOS screenshot)
     ├── sitePreview.js    # live preview on the personal-website page
     ├── theme.js          # the light / dark toggle and its warning
+    ├── card.js           # the small cards: the light mode question and "nothing opened?" (shared)
+    ├── copy.js           # copy buttons, <button data-copy="..."> (shared)
     ├── mailHint.js       # offers mail.html when a mail link opens nothing
-    ├── mailPage.js       # the copy button on mail.html
     └── notFound.js       # shows the missing address on 404.html
 ```
 

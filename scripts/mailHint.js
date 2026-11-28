@@ -1,46 +1,30 @@
-/*mail links: if nothing opens after a click (no mail app set up), a small card offers mail.html,
+/*mail links: if nothing opens after a click (no mail app set up), a small card (card.js) offers mail.html,
   with the address and a few open-source mail apps. a mail app opening takes the focus away from
   the page or hides it; if neither happens within a moment, the card shows*/
 
-const mailHintText = {"head": "Opende er niets?", "body": "Misschien staat er geen mail-app ingesteld op dit toestel.", "go": "Andere manieren om te mailen", "close": "Sluiten", "page": "mail.html"};
+const mailHintText = {
+    head: "Opende er niets?",
+    body: "Misschien staat er geen mail-app ingesteld op dit toestel.",
+    go: "Andere manieren om te mailen",
+    close: "Sluiten",
+    page: "mail.html"
+};
 let mailHint = null;
 let mailHintTimer = 0;
 
-function hideMailHint() {
-    if (mailHint) mailHint.classList.remove("is-shown");
-}
-
+// the card (card.js): close it, or go to the page with other ways to mail (the suggested answer)
 function showMailHint() {
-    if (!mailHint) {
-        mailHint = document.createElement("div");
-        mailHint.className = "mail-hint";
-        mailHint.setAttribute("role", "status");
-        const head = document.createElement("strong");
-        head.textContent = mailHintText.head;
-        const body = document.createElement("span");
-        body.textContent = mailHintText.body;
-        const actions = document.createElement("div");
-        actions.className = "mail-hint-actions";
-        const go = document.createElement("a");
-        go.className = "pill mail-hint-go";
-        go.href = mailHintText.page;
-        go.textContent = mailHintText.go;
-        const close = document.createElement("button");
-        close.type = "button";
-        close.className = "pill";
-        close.textContent = mailHintText.close;
-        close.addEventListener("click", hideMailHint);
-        actions.append(close, go);
-        mailHint.append(head, body, actions);
-        document.body.append(mailHint);
-    }
-    requestAnimationFrame(function () { mailHint.classList.add("is-shown"); });
+    mailHint = mailHint || makeCard("mail", "status", mailHintText.head, mailHintText.body, [
+        cardAnswer(mailHintText.close, function () { hideCard(mailHint); }),
+        cardAnswer(mailHintText.go, mailHintText.page, true)
+    ]);
+    showCard(mailHint);
 }
 
-// call after a mail link was opened (also used by scripts that open mail themselves)
+// call after a mail link was opened (the shell and the mail window open mail themselves, so they call it too)
 function watchMailOpen() {
     clearTimeout(mailHintTimer);
-    hideMailHint();
+    hideCard(mailHint);
     function opened() {
         clearTimeout(mailHintTimer);
         window.removeEventListener("blur", opened);
@@ -54,12 +38,9 @@ function watchMailOpen() {
         if (document.hasFocus() && !document.hidden) showMailHint();
     }, 1600);
 }
-window.watchMailOpen = watchMailOpen;
 
+/* any mail link on the page */
 document.addEventListener("click", function (e) {
     const link = e.target.closest && e.target.closest('a[href^="mailto:"]');
     if (link && !e.defaultPrevented) watchMailOpen();
-});
-document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") hideMailHint();
 });
