@@ -229,7 +229,9 @@ a {
         place-items: center;
         font: 900 1.75rem var(--font-display);
         letter-spacing: -0.04em;
-        transition: background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s;
+        /* the text flips halfway through the fill instead of fading with it: fading both at once
+           makes them the same grey for a moment and the word disappears */
+        transition: background-color 0.3s, color 0s 0.15s, border-color 0.3s, box-shadow 0.3s;
     }
 
     & a.nav-logo:hover {
@@ -288,7 +290,9 @@ a {
     color: inherit;
     font: 700 0.875rem/1 var(--font-mono);
     cursor: pointer;
-    transition: background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s;
+    /* the text flips halfway through the fill instead of fading with it: fading both at once makes
+       them the same grey for a moment and the word disappears */
+    transition: background-color 0.3s, color 0s 0.15s, border-color 0.3s, box-shadow 0.3s;
 
     /* hover only where there is a mouse, so a tap beside the button does not leave it filled on a phone */
     &.is-active,
@@ -580,12 +584,14 @@ a {
             font-size: clamp(1.25rem, min(1.9vw, 3.4vh), 2.125rem);
         }
 
-        /* GO only outlined until you point at the door */
+        /* GO only outlined until you point at the door. its text keeps the light color in both states
+           instead of inheriting: inherited, it took the door's dark text while the pill was still dark
+           when the pointer left, and GO went black for a moment */
         .link-go {
             padding: 0.1875rem 1rem;
             border: var(--line-width) solid currentColor;
             background: none;
-            color: inherit;
+            color: var(--foreground);
             font-size: 1rem;
         }
 
@@ -640,7 +646,8 @@ a {
         border-bottom: none;
         border-radius: 0.75rem 0.75rem 0 0;
         background: var(--background);
-        transition: background 0.6s var(--fill-ease), color 0.6s var(--fill-ease);
+        /* the text flips halfway through the fill, so it never fades into a grey of its own */
+        transition: background 0.6s var(--fill-ease), color 0s 0.3s;
 
         & b {
             font: 700 0.9375rem var(--font-mono);
@@ -1363,7 +1370,8 @@ a {
     gap: clamp(1rem, 2.2vw, 2rem);
     padding: clamp(1rem, 2.4vh, 1.5rem) clamp(0.875rem, 2vw, 1.75rem);
     border-bottom: var(--line-width) solid var(--line-color);
-    transition: background-color 0.35s var(--fill-ease), color 0.35s var(--fill-ease);
+    /* the text flips halfway through the fill, so it never fades into a grey of its own */
+    transition: background-color 0.35s var(--fill-ease), color 0s 0.175s;
 
     /* the last row has no line under it, the row around the list draws that one */
     &:last-child {
@@ -1469,7 +1477,7 @@ a {
         color: var(--background);
         font: 900 1.25rem var(--font-display);
         white-space: nowrap;
-        transition: background-color 0.35s var(--fill-ease), color 0.35s var(--fill-ease);
+        transition: background-color 0.35s var(--fill-ease), color 0s 0.175s;
     }
 
     /* the keyboard outline sits inside the row, so the rows around it don't cover it */
@@ -2057,7 +2065,8 @@ a {
     gap: clamp(0.75rem, 1.5vw, 1.25rem);
     min-width: 0;
     padding: clamp(0.875rem, 2.4vh, 1.75rem) clamp(0.875rem, 2vw, 1.75rem);
-    transition: background 0.6s var(--fill-ease), color 0.6s var(--fill-ease);
+    /* the text flips halfway through the fill, so it never fades into a grey of its own */
+    transition: background 0.6s var(--fill-ease), color 0s 0.3s;
 
     /* lines between the tiles */
     &:nth-child(even) {
@@ -2595,7 +2604,8 @@ a {
         color: var(--foreground);
         font: 900 clamp(1rem, 1.6vw, 1.5rem) var(--font-display);
         white-space: nowrap;
-        transition: background-color var(--fill-time) var(--fill-ease), color var(--fill-time) var(--fill-ease);
+        /* GO's text flips halfway through, so it never fades into a grey of its own */
+        transition: background-color var(--fill-time) var(--fill-ease), color 0s calc(var(--fill-time) / 2);
     }
 
     /* pointed at, the circle makes the bar dark: GO goes back to filled */
@@ -2704,7 +2714,9 @@ a {
         color: var(--background);
         font: 900 1.25rem var(--font-display);
         white-space: nowrap;
-        transition: background var(--fill-time) var(--fill-ease), color var(--fill-time) var(--fill-ease);
+        /* GO's text flips halfway through, so it never fades into a grey of its own (on the doors of
+           the landing it went black on black for a moment when the pointer left) */
+        transition: background var(--fill-time) var(--fill-ease), color 0s calc(var(--fill-time) / 2);
     }
 
     &:hover .link-go,
