@@ -1323,6 +1323,208 @@ a {
     }
 }
 
+/* the page with every project (pages/projects/): it scrolls, the title a bit lower than on the landing */
+.sheet.projects-page {
+    .title.compact {
+        flex: 0 0 clamp(7rem, 19vh, 12.5rem);
+    }
+}
+
+/* the head above the list: the count, how many are shown, the filter pills on the right */
+.projects-head {
+    grid-template-columns: 6rem 1fr auto;
+}
+
+/* the filter pills: side by side, wrapping on a narrow screen (projectFilter.js) */
+.projects-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+
+    /* the number in a pill: quieter than the word */
+    .filter-count {
+        margin-left: 0.4rem;
+        font-weight: 400;
+        opacity: 0.6;
+    }
+}
+
+/* the list of projects: rows under each other */
+.project-list {
+    display: block;
+}
+
+/* one project: number, name and its lines, type and stack, a picture, GO */
+.project-row {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 14rem) 15rem auto;
+    align-items: center;
+    gap: clamp(1rem, 2.2vw, 2rem);
+    padding: clamp(1rem, 2.4vh, 1.5rem) clamp(0.875rem, 2vw, 1.75rem);
+    border-bottom: var(--line-width) solid var(--line-color);
+    transition: background-color 0.35s var(--fill-ease), color 0.35s var(--fill-ease);
+
+    /* the last row has no line under it, the row around the list draws that one */
+    &:last-child {
+        border-bottom: none;
+    }
+
+    /* filtered out */
+    &[hidden] {
+        display: none;
+    }
+
+    /* the number, small, at the top, like the link rows */
+    .project-row-number {
+        align-self: start;
+        margin-top: 0.5rem;
+        font-size: 0.75rem;
+        opacity: 0.6;
+    }
+
+    /* the name and its lines, stacked */
+    .project-row-main {
+        display: grid;
+        gap: 0.45rem;
+        min-width: 0;
+    }
+
+    /* the name: big and heavy, like everywhere on the site */
+    .project-row-name {
+        font: 900 clamp(1.5rem, 3.4vw, 3rem) / 0.95 var(--font-display);
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+        overflow-wrap: anywhere;
+    }
+
+    /* one or two lines about the project */
+    .project-row-about {
+        max-width: 38rem;
+        font-size: 0.8125rem;
+        line-height: 1.55;
+        opacity: 0.8;
+    }
+
+    /* where it lives, small and quiet */
+    .project-row-url {
+        font-size: 0.6875rem;
+        opacity: 0.55;
+    }
+
+    /* type and stack, stacked; the type's label quiet, the kind itself bold */
+    .project-row-meta {
+        display: grid;
+        gap: 0.6rem;
+        align-content: center;
+
+        & b {
+            font-weight: 700;
+        }
+    }
+
+    /* the picture: a small framed screen, tilted a little like the cards on the landing */
+    .project-row-thumb {
+        display: block;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        border: var(--line-width) solid var(--foreground);
+        border-radius: 0.5rem;
+        background: var(--surface);
+        transform: rotate(-1.5deg);
+        transition: transform 0.45s var(--fill-ease);
+
+        /* the screenshot fills the frame from the top, in black and white until pointed at */
+        & img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            filter: grayscale(1) contrast(1.05);
+            transition: filter 0.45s var(--fill-ease);
+        }
+    }
+
+    /* the homelab has no screenshot: a little terminal instead, the output lines quieter */
+    .project-row-terminal {
+        display: grid;
+        align-content: center;
+        gap: 0.15rem;
+        height: 100%;
+        padding: 0.6rem 0.75rem;
+        font: 700 0.6875rem / 1.35 var(--font-mono);
+
+        .is-dim {
+            font-weight: 400;
+            opacity: 0.65;
+        }
+    }
+
+    /* the GO button on the right, like the link rows */
+    .link-go {
+        padding: 0.25rem 1.5rem;
+        border-radius: 3.125rem;
+        background: var(--foreground);
+        color: var(--background);
+        font: 900 1.25rem var(--font-display);
+        white-space: nowrap;
+        transition: background-color 0.35s var(--fill-ease), color 0.35s var(--fill-ease);
+    }
+
+    /* the keyboard outline sits inside the row, so the rows around it don't cover it */
+    &:focus-visible {
+        outline-offset: -0.4rem;
+    }
+}
+
+/* pointing at a project (or reaching it with the keyboard): the row fills in, the picture straightens
+   and gets its colour, the chips and GO flip the other way */
+.project-row:is(:hover, :focus-visible) {
+    background: var(--foreground);
+    color: var(--background);
+
+    .project-row-thumb {
+        border-color: var(--background);
+        transform: rotate(0deg) scale(1.03);
+    }
+
+    .project-row-thumb img {
+        filter: none;
+    }
+
+    .chips span {
+        border-color: var(--background);
+    }
+
+    .link-go {
+        background: var(--background);
+        color: var(--foreground);
+    }
+}
+
+/* medium screens: type and stack move under the name, the picture keeps its own column */
+@media (max-width: 1100px) {
+    .project-row {
+        grid-template-columns: 3rem minmax(0, 1fr) 11rem auto;
+
+        .project-row-meta {
+            grid-column: 2;
+            grid-row: 2;
+        }
+
+        .project-row-thumb {
+            grid-column: 3;
+            grid-row: 1 / 3;
+        }
+
+        .link-go {
+            grid-column: 4;
+            grid-row: 1 / 3;
+        }
+    }
+}
+
 /* status bar: small facts in a row, like the bottom line of a terminal */
 .status {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -3673,6 +3875,42 @@ body.cursor-on-link {
 
 /* phones: the project cards and the project pages stack, the features and links become one column */
 @media (max-width: 760px) {
+    /* the projects page: the count cell goes, the filter moves under the line */
+    .projects-head {
+        grid-template-columns: 1fr;
+
+        .section-number {
+            display: none;
+        }
+
+        .projects-filter {
+            border-left: none;
+            border-top: var(--line-width) solid var(--line-color);
+        }
+    }
+
+    /* a project: number, name and GO on top, its lines and stack under the name, no picture */
+    .project-row {
+        grid-template-columns: 2rem minmax(0, 1fr) auto;
+        gap: 0.75rem 0.875rem;
+
+        .project-row-thumb {
+            display: none;
+        }
+
+        .project-row-meta {
+            grid-column: 2 / 4;
+        }
+
+        .link-go {
+            grid-column: 3;
+            grid-row: 1;
+            align-self: start;
+            padding: 0.2rem 0.9rem;
+            font-size: 1rem;
+        }
+    }
+
     .project-cards {
         flex: none;
         grid-template-columns: 1fr;
@@ -3988,278 +4226,5 @@ body.cursor-on-link {
 @media (max-width: 760px) {
     :root.can-theme .nav-tabs .theme-divider {
         margin-inline: 0.125rem;
-    }
-}
-
-/* ------------------------------ */
-/* PROJECTS PAGE                  */
-/* ------------------------------ */
-/* the page with every project: it scrolls, the title a bit lower than on the landing */
-.sheet.projects-page {
-    .title.compact {
-        flex: 0 0 clamp(7rem, 19vh, 12.5rem);
-    }
-}
-
-/* the head above the list: count on the left, how many are shown, the filter pills on the right */
-.projects-head {
-    grid-template-columns: 6rem 1fr auto;
-}
-
-/* the filter pills: side by side, wrapping on a narrow screen */
-.projects-filter {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.375rem;
-}
-
-/* the number in a filter pill: quieter than the word */
-.filter-count {
-    margin-left: 0.4rem;
-    font-weight: 400;
-    opacity: 0.6;
-}
-
-/* the list of projects: rows under each other */
-.project-list {
-    display: block;
-}
-
-/* one project: number, name and its lines, type and stack, a picture, GO */
-.project-row {
-    position: relative;
-    display: grid;
-    grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 14rem) 15rem auto;
-    align-items: center;
-    gap: clamp(1rem, 2.2vw, 2rem);
-    padding: clamp(1rem, 2.4vh, 1.5rem) clamp(0.875rem, 2vw, 1.75rem);
-    border-bottom: var(--line-width) solid var(--line-color);
-    transition: background-color 0.35s var(--fill-ease), color 0.35s var(--fill-ease);
-
-    /* the last row has no line under it, the row around the list draws that one */
-    &:last-child {
-        border-bottom: none;
-    }
-
-    /* filtered out */
-    &[hidden] {
-        display: none;
-    }
-}
-
-/* the project's number, small, at the top, like the link rows */
-.project-row-number {
-    align-self: start;
-    margin-top: 0.5rem;
-    font-size: 0.75rem;
-    opacity: 0.6;
-}
-
-/* the name and its lines, stacked */
-.project-row-main {
-    display: grid;
-    gap: 0.45rem;
-    min-width: 0;
-}
-
-/* the name: big and heavy, like everywhere on the site */
-.project-row-name {
-    font: 900 clamp(1.5rem, 3.4vw, 3rem) / 0.95 var(--font-display);
-    letter-spacing: -0.02em;
-    text-transform: uppercase;
-    overflow-wrap: anywhere;
-}
-
-/* one or two lines about the project */
-.project-row-about {
-    max-width: 38rem;
-    font-size: 0.8125rem;
-    line-height: 1.55;
-    opacity: 0.8;
-}
-
-/* where it lives, small and quiet */
-.project-row-url {
-    font-size: 0.6875rem;
-    opacity: 0.55;
-}
-
-/* type and stack, stacked */
-.project-row-meta {
-    display: grid;
-    gap: 0.6rem;
-    align-content: center;
-
-    /* the type: the label quiet, the kind itself bold */
-    & b {
-        font-weight: 700;
-    }
-}
-
-/* the picture: a small framed screen, tilted a little like the cards on the landing */
-.project-row-thumb {
-    display: block;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border: var(--line-width) solid var(--foreground);
-    border-radius: 0.5rem;
-    background: var(--surface);
-    transform: rotate(-1.5deg);
-    transition: transform 0.45s var(--fill-ease);
-
-    /* the screenshot fills the frame from the top, in black and white until pointed at */
-    & img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: top;
-        filter: grayscale(1) contrast(1.05);
-        transition: filter 0.45s var(--fill-ease);
-    }
-}
-
-/* the homelab has no screenshot: a little terminal instead */
-.project-row-terminal {
-    display: grid;
-    align-content: center;
-    gap: 0.15rem;
-    height: 100%;
-    padding: 0.6rem 0.75rem;
-    font: 700 0.6875rem / 1.35 var(--font-mono);
-
-    /* the output lines: quieter than the command */
-    & .is-dim {
-        font-weight: 400;
-        opacity: 0.65;
-    }
-}
-
-/* the GO button on the right, like the link rows */
-.project-row .link-go {
-    padding: 0.25rem 1.5rem;
-    border-radius: 3.125rem;
-    background: var(--foreground);
-    color: var(--background);
-    font: 900 1.25rem var(--font-display);
-    white-space: nowrap;
-    transition: background-color 0.35s var(--fill-ease), color 0.35s var(--fill-ease);
-}
-
-/* pointing at a project (or reaching it with the keyboard): the row fills in, the picture straightens
-   and gets its colour, GO flips the other way */
-.project-row:focus-visible,
-.project-row.is-pointed {
-    background: var(--foreground);
-    color: var(--background);
-
-    .project-row-thumb {
-        border-color: var(--background);
-        transform: rotate(0deg) scale(1.03);
-    }
-
-    .project-row-thumb img {
-        filter: none;
-    }
-
-    .chips span {
-        border-color: var(--background);
-    }
-
-    .link-go {
-        background: var(--background);
-        color: var(--foreground);
-    }
-}
-
-/* with a mouse, pointing does the same */
-@media (hover: hover) and (pointer: fine) {
-    .project-row:hover {
-        background: var(--foreground);
-        color: var(--background);
-
-        .project-row-thumb {
-            border-color: var(--background);
-            transform: rotate(0deg) scale(1.03);
-        }
-
-        .project-row-thumb img {
-            filter: none;
-        }
-
-        .chips span {
-            border-color: var(--background);
-        }
-
-        .link-go {
-            background: var(--background);
-            color: var(--foreground);
-        }
-    }
-}
-
-/* the keyboard outline sits inside the row, so the rows around it don't cover it */
-.project-row:focus-visible {
-    outline-offset: -0.4rem;
-}
-
-/* medium screens: no room for the picture, type and stack move under the name */
-@media (max-width: 1100px) {
-    .project-row {
-        grid-template-columns: 3rem minmax(0, 1fr) 11rem auto;
-    }
-
-    .project-row-meta {
-        grid-column: 2;
-        grid-row: 2;
-    }
-
-    .project-row-thumb {
-        grid-column: 3;
-        grid-row: 1 / 3;
-    }
-
-    .project-row .link-go {
-        grid-column: 4;
-        grid-row: 1 / 3;
-    }
-}
-
-/* phones: one column, the picture and the count cell hidden, the filter under the line */
-@media (max-width: 760px) {
-    .projects-head {
-        grid-template-columns: 1fr;
-
-        .section-number {
-            display: none;
-        }
-
-        /* the filter under the count, with a line between them */
-        .projects-filter {
-            border-left: none;
-            border-top: var(--line-width) solid var(--line-color);
-        }
-    }
-
-    .project-row {
-        grid-template-columns: 2rem minmax(0, 1fr) auto;
-        gap: 0.75rem 0.875rem;
-    }
-
-    .project-row-thumb {
-        display: none;
-    }
-
-    .project-row-meta {
-        grid-column: 2 / 4;
-    }
-
-    .project-row .link-go {
-        grid-column: 3;
-        grid-row: 1;
-        align-self: start;
-        padding: 0.2rem 0.9rem;
-        font-size: 1rem;
     }
 }

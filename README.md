@@ -27,7 +27,7 @@ The home page is one page of four full screens. You land on the intro and scroll
 | 03 | **over**      | the portrait on a pass, the story, skills, a `now.txt` note and the socials |
 | 04 | **contact**   | `ZEG HALLO`, a mail window, the address, a status window and the socials    |
 
-Plus a page per project, a 404 page and a page for visitors without JavaScript.
+Plus a page with every project, a page per project, a 404 page and a page for visitors without JavaScript.
 
 ## Projects
 
@@ -38,6 +38,8 @@ Plus a page per project, a 404 page and a page for visitors without JavaScript.
 | blog             | [blog.html](pages/projects/blog.html)                         | a markdown file turning into a page             |
 
 Every project page fits one screen: the story and numbered features on the left, a window with the project on the right, and the links as cards at the bottom.
+
+[pages/projects/](pages/projects/index.html) lists every project, also the ones without a page of their own (DS Network, homelab, the contact site): one row each with its type, stack and a small screenshot, and pills to show one kind (web, systeem, server).
 
 ## Features
 
@@ -108,7 +110,7 @@ Served with GitHub Pages on a subdomain:
 
 | to change           | edit                                                                                              |
 | ------------------- | ------------------------------------------------------------------------------------------------- |
-| a project           | its `<a class="project-card">` in the `#projecten` screen, and its page in `pages/projects/`      |
+| a project           | its `<a class="project-card">` in the `#projecten` screen, its page in `pages/projects/`, and its row in `pages/projects/index.html` |
 | the landing intro   | the `.intro` block in the `#home` screen (the typed line is `data-text` on `#typed-line`)         |
 | the story / skills  | the `.about` block in the `#over` screen                                                          |
 | the tab title       | the `tabCommands` list at the top of `scripts/tabTitle.js`                                        |
@@ -139,7 +141,7 @@ The main colours, the same as the contact page:
 ├── 404.html            # shown by GitHub Pages for a missing address (paths start at / so it works on any url)
 ├── noscript.html       # shown when JavaScript is turned off
 ├── mail.html           # for visitors without a mail app: the address and a few open-source mail apps
-├── pages/projects/     # one page per project
+├── pages/projects/     # index.html with every project, and one page per project
 ├── CNAME               # custom domain for GitHub Pages
 ├── robots.txt
 ├── sitemap.xml
@@ -154,6 +156,7 @@ The main colours, the same as the contact page:
 │   ├── slashyos-*.webp      # screenshot on the SlashyOS page and its folder
 │   ├── slashyos-blur.jpg    # tiny blurred copy, behind the screenshot on its folder
 │   ├── blog-*.webp          # screenshot of the blog home page, on its folder
+│   ├── project-*.webp       # screenshots of the other sites, on the projects page
 │   ├── favicon.svg          # tab icon (dot-matrix DS)
 │   ├── apple-touch-icon.png
 │   └── og-image.png         # link preview image (1200×630)
@@ -185,6 +188,7 @@ The main colours, the same as the contact page:
     ├── theme.js          # the light / dark toggle and its warning
     ├── card.js           # the small cards: the light mode question and "nothing opened?" (shared)
     ├── copy.js           # copy buttons, <button data-copy="..."> (shared)
+    ├── projectFilter.js  # the web / systeem / server pills on the projects page
     ├── mailHint.js       # offers mail.html when a mail link opens nothing
     └── notFound.js       # shows the missing address on 404.html
 ```
