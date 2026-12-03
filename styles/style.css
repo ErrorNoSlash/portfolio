@@ -2549,37 +2549,7 @@ a {
     }
 }
 
-/* the way to every project, in the projects screen's head: a filled box like the CTAs, with the count,
-   the words and an arrow; on hover the circle fills it the other way */
-.section-head .all-projects {
-    --clr: var(--background);
-    display: flex;
-    align-items: center;
-    gap: clamp(0.6rem, 1.2vw, 1rem);
-    padding: 0.6rem clamp(1rem, 2.4vw, 2rem);
-    background: var(--foreground);
-    color: var(--background);
-    white-space: nowrap;
-
-    /* how many there are: small, like the numbers on the link rows */
-    .all-projects-count {
-        font-size: 0.75rem;
-        opacity: 0.7;
-    }
-
-    /* the words: big and heavy, like the GO buttons */
-    .all-projects-word {
-        font: 900 clamp(1.1rem, 1.8vw, 1.6rem) / 1 var(--font-display);
-        letter-spacing: -0.01em;
-    }
-
-    /* the arrow: as big as the words (it turns to the right like every button's arrow, see .go-arrow) */
-    .all-projects-arrow {
-        font: 900 clamp(1.1rem, 1.8vw, 1.6rem) / 1 var(--font-display);
-    }
-}
-
-/* the same way to every project as a big filled bar under the project cards, so nobody misses it:
+/* the way to every project: a big filled bar under the project cards, so nobody misses it:
    how many more, the words with the other projects under them, GO
    (.row. so its fill colour wins over the shared one of the link rows) */
 .row.all-projects-bar {
@@ -2637,7 +2607,7 @@ a {
 
 /* the hover fill of the link rows and the icon buttons: a circle grows from the middle behind them,
    and their text turns the other color */
-:is(.link-row, .icon-link, .all-projects, .all-projects-bar) {
+:is(.link-row, .icon-link, .all-projects-bar) {
     --clr: var(--foreground);
     position: relative;
     overflow: hidden;
@@ -2670,8 +2640,8 @@ a {
     }
 }
 
-/* the all projects box and bar are filled already: the circle fills them the other way */
-:is(.section-head .all-projects, .all-projects-bar):is(:hover, :focus-visible) {
+/* the all projects bar is filled already: the circle fills it the other way */
+.all-projects-bar:is(:hover, :focus-visible) {
     color: var(--foreground);
 
     &::after {
@@ -3941,13 +3911,6 @@ body.cursor-on-link {
 
         .section-caption {
             display: none;
-        }
-
-        /* the way to every project stays: a full-width bar under the number and the prompt */
-        .all-projects {
-            grid-column: 1 / -1;
-            justify-content: space-between;
-            border-top: var(--line-width) solid var(--line-color);
         }
     }
 
