@@ -2579,9 +2579,65 @@ a {
     }
 }
 
+/* the same way to every project as a big filled bar under the project cards, so nobody misses it:
+   how many more, the words with the other projects under them, GO
+   (.row. so its fill colour wins over the shared one of the link rows) */
+.row.all-projects-bar {
+    --clr: var(--background);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(0.875rem, 2vw, 2rem);
+    padding: clamp(0.75rem, 2vh, 1.25rem) clamp(0.875rem, 2vw, 1.75rem);
+    background: var(--foreground);
+    color: var(--background);
+
+    /* how many more there are: big, in the display face, a little quieter than the words */
+    .all-projects-bar-count {
+        font: 900 clamp(1.25rem, 2.4vw, 2.25rem) / 1 var(--font-display);
+        opacity: 0.55;
+    }
+
+    /* the words and the line under them */
+    .all-projects-bar-text {
+        display: grid;
+        gap: 0.3rem;
+        min-width: 0;
+    }
+
+    /* the words: as big as the project names */
+    .all-projects-bar-word {
+        font: 900 clamp(1.6rem, 4vw, 3.5rem) / 0.95 var(--font-display);
+        letter-spacing: -0.02em;
+    }
+
+    /* which projects are behind it: small and quiet */
+    .all-projects-bar-more {
+        font-size: 0.75rem;
+        opacity: 0.7;
+    }
+
+    /* GO: the other way round from the bar, like on the link rows */
+    .link-go {
+        padding: 0.25rem 1.5rem;
+        border-radius: 3.125rem;
+        background: var(--background);
+        color: var(--foreground);
+        font: 900 clamp(1rem, 1.6vw, 1.5rem) var(--font-display);
+        white-space: nowrap;
+        transition: background-color var(--fill-time) var(--fill-ease), color var(--fill-time) var(--fill-ease);
+    }
+
+    /* pointed at, the circle makes the bar dark: GO goes back to filled */
+    &:is(:hover, :focus-visible) .link-go {
+        background: var(--foreground);
+        color: var(--background);
+    }
+}
+
 /* the hover fill of the link rows and the icon buttons: a circle grows from the middle behind them,
    and their text turns the other color */
-:is(.link-row, .icon-link, .all-projects) {
+:is(.link-row, .icon-link, .all-projects, .all-projects-bar) {
     --clr: var(--foreground);
     position: relative;
     overflow: hidden;
@@ -2614,8 +2670,8 @@ a {
     }
 }
 
-/* the all projects box is filled already: the circle fills it the other way, its arrow flies off */
-.section-head .all-projects:is(:hover, :focus-visible) {
+/* the all projects box and bar are filled already: the circle fills them the other way */
+:is(.section-head .all-projects, .all-projects-bar):is(:hover, :focus-visible) {
     color: var(--foreground);
 
     &::after {
