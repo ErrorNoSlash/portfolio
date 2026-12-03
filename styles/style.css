@@ -2573,7 +2573,7 @@ a {
         letter-spacing: -0.01em;
     }
 
-    /* the arrow: as big as the words (it flies off like every button's arrow, see .go-arrow) */
+    /* the arrow: as big as the words (it turns to the right like every button's arrow, see .go-arrow) */
     .all-projects-arrow {
         font: 900 clamp(1.1rem, 1.8vw, 1.6rem) / 1 var(--font-display);
     }
@@ -2624,7 +2624,7 @@ a {
 }
 
 /* the arrow in a button or link card (GO ↗, open mail ↗, verstuur ↗): when its link or button is
-   pointed at, it flies a little up and to the right, the way it points */
+   pointed at, it turns to point straight to the right and moves a little that way, a clear "go" */
 .go-arrow {
     display: inline-block;
     transition: transform var(--fill-time) var(--fill-ease);
@@ -2632,7 +2632,7 @@ a {
 
 /* pointing at the link or button it sits in (or reaching it with the keyboard) */
 :is(a, button):is(:hover, :focus-visible) .go-arrow {
-    transform: translate(0.15em, -0.15em);
+    transform: translateX(0.15em) rotate(45deg);
 }
 
 /* one link: number, name, address and the GO button (the page scrolls, so rows keep their own height) */
