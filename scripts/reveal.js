@@ -8,6 +8,7 @@ const revealTargets = [
     ".status-item",
     ".intro > *",
     ".project-card",
+    ".project-row",
     ".badge",
     ".about-text > *",
     ".skill",
