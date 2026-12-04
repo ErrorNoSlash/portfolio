@@ -118,7 +118,7 @@ Served with GitHub Pages on a subdomain:
 | the hover speed     | `--fill-time` at the top of `styles/style.css`                                                    |
 | the profile picture | replace `images/pfp-480.webp` and `images/pfp-1020.webp` (the same picture, 480 and 1020 px wide) |
 | the link preview    | the Open Graph tags in every page, and `assets/og-image.svg` → `images/og-image.png`              |
-| the colours         | the CSS variables at the top of `styles/style.css`                                                |
+| colours and lines   | the CSS variables at the top of `styles/style.css`                                                |
 
 The main colours, the same as the contact page:
 
@@ -197,7 +197,7 @@ The main colours, the same as the contact page:
 
 ## Credits
 
-Icons are from [Phosphor Icons](https://phosphoricons.com). Fonts: [Outfit](https://github.com/Outfitio/Outfit-Fonts) and [Space Mono](https://github.com/googlefonts/spacemono), both SIL Open Font License 1.1 (licences in `fonts/`).
+Icons are from [Phosphor Icons](https://phosphoricons.com); the social icons on the home page are drawn once at the top of `index.html` and reused with `<use>`. Fonts: [Outfit](https://github.com/Outfitio/Outfit-Fonts) and [Space Mono](https://github.com/googlefonts/spacemono), both SIL Open Font License 1.1 (licences in `fonts/`).
 
 ---
 

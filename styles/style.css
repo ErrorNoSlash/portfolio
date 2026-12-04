@@ -51,8 +51,6 @@
 /* COLORS (same palette as contact.errornoslash.be) */
 :root {
     --black: #040507;
-    --grey: #AEB5B8;
-    --border: #525252;
 
     /* dark theme (default) */
     --background: var(--black);
@@ -70,6 +68,12 @@
     --fill-ease: cubic-bezier(0.65, 0, 0.35, 1);
 
     --line-width: 0.0625rem;
+    /* the thin line between rows and around cells */
+    --line: var(--line-width) solid var(--line-color);
+    /* the round ends of pills and buttons */
+    --pill-radius: 3.125rem;
+    /* motion: quick at the start, a soft landing */
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
     --nav-height: 3.625rem;
     --page-gap: clamp(0.5rem, 2vw, 1.5rem);
     --font-display: "Outfit", "Arial Black", Arial, sans-serif;
@@ -161,14 +165,14 @@ a {
     display: flex;
     flex-direction: column;
     min-width: 0;
-    border: var(--line-width) solid var(--line-color);
+    border: var(--line);
 }
 
 /* one bordered row of the sheet */
 .row {
     flex: none;
     display: grid;
-    border-bottom: var(--line-width) solid var(--line-color);
+    border-bottom: var(--line);
 
     &:last-child {
         border-bottom: none;
@@ -177,7 +181,7 @@ a {
 
 /* rows made of columns get a line between them */
 :is(.nav, .section-head, .status)>*+* {
-    border-left: var(--line-width) solid var(--line-color);
+    border-left: var(--line);
 }
 
 /* one box inside a row */
@@ -280,7 +284,7 @@ a {
 /* rounded button used in the nav and the panels */
 .pill {
     border: var(--line-width) solid var(--foreground);
-    border-radius: 3.125rem;
+    border-radius: var(--pill-radius);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -415,7 +419,7 @@ a {
     grid-template-rows: minmax(0, 1fr);
 
     &>*+* {
-        border-left: var(--line-width) solid var(--line-color);
+        border-left: var(--line);
     }
 
     /* small lowercase label above the typed line, like on the name card */
@@ -555,12 +559,12 @@ a {
         grid-template-rows: auto 1fr;
         align-items: end;
         min-height: clamp(6.5rem, 15vh, 10rem);
-        border: var(--line-width) solid var(--line-color);
+        border: var(--line);
         border-radius: 1rem;
         transition: color var(--fill-time) var(--fill-ease), transform 0.2s, box-shadow 0.2s, border-color 0.2s;
 
         &:last-child {
-            border-bottom: var(--line-width) solid var(--line-color);
+            border-bottom: var(--line);
         }
 
         /* the shadow is grey, not the text color: the card fills with the text color, so a shadow
@@ -623,7 +627,7 @@ a {
     flex-direction: column;
     min-width: 0;
     min-height: 0;
-    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: transform 0.3s var(--ease-out);
     /* drawn once on its own layer, so lifting it on hover is only a move */
     will-change: transform;
 
@@ -682,7 +686,7 @@ a {
             border: 0.125rem solid var(--foreground);
             border-radius: 0.5rem 0.5rem 0 0;
             background: var(--card-background);
-            transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            transition: transform 0.3s var(--ease-out);
         }
     }
 
@@ -722,7 +726,7 @@ a {
     .link-go {
         flex: none;
         padding: 0.25rem 1.25rem;
-        border-radius: 3.125rem;
+        border-radius: var(--pill-radius);
         background: var(--background);
         color: var(--foreground);
         font: 900 1.125rem var(--font-display);
@@ -781,7 +785,7 @@ a {
     position: absolute;
     inset: 0;
     display: block;
-    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: transform 0.6s var(--ease-out);
     will-change: transform;
 }
 
@@ -803,7 +807,7 @@ a {
         align-items: center;
         gap: 1rem;
         padding: 0.5rem 1rem;
-        border-bottom: var(--line-width) solid var(--line-color);
+        border-bottom: var(--line);
         background: var(--background);
         font: 800 0.9375rem / 1.2 var(--font-display);
 
@@ -839,7 +843,7 @@ a {
 /* the big word, like the title of the site: letters spread over the width, two sliced echoes on top */
 .thumb-site-title {
     padding: 1rem 1rem 0.75rem;
-    border-bottom: var(--line-width) solid var(--line-color);
+    border-bottom: var(--line);
 
     &>* {
         display: flex;
@@ -866,7 +870,7 @@ a {
     /* every letter jumps up a moment after the one before it when you point at the folder */
     & span span,
     & b span {
-        transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        transition: transform 0.4s var(--ease-out);
         transition-delay: calc(var(--letter) * 40ms);
     }
 }
@@ -940,7 +944,7 @@ a {
         display: block;
         width: min(100cqw, 100cqh * 1600 / 1066);
         height: auto;
-        border: var(--line-width) solid var(--line-color);
+        border: var(--line);
         border-radius: 0.5rem;
     }
 
@@ -1003,7 +1007,7 @@ a {
     grid-template-rows: minmax(0, 1fr);
 
     &>*+* {
-        border-left: var(--line-width) solid var(--line-color);
+        border-left: var(--line);
     }
 }
 
@@ -1022,7 +1026,7 @@ a {
     align-items: flex-start;
     gap: 0.75rem;
     padding: clamp(0.875rem, 2.5vh, 1.75rem) clamp(0.875rem, 2vw, 1.75rem);
-    border-bottom: var(--line-width) solid var(--line-color);
+    border-bottom: var(--line);
 
     & p {
         margin: 0;
@@ -1055,7 +1059,7 @@ a {
 .project-stats {
     flex: none;
     display: grid;
-    border-bottom: var(--line-width) solid var(--line-color);
+    border-bottom: var(--line);
 }
 
 /* the features: a list of tiles in two columns that share the height that is left */
@@ -1067,7 +1071,7 @@ a {
 
     .project-features-head {
         padding: 0.625rem clamp(0.875rem, 2vw, 1.75rem);
-        border-bottom: var(--line-width) solid var(--line-color);
+        border-bottom: var(--line);
     }
 }
 
@@ -1092,11 +1096,11 @@ a {
 
         /* a line between the rows and between the two columns */
         &:nth-child(n + 3) {
-            border-top: var(--line-width) solid var(--line-color);
+            border-top: var(--line);
         }
 
         &:nth-child(even) {
-            border-left: var(--line-width) solid var(--line-color);
+            border-left: var(--line);
         }
 
         /* the last one alone on its row takes both columns */
@@ -1287,7 +1291,7 @@ a {
         padding: 0.875rem 1.25rem;
         background: var(--foreground);
         color: var(--background);
-        animation: rise 0.6s 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        animation: rise 0.6s 1.2s var(--ease-out) both;
 
         .chips li {
             border-color: var(--background);
@@ -1369,7 +1373,7 @@ a {
     align-items: center;
     gap: clamp(1rem, 2.2vw, 2rem);
     padding: clamp(1rem, 2.4vh, 1.5rem) clamp(0.875rem, 2vw, 1.75rem);
-    border-bottom: var(--line-width) solid var(--line-color);
+    border-bottom: var(--line);
     /* the text flips halfway through the fill, so it never fades into a grey of its own */
     transition: background-color 0.35s var(--fill-ease), color 0s 0.175s;
 
@@ -1472,7 +1476,7 @@ a {
     /* the GO button on the right, like the link rows */
     .link-go {
         padding: 0.25rem 1.5rem;
-        border-radius: 3.125rem;
+        border-radius: var(--pill-radius);
         background: var(--foreground);
         color: var(--background);
         font: 900 1.25rem var(--font-display);
@@ -1564,7 +1568,7 @@ a {
 
     /* the last row keeps its line, so the next screen starts with one */
     &>.row:last-child {
-        border-bottom: var(--line-width) solid var(--line-color);
+        border-bottom: var(--line);
     }
 
     /* except the footer at the very end of the page, the sheet's own border closes it */
@@ -1636,7 +1640,7 @@ a {
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
 
     &>*+* {
-        border-left: var(--line-width) solid var(--line-color);
+        border-left: var(--line);
     }
 }
 
@@ -1822,7 +1826,7 @@ a {
     left: 50%;
     width: 5.5rem;
     height: 1.5rem;
-    border: var(--line-width) solid var(--line-color);
+    border: var(--line);
     background: color-mix(in srgb, var(--card-background) 75%, transparent);
     transform: translateX(-50%) rotate(-4deg);
 }
@@ -1963,7 +1967,7 @@ a {
 
     .about-lead:hover mark::after,
     .about-lead.is-revealed mark::after {
-        animation: underline 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        animation: underline 0.45s var(--ease-out) both;
     }
 
     .about-lead.is-revealed mark::after {
@@ -1995,7 +1999,7 @@ a {
         gap: 0.375rem;
         min-width: 0;
         padding-top: 0.625rem;
-        border-top: var(--line-width) solid var(--line-color);
+        border-top: var(--line);
         font: 400 clamp(0.9375rem, min(1.15vw, 2vh), 1.125rem) / 1.2 var(--font-display);
 
         & b {
@@ -2016,7 +2020,7 @@ a {
     flex-direction: column;
     gap: 0.875rem;
     padding: clamp(0.875rem, 2.5vh, 1.75rem) clamp(0.875rem, 2vw, 1.75rem);
-    border-top: var(--line-width) solid var(--line-color);
+    border-top: var(--line);
 }
 
 /* the list of skill stickers: they wrap onto a new line when there is no room */
@@ -2031,7 +2035,7 @@ a {
     .skill {
         padding: 0.3125rem 1rem 0.375rem;
         border: var(--line-width) solid var(--foreground);
-        border-radius: 3.125rem;
+        border-radius: var(--pill-radius);
         background: var(--background);
         font: 700 clamp(1rem, min(1.4vw, 2.6vh), 1.5rem) / 1.1 var(--font-display);
         letter-spacing: -0.02em;
@@ -2054,7 +2058,7 @@ a {
 .social-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-top: var(--line-width) solid var(--line-color);
+    border-top: var(--line);
 }
 
 /* one social tile: icon, name with address, and the arrow */
@@ -2070,11 +2074,11 @@ a {
 
     /* lines between the tiles */
     &:nth-child(even) {
-        border-left: var(--line-width) solid var(--line-color);
+        border-left: var(--line);
     }
 
     &:nth-child(n + 3) {
-        border-top: var(--line-width) solid var(--line-color);
+        border-top: var(--line);
     }
 
     & svg {
@@ -2129,7 +2133,7 @@ a {
     grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
 
     &>*+* {
-        border-left: var(--line-width) solid var(--line-color);
+        border-left: var(--line);
     }
 }
 
@@ -2189,7 +2193,7 @@ a {
         cursor: text;
 
         & + .compose-field {
-            border-top: var(--line-width) solid var(--line-color);
+            border-top: var(--line);
         }
 
         /* the field you are typing in gets a thick line on its left */
@@ -2272,7 +2276,7 @@ a {
         flex: none;
         padding: 0.5rem 1.5rem;
         border: 0.125rem solid var(--foreground);
-        border-radius: 3.125rem;
+        border-radius: var(--pill-radius);
         background: var(--foreground);
         color: var(--background);
         box-shadow: 0.25rem 0.25rem 0 var(--line-color);
@@ -2300,7 +2304,7 @@ a {
     width: 4.5rem;
     aspect-ratio: 4 / 5;
     border: 0.25rem dotted var(--background);
-    outline: var(--line-width) solid var(--line-color);
+    outline: var(--line);
     background: var(--card-background);
     color: var(--foreground);
     transform: rotate(6deg);
@@ -2363,7 +2367,7 @@ a {
     flex-direction: column;
     gap: 0.75rem;
     padding: clamp(1rem, 3vh, 2rem) clamp(0.875rem, 2vw, 1.75rem);
-    border-top: var(--line-width) solid var(--line-color);
+    border-top: var(--line);
     font-size: 0.875rem;
 
     & p {
@@ -2427,8 +2431,8 @@ a {
     .day-track {
         position: relative;
         height: 0.375rem;
-        border: var(--line-width) solid var(--line-color);
-        border-radius: 3.125rem;
+        border: var(--line);
+        border-radius: var(--pill-radius);
         /* a tick where every part of the day starts */
         background: linear-gradient(90deg, transparent calc(25% - 0.5px), var(--line-color) 0 calc(25% + 0.5px), transparent 0 calc(50% - 0.5px), var(--line-color) 0 calc(50% + 0.5px), transparent 0 calc(75% - 0.5px), var(--line-color) 0 calc(75% + 0.5px), transparent 0);
     }
@@ -2599,7 +2603,7 @@ a {
     /* GO: the other way round from the bar, like on the link rows */
     .link-go {
         padding: 0.25rem 1.5rem;
-        border-radius: 3.125rem;
+        border-radius: var(--pill-radius);
         background: var(--background);
         color: var(--foreground);
         font: 900 clamp(1rem, 1.6vw, 1.5rem) var(--font-display);
@@ -2679,7 +2683,7 @@ a {
     align-items: center;
     gap: clamp(0.625rem, 2vw, 1.5rem);
     padding: clamp(0.75rem, 2vh, 1.25rem) clamp(0.875rem, 2vw, 1.75rem);
-    border-bottom: var(--line-width) solid var(--line-color);
+    border-bottom: var(--line);
 
     &:last-child {
         border-bottom: none;
@@ -2709,7 +2713,7 @@ a {
     .link-go {
         justify-self: end;
         padding: 0.25rem 1.5rem;
-        border-radius: 3.125rem;
+        border-radius: var(--pill-radius);
         background: var(--foreground);
         color: var(--background);
         font: 900 1.25rem var(--font-display);
@@ -2750,7 +2754,7 @@ a {
     :is(li, span) {
         padding: 0.125rem 0.75rem 0.1875rem;
         border: var(--line-width) solid var(--foreground);
-        border-radius: 3.125rem;
+        border-radius: var(--pill-radius);
         font-size: 0.8125rem;
         font-weight: 700;
     }
@@ -2763,7 +2767,7 @@ a {
     height: 4.25rem;
 
     & + & {
-        border-left: var(--line-width) solid var(--line-color);
+        border-left: var(--line);
     }
 
     & svg {
@@ -2816,7 +2820,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
     background: var(--background);
     border: var(--line-width) solid var(--foreground);
     border-radius: 1.625rem;
-    animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: rise 0.45s var(--ease-out);
 
     &[hidden] {
         display: none;
@@ -2828,7 +2832,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
         align-items: center;
         gap: 0.75rem;
         padding: 0.625rem 0.75rem 0.625rem 1.125rem;
-        border-bottom: var(--line-width) solid var(--line-color);
+        border-bottom: var(--line);
         font-weight: 700;
         white-space: nowrap;
     }
@@ -2842,7 +2846,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
     }
 
     .panel-body {
-        border-bottom: var(--line-width) solid var(--line-color);
+        border-bottom: var(--line);
     }
 
     .panel-icons {
@@ -2859,7 +2863,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
         padding: 0.375rem 1rem;
         background: var(--foreground);
         color: var(--background);
-        border-radius: 3.125rem;
+        border-radius: var(--pill-radius);
         font-size: 0.8125rem;
         text-align: center;
     }
@@ -2885,7 +2889,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
         display: grid;
         place-items: center;
         padding: 1rem;
-        border: var(--line-width) solid var(--line-color);
+        border: var(--line);
     }
 
     .preloader-box {
@@ -2902,14 +2906,14 @@ body.popup-open .sheet :is(*, *::before, *::after) {
         height: 1.375rem;
         padding: 0.1875rem;
         border: var(--line-width) solid var(--foreground);
-        border-radius: 3.125rem;
+        border-radius: var(--pill-radius);
     }
 
     .preloader-fill {
         display: block;
         width: 0;
         height: 100%;
-        border-radius: 3.125rem;
+        border-radius: var(--pill-radius);
         background: var(--foreground);
     }
 
@@ -2992,7 +2996,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
         justify-content: center;
         gap: 2.5rem;
         padding: 1rem;
-        border: var(--line-width) solid var(--line-color);
+        border: var(--line);
     }
 
     .rotate-notice-icon {
@@ -3127,7 +3131,7 @@ body.cursor-on-link {
 
 /* title letters rise in one after the other (title.js sets --i on every letter and --start on the title) */
 .title :is(h1, h2, .echo) span {
-    animation: letter-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation: letter-rise 0.9s var(--ease-out) both;
     animation-delay: calc(var(--start, 0.9s) + var(--i, 0) * 0.045s);
 }
 
@@ -3161,7 +3165,7 @@ body.cursor-on-link {
 .will-reveal.is-revealed {
     opacity: 1;
     transform: none;
-    transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
     transition-delay: calc(var(--reveal-i, 0) * 70ms);
 }
 
@@ -3654,7 +3658,7 @@ body.cursor-on-link {
 
         &>*+* {
             border-left: none;
-            border-top: var(--line-width) solid var(--line-color);
+            border-top: var(--line);
         }
     }
 
@@ -3692,7 +3696,7 @@ body.cursor-on-link {
 
         &>*+* {
             border-left: none;
-            border-top: var(--line-width) solid var(--line-color);
+            border-top: var(--line);
         }
     }
 
@@ -3867,7 +3871,7 @@ body.cursor-on-link {
 
         &>*+* {
             border-left: none;
-            border-top: var(--line-width) solid var(--line-color);
+            border-top: var(--line);
         }
     }
 
@@ -3902,11 +3906,11 @@ body.cursor-on-link {
         grid-template-columns: repeat(2, minmax(0, 1fr));
 
         &>*:nth-child(n+3) {
-            border-top: var(--line-width) solid var(--line-color);
+            border-top: var(--line);
         }
 
         &>*:nth-child(even) {
-            border-left: var(--line-width) solid var(--line-color);
+            border-left: var(--line);
         }
     }
 
@@ -3932,7 +3936,7 @@ body.cursor-on-link {
 
     .nav>*+*,
     .section-head>*+* {
-        border-left: var(--line-width) solid var(--line-color);
+        border-left: var(--line);
     }
 
     .icon-link {
@@ -3974,7 +3978,7 @@ body.cursor-on-link {
 
         .projects-filter {
             border-left: none;
-            border-top: var(--line-width) solid var(--line-color);
+            border-top: var(--line);
         }
     }
 
@@ -4027,7 +4031,7 @@ body.cursor-on-link {
 
         &>*+* {
             border-left: none;
-            border-top: var(--line-width) solid var(--line-color);
+            border-top: var(--line);
         }
     }
 
@@ -4048,7 +4052,7 @@ body.cursor-on-link {
             }
 
             &:nth-child(n + 2) {
-                border-top: var(--line-width) solid var(--line-color);
+                border-top: var(--line);
             }
         }
     }
@@ -4090,7 +4094,7 @@ body.cursor-on-link {
 
         &>*+* {
             border-left: none;
-            border-top: var(--line-width) solid var(--line-color);
+            border-top: var(--line);
         }
     }
 
@@ -4126,7 +4130,7 @@ body.cursor-on-link {
         }
 
         .social-tile:nth-child(n + 2) {
-            border-top: var(--line-width) solid var(--line-color);
+            border-top: var(--line);
         }
     }
 
@@ -4202,7 +4206,7 @@ body.cursor-on-link {
     position: absolute;
     width: 1.125rem;
     height: 1.125rem;
-    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease;
+    transition: transform 0.45s var(--ease-out), opacity 0.3s ease;
 }
 
 /* dark mode: the sun is out, the moon waits below the edge */
@@ -4237,7 +4241,7 @@ body.cursor-on-link {
     box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.45);
     font: 400 0.8125rem / 1.5 var(--font-mono);
     opacity: 0;
-    transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: opacity 0.2s ease, transform 0.3s var(--ease-out);
     pointer-events: none;
 }
 

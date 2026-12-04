@@ -8,7 +8,7 @@
     width: 100%;
     padding: 0.5rem 0.5rem 0.5rem 1rem;
     border: var(--line-width) solid var(--foreground);
-    border-radius: 3.125rem;
+    border-radius: var(--pill-radius);
     background: var(--surface);
 }
 
@@ -29,7 +29,7 @@
     height: 2.125rem;
     padding: 0 1rem 0.125rem;
     border: var(--line-width) solid var(--foreground);
-    border-radius: 3.125rem;
+    border-radius: var(--pill-radius);
     background: var(--foreground);
     color: var(--background);
     font: 700 0.8125rem / 1 var(--font-mono);
