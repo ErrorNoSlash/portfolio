@@ -5,11 +5,12 @@ const dayNow = document.querySelector("#day-now");
 const dayParts = [...document.querySelectorAll(".day-parts span")];
 const localTimeZone = "Europe/Brussels";
 
-// one clock for belgium, made once (making it is the slow part): it gives the hour and the minute
-const belgianClock = new Intl.DateTimeFormat("nl-BE", { timeZone: localTimeZone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+// one clock for belgium, made once on the first tick (making it is the slow part): it gives the hour and the minute
+let belgianClock = null;
 
 // writes the time in belgium, with the part of the day after it
 function showLocalTime() {
+    belgianClock = belgianClock || new Intl.DateTimeFormat("nl-BE", { timeZone: localTimeZone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
     const parts = belgianClock.formatToParts(new Date());
     const hour = Number(parts.find(function (part) { return part.type === "hour"; }).value);
     const minute = Number(parts.find(function (part) { return part.type === "minute"; }).value);
@@ -35,5 +36,7 @@ function tickLocalTime() {
     setTimeout(tickLocalTime, 60000 - (Date.now() % 60000) + 50);
 }
 
-/* show it now, then keep the clock running */
-tickLocalTime();
+/* show it once the page is up and the browser has a quiet moment (making the clock takes a while on
+   phones, and the clock sits further down the page), then keep it running */
+if ("requestIdleCallback" in window) requestIdleCallback(tickLocalTime, { timeout: 2000 });
+else setTimeout(tickLocalTime, 0);

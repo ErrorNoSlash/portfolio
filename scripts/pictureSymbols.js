@@ -1,7 +1,9 @@
 /*controls the possessed pictures (the portrait, and on the portfolio the slashyos screenshot): moving the mouse (or a finger) over a [data-symbols] picture wakes the cells
   under the pointer, they flicker through terminal symbols for a moment and then fade back into the picture.
   everything is drawn on one canvas over the photo, and only while a cell is awake, so it costs almost nothing
-  (the old version faded hundreds of separate boxes, which lagged on windows)*/
+  (the old version faded hundreds of separate boxes, which lagged on windows). the canvas is switched off
+  while it is empty: otherwise the browser sends it to the screen again on every frame anything else on
+  the page moves (the donut), which kept phones busy*/
 const symbolCharacters = "!@#$%&*+=?/\\<>{}[]~^:;|01ds";
 // the cell size grows with the page on very wide screens (26 pixels at 100%)
 const symbolCellSize = 26 * parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
@@ -16,6 +18,7 @@ const cellFadeTime = 450;
 function addSymbolEffect(picture) {
     const canvas = picture.querySelector(".symbol-grid");
     const context = canvas.getContext("2d");
+    canvas.hidden = true;
     let gridColumns = 0;
     let gridRows = 0;
     let cells = [];
@@ -93,6 +96,8 @@ function addSymbolEffect(picture) {
         context.globalAlpha = 1;
 
         drawFrame = awakeCells.size > 0 ? requestAnimationFrame(drawCells) : null;
+        // everything faded back into the picture: the empty canvas is switched off
+        if (drawFrame === null) canvas.hidden = true;
     }
 
     // wakes one cell: it shows symbols for a moment (some cells inverted)
@@ -121,6 +126,7 @@ function addSymbolEffect(picture) {
         }
 
         if (drawFrame === null && awakeCells.size > 0) {
+            canvas.hidden = false;
             drawSymbolSheet();
             drawFrame = requestAnimationFrame(drawCells);
         }
