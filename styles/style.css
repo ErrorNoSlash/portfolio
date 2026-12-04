@@ -3006,13 +3006,11 @@ body.popup-open .sheet :is(*, *::before, *::after) {
         background: var(--background);
         box-shadow: inset 0 0 0 var(--line-width) var(--background);
         color: var(--foreground);
-        /* one line as tall as a line of the old footer's 13px text, so the bar keeps its height and the
-           screen above it does not move */
-        font: 700 0.6875rem / 1.21875rem var(--font-mono);
-        /* space mono sits a little high in its line: a bit of room on top (taken off the line, so the chip keeps
-           its height) puts the letters in the middle */
-        padding-top: 0.18em;
-        line-height: calc(1.21875rem - 0.18em);
+        /* outfit, like the name: it sits in the middle of its line the same way in every browser (space mono sits
+           higher in chrome than in firefox). one line as tall as a line of the old footer's 13px text, so the bar
+           keeps its height and the screen above it does not move */
+        font: 700 0.75rem / 1.21875rem var(--font-display);
+        letter-spacing: 0.02em;
         text-decoration: none;
         transition: background-color 0.3s, color 0s 0.15s;
 
