@@ -50,6 +50,16 @@
 
 /* COLORS (same palette as contact.errornoslash.be) */
 :root {
+    /* the layers, the same on every site: bootstrap's z-index scale (the usual one), with the full-screen
+       covers above it and the custom cursor above everything. small numbers (-1 to 10) inside one part
+       only order that part's own pieces */
+    --z-sticky: 1020;
+    --z-modal: 1055;
+    --z-toast: 1090;
+    --z-preloader: 1100;
+    --z-curtain: 1110;
+    --z-rotate: 1120;
+    --z-cursor: 2147483647;
     --black: #040507;
 
     /* dark theme (default) */
@@ -246,7 +256,7 @@ a {
 .nav {
     position: sticky;
     top: 0;
-    z-index: 20;
+    z-index: var(--z-sticky);
     height: var(--nav-height);
     grid-template-columns: 6rem 1fr auto;
     /* one row exactly as high as the nav, so the lines between the cells end on its bottom line */
@@ -2865,7 +2875,7 @@ a {
 .veil {
     position: fixed;
     inset: 0;
-    z-index: 50;
+    z-index: var(--z-modal);
     display: grid;
     place-items: center;
     padding: clamp(0.75rem, 3vw, 2rem);
@@ -3039,7 +3049,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
 .preloader {
     position: fixed;
     inset: 0;
-    z-index: 90;
+    z-index: var(--z-preloader);
     display: flex;
     padding: clamp(0.5rem, 2vw, 1.5rem);
     background: var(--background);
@@ -3095,7 +3105,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
 .page-transition {
     position: fixed;
     inset: 0;
-    z-index: 95;
+    z-index: var(--z-curtain);
     display: grid;
     place-items: center;
     background: var(--curtain);
@@ -3149,7 +3159,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
     display: none;
     position: fixed;
     inset: 0;
-    z-index: 96;
+    z-index: var(--z-rotate);
     padding: 0.5rem;
     background: var(--background);
     touch-action: none;
@@ -3221,7 +3231,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
     top: 0;
     left: 0;
     border-radius: 50%;
-    z-index: 99;
+    z-index: var(--z-cursor);
     /* inverts what is under it: the cursor is black on white parts of the page and white on dark parts.
        a filter on its own few pixels, not a blend mode: blending made the browser redraw the whole page on every frame */
     -webkit-backdrop-filter: invert(1);
@@ -4440,8 +4450,8 @@ body.cursor-on-link {
    site's own style, the question in the big-word font and the rest in the terminal font */
 .prompt-card {
     position: fixed;
-    /* over the page and its popups (50), under the preloader, the curtain and the custom cursor (90 to 99) */
-    z-index: 80;
+    /* over the page and its popups, under the preloader, the curtain and the custom cursor (the layers in :root) */
+    z-index: var(--z-toast);
     padding: 1rem 1rem 1rem 1.125rem;
     border: var(--line-width, 0.0625rem) solid var(--foreground);
     border-radius: 1.25rem;
