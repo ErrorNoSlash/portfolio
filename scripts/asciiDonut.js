@@ -88,8 +88,10 @@ function drawDonut() {
     donutElement.textContent = donutLines.join("\n");
 }
 
-// one step of the spin: turn a bit further and let the tilt slide towards the mouse
+// one step of the spin: turn a bit further and let the tilt slide towards the mouse. it waits while the
+// theme switches (theme.js): the page in the circle stays still while it grows
 function spinDonut() {
+    if (document.documentElement.classList.contains("theme-switching")) return;
     spinAngleX += 0.04;
     spinAngleZ += 0.02;
     tiltSideways += (targetTiltSideways - tiltSideways) * tiltEase;
