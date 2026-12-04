@@ -1,35 +1,45 @@
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/banner-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/banner-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner-light.svg" alt="Portfolio - Dias Stas, front-end developer, at hello.errornoslash.be" width="100%"></picture>
+
 <p align="center">
-  <img src="assets/banner.svg" alt="Dias Stas — portfolio. Front-end developer" width="100%">
+  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/motd-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/motd-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/motd-dark.svg"><img src="assets/motd-light.svg" alt="Who I am, what I build and how to reach me." width="100%"></picture>
 </p>
 
 <p align="center">
-  <b>My portfolio — who I am, what I build and how to reach me.</b><br>
-  Live at <a href="https://hello.errornoslash.be">hello.errornoslash.be</a> · same style as my <a href="https://contact.errornoslash.be">contact page</a>
+  <a href="https://hello.errornoslash.be"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-site-dark.svg"><img src="assets/link-site-light.svg" alt="site" height="40"></picture></a>
+  <a href="https://hello.errornoslash.be/pages/projects/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-projects-dark.svg"><img src="assets/link-projects-light.svg" alt="projects" height="40"></picture></a>
+  <a href="https://contact.errornoslash.be"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-contact-dark.svg"><img src="assets/link-contact-light.svg" alt="contact" height="40"></picture></a>
 </p>
 
-|            |                                                   |
-| ---------- | ------------------------------------------------- |
-| **Stack**  | vanilla HTML, CSS and JavaScript                  |
-| **Build**  | none — open `index.html` and it runs              |
-| **Look**   | one big grid of lines, two fonts, black and white |
-| **Hosted** | GitHub Pages, on a subdomain                      |
+<p align="center">
+  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/terminal-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/terminal-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/terminal-dark.svg"><img src="assets/terminal-light.svg" alt="A terminal: the projects, over.txt, the status, the local server and the deploy" width="100%"></picture>
+</p>
 
 ---
 
-## The site
+## ✳︎ Screens
 
-The home page is one page of four full screens. You land on the intro and scroll on from there.
-
-| #  | screen        | what is on it                                                               |
-| -- | ------------- | --------------------------------------------------------------------------- |
-| 01 | **landing**   | big title, typed intro, the spinning ASCII donut and three "doors"          |
-| 02 | **projecten** | the projects as folders with a picture of each                              |
-| 03 | **over**      | the portrait on a pass, the story, skills, a `now.txt` note and the socials |
-| 04 | **contact**   | `ZEG HALLO`, a mail window, the address, a status window and the socials    |
+<p align="center">
+  <a href="https://hello.errornoslash.be"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/page-landing-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/page-landing-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/page-landing-dark.svg"><img src="assets/page-landing-light.svg" alt="landing: big title, a typed intro and the ascii donut" width="50%"></picture></a><a href="https://hello.errornoslash.be/#projecten"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/page-projecten-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/page-projecten-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/page-projecten-dark.svg"><img src="assets/page-projecten-light.svg" alt="projecten: the projects as folders, a picture each" width="50%"></picture></a><br><a href="https://hello.errornoslash.be/#over"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/page-over-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/page-over-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/page-over-dark.svg"><img src="assets/page-over-light.svg" alt="over: the pass, the story, skills and now.txt" width="50%"></picture></a><a href="https://hello.errornoslash.be/#contact"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/page-contact-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/page-contact-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/page-contact-dark.svg"><img src="assets/page-contact-light.svg" alt="contact: zeg hallo: the mail window and a status" width="50%"></picture></a>
+</p>
 
 Plus a page with every project, a page per project, a 404 page and a page for visitors without JavaScript.
 
-## Projects
+## ✳︎ How it works
+
+<p align="center">
+  <a href="https://hello.errornoslash.be"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/how-it-works-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/how-it-works-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/how-it-works-dark.svg"><img src="assets/how-it-works-light.svg" alt="How it works: one page of four screens, the look, the motion, the pages and GitHub Pages" width="100%"></picture></a>
+</p>
+
+## ✳︎ style.css
+
+<p align="center">
+  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/style-css-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/style-css-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/style-css-dark.svg"><img src="assets/style-css-light.svg" alt="style.css: the colours of the dark and light theme, the lines, the fonts and the hover speed" width="100%"></picture>
+</p>
+
+<details>
+<summary>✳︎ Projects</summary>
+
+<br>
 
 | project          | page                                                          | on the page                                     |
 | ---------------- | ------------------------------------------------------------- | ----------------------------------------------- |
@@ -41,16 +51,21 @@ Every project page fits one screen: the story and numbered features on the left,
 
 [pages/projects/](pages/projects/index.html) lists every project, also the ones without a page of their own (DS Network, homelab, the contact site): one row each with its type, stack and a small screenshot, and pills to show one kind (web, systeem, server).
 
-## Features
+</details>
 
-### 🎨 Look
+<details>
+<summary>✳︎ Features</summary>
+
+<br>
+
+### Look
 
 - **Brutalist sheet** — every part of the page is a bordered row, with a sticky nav on top
 - **Neo-brutalist touches** — cards with hard shadows, tilted stickers, graph paper and tape
 - **Huge titles** — letters spread across the row with two sliced echoes, any word length fits
 - **Light and dark** — follows the system theme
 
-### 🖱️ Moving around
+### Moving around
 
 - **Nav that follows you** — the prompt types the command of the screen you are on, its pill lights up and a line fills while you scroll
 - **Soft snapping** — stop scrolling near the start of a screen and the page glides the rest of the way (never pulls you back, phones scroll freely)
@@ -61,7 +76,7 @@ Every project page fits one screen: the story and numbered features on the left,
 - **Curtain** wipes up between the pages, after a short terminal-style preloader (shown once per browser, return visits skip it)
 - **Tab title** types and deletes small commands, like a shell prompt
 
-### ✨ Small details
+### Small details
 
 | where     | detail                                                                   |
 | --------- | ------------------------------------------------------------------------ |
@@ -72,7 +87,7 @@ Every project page fits one screen: the story and numbered features on the left,
 | contact   | a `$ dias --status` window shows my local time in Belgium                |
 | contact   | a button copies the mail address                                         |
 
-### 📱 Every screen
+### Every screen
 
 - **Desktop** — tested on 4K, 1440p and 1080p at every Windows scale from 25% to 200%
 - **Phones** — tested from 320px (iPhone SE) to 430px (Pro Max), Android sizes and iPads
@@ -80,7 +95,7 @@ Every project page fits one screen: the story and numbered features on the left,
 - **Rotate notice** — a phone turned sideways gets a "draai je telefoon rechtop" screen
 - **Light on slow laptops** — the donut and marquees rest when you cannot see them
 
-### 🧩 Extras
+### Extras
 
 - **Verified on Mastodon** — the Mastodon links carry `rel="me"`, so the profile shows this site with a check mark
 - **No JavaScript?** Visitors are sent to `noscript.html`, a single terminal window that keeps every link working
@@ -88,7 +103,12 @@ Every project page fits one screen: the story and numbered features on the left,
 - **Link preview** — Open Graph and Twitter tags with a 1200×630 image
 - **Footer year** updates itself
 
-## Run locally
+</details>
+
+<details>
+<summary>✳︎ Run locally</summary>
+
+<br>
 
 No build step. Serve the folder (needed for the 404 page and the live preview):
 
@@ -98,7 +118,12 @@ python3 -m http.server 8000
 
 Then visit `http://localhost:8000`.
 
-## Deploy
+</details>
+
+<details>
+<summary>✳︎ Deploy</summary>
+
+<br>
 
 Served with GitHub Pages on a subdomain:
 
@@ -106,7 +131,12 @@ Served with GitHub Pages on a subdomain:
 2. Add a `CNAME` record at the DNS provider: `hello` → `errornoslash.github.io`
 3. Keep the `CNAME` file in this repo — it holds the custom domain
 
-## Customize
+</details>
+
+<details>
+<summary>✳︎ Customize</summary>
+
+<br>
 
 | to change           | edit                                                                                              |
 | ------------------- | ------------------------------------------------------------------------------------------------- |
@@ -120,20 +150,22 @@ Served with GitHub Pages on a subdomain:
 | the link preview    | the Open Graph tags in every page, and `assets/og-image.svg` → `images/og-image.png`              |
 | colours and lines   | the CSS variables at the top of `styles/style.css`                                                |
 
-The main colours, the same as the contact page:
+The main colours, the same on every site (`:root` in `styles/style.css`, the light theme under `:root[data-theme="light"]`):
 
 ```css
 :root {
-    --black: #040507;
-    --grey: #AEB5B8;
-    --border: #525252;
+    --background: #040507;   /* light: #e4e4e4 */
+    --foreground: #ececec;   /* light: #1a1a1a */
+    --line-color: #8a8a8a;   /* light: #6f6f6f */
 }
 ```
 
-## Structure
+</details>
 
 <details>
-<summary>Show the file tree</summary>
+<summary>✳︎ Structure</summary>
+
+<br>
 
 ```
 .
@@ -147,9 +179,10 @@ The main colours, the same as the contact page:
 ├── sitemap.xml
 ├── favicon.ico         # tab icon (16, 32, 48)
 ├── assets/
-│   ├── banner.svg      # banner at the top of this README
 │   ├── og-image.svg    # source of the link preview image
-│   └── homelab-logo.*  # artwork, not used on the site yet
+│   ├── homelab-logo.*  # artwork, not used on the site yet
+│   ├── build.py        # this README's SVGs (python3 assets/build.py), its fonts in src/
+│   └── *.svg           # the banner, the cards and the buttons of this README
 ├── fonts/              # Outfit and Space Mono, served from this site (SIL OFL, licences next to them)
 ├── images/                  # the photos come in a few widths (-480, -960 ...), the browser picks the one it needs
 │   ├── pfp-*.webp           # profile picture
@@ -195,12 +228,41 @@ The main colours, the same as the contact page:
 
 </details>
 
-## Credits
+<details>
+<summary>✳︎ Credits</summary>
+
+<br>
 
 Icons are from [Phosphor Icons](https://phosphoricons.com); the social icons on the home page are drawn once at the top of `index.html` and reused with `<use>`. Fonts: [Outfit](https://github.com/Outfitio/Outfit-Fonts) and [Space Mono](https://github.com/googlefonts/spacemono), both SIL Open Font License 1.1 (licences in `fonts/`).
+
+</details>
+
+<details>
+<summary>✳︎ How this README works</summary>
+
+<br>
+
+No widgets, no third-party cards. Like the [mc-site](https://github.com/ErrorNoSlash/mc-site) and [docs](https://github.com/ErrorNoSlash/docs) READMEs, the banner and the terminal are hand-written SVGs, animated with SMIL and a little CSS, in a dark and a light version that follow your system theme, and a narrow version for phones. The site's fonts (Outfit and Space Mono) are embedded in each one, only the letters they need.
+
+| piece | what moves |
+| --- | --- |
+| **banner** | the DS blocks pop in and flicker, the prompt types the shell commands of the site's nav, the title glitches, the marquee scrolls over graph paper |
+| **terminal** | types five commands and prints their output, then starts over |
+| **the rest** | the motd, the cards, `how-it-works.md`, `style.css` and the buttons rise in once, the cursors blink |
+
+They're generated by [`assets/build.py`](assets/build.py) (Python 3 and `fonttools`), the same file as in the docs repo: only its `SITE` block at the top is this README's. Change the words there and run `python3 assets/build.py`.
+
+Fonts: [Outfit](https://github.com/Outfitio/Outfit-Fonts) and [Space Mono](https://github.com/googlefonts/spacemono), both SIL Open Font License 1.1 (licences in `assets/src/`).
+
+</details>
 
 ---
 
 <p align="center">
-  <code>©Dias Stas</code> · <a href="https://contact.errornoslash.be">Contact</a> · <a href="https://blog.errornoslash.be">Blog</a> · <a href="https://github.com/ErrorNoSlash">GitHub</a> · <a href="https://mastodon.social/@slashy">Mastodon</a>
+  <a href="https://contact.errornoslash.be"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-copy-dark.svg"><img src="assets/footer-copy-light.svg" alt="©Dias Stas" height="44"></picture></a>
+  <a href="https://hello.errornoslash.be"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-website-dark.svg"><img src="assets/footer-website-light.svg" alt="website" height="44"></picture></a>
+  <a href="https://blog.errornoslash.be"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-blog-dark.svg"><img src="assets/footer-blog-light.svg" alt="blog" height="44"></picture></a>
+  <a href="https://contact.errornoslash.be"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-contact-dark.svg"><img src="assets/footer-contact-light.svg" alt="contact" height="44"></picture></a>
+  <a href="https://gitlab.com/ErrorN0Slash"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-gitlab-dark.svg"><img src="assets/footer-gitlab-light.svg" alt="gitlab" height="44"></picture></a>
+  <a href="https://mastodon.social/@slashy" rel="me"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-mastodon-dark.svg"><img src="assets/footer-mastodon-light.svg" alt="mastodon" height="44"></picture></a>
 </p>
