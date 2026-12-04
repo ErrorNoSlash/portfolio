@@ -2500,27 +2500,51 @@ a {
     }
 }
 
-/* the socials: a row of icon buttons with their names, part of the footer */
+/* the socials: a row of link cells, part of the footer */
 .icon-row {
     grid-template-columns: repeat(5, minmax(0, 1fr));
 
+    /* one cell: the icon, the name with the handle under it, and the arrow on the far right */
     .icon-link {
-        display: flex;
-        justify-content: center;
-        align-items: center;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        justify-items: start;
         gap: 0.625rem;
         height: clamp(3rem, 6.5vh, 4.5rem);
+        padding-inline: clamp(0.75rem, 1.2vw, 1.25rem);
 
         & svg {
-            width: clamp(1.25rem, 1.5vw, 1.625rem);
-            height: clamp(1.25rem, 1.5vw, 1.625rem);
+            width: clamp(1.25rem, 1.5vw, 1.5rem);
+            height: clamp(1.25rem, 1.5vw, 1.5rem);
         }
 
-        /* the names smaller and in normal case: the address above is what this screen is about */
+        /* the name and the handle stacked, the handle cut off with "…" when the cell is too narrow */
+        .icon-text {
+            display: grid;
+            gap: 0.25rem;
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        /* the name: smaller and in normal case, the address above is what this screen is about */
         .icon-label {
-            display: inline;
-            font: 700 clamp(0.9375rem, 1.1vw, 1.1875rem) / 1 var(--font-display);
+            display: block;
+            font: 700 clamp(0.9375rem, 1.1vw, 1.0625rem) / 1 var(--font-display);
             letter-spacing: -0.01em;
+        }
+
+        /* the handle: small faded mono, on one line */
+        .icon-handle {
+            overflow: hidden;
+            font: 400 0.6875rem / 1.2 var(--font-mono);
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            opacity: 0.55;
+        }
+
+        /* the arrow: small and quiet, it turns to point right when the cell is pointed at (.go-arrow) */
+        .go-arrow {
+            font-size: 0.875rem;
+            opacity: 0.55;
         }
     }
 }
@@ -2893,13 +2917,88 @@ body.popup-open .sheet :is(*, *::before, *::after) {
 .site-footer {
     padding: 0.5rem 0.875rem;
 
-    & div {
-        padding: 0.375rem 1rem;
-        background: var(--foreground);
-        color: var(--background);
+    /* the narrowest phones: less room on the sides, so the bar keeps its one line */
+    @media (max-width: 19.375rem) {
+        padding-inline: 0.5rem;
+    }
+}
+
+/* the footer bar: one filled pill, the name and the year on the left, small chips on the right (the same
+   bar as on the blog and the minecraft site) */
+.footer-pill {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.3rem 0.3rem 0.3rem 1rem;
+    border-radius: var(--pill-radius);
+    background: var(--foreground);
+    color: var(--background);
+
+    /* the narrowest phones (a folded phone is 280px wide): a little less room, so it still fits on one line */
+    @media (max-width: 19.375rem) {
+        gap: 0.5rem;
+        padding-left: 0.75rem;
+    }
+
+    /* narrower still: the two halves stack, centred, in a bar with softer corners instead of a long oval */
+    @media (max-width: 17.1875rem) {
+        justify-content: center;
+        padding: 0.5rem;
+        border-radius: 1.25rem;
+    }
+
+    /* each half on one line: the name and the year lined up on their text, the chips side by side */
+    &>span {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.375rem;
+    }
+
+    /* the name: heavy capitals in outfit, like the titles, only small */
+    & b {
+        font: 900 0.875rem / 1 var(--font-display);
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+    }
+
+    /* the year: small mono, faded */
+    & small {
+        font: 400 0.6875rem var(--font-mono);
+        opacity: 0.55;
+    }
+
+    /* a chip in the footer bar: a small pill in the page colours that turns into an outline when pointed at.
+       the text flips halfway through, like the other pills, so the word never fades away */
+    .footer-chip {
+        padding: 0.2rem 0.65rem 0.25rem;
         border-radius: var(--pill-radius);
-        font-size: 0.8125rem;
-        text-align: center;
+        background: var(--background);
+        box-shadow: inset 0 0 0 var(--line-width) var(--background);
+        color: var(--foreground);
+        font: 700 0.6875rem / 1.2 var(--font-mono);
+        text-decoration: none;
+        transition: background-color 0.3s, color 0s 0.15s;
+
+        /* the narrowest phones: a little slimmer */
+        @media (max-width: 19.375rem) {
+            padding-inline: 0.5rem;
+        }
+
+        /* reached with the keyboard */
+        &:focus-visible {
+            background: transparent;
+            color: var(--background);
+        }
+
+        /* pointed at, only where there is a mouse, so a tap does not leave it outlined on a phone */
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background: transparent;
+                color: var(--background);
+            }
+        }
     }
 }
 
@@ -3283,6 +3382,11 @@ body.cursor-on-link {
 
 /* tablets and small laptops: the stage columns share the width more evenly and the door numbers step aside */
 @media (min-width: 761px) and (max-width: 1100px) {
+    /* the socials: only the names, the handles would be cut off */
+    .icon-row .icon-link .icon-handle {
+        display: none;
+    }
+
     .intro {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
@@ -3655,8 +3759,13 @@ body.cursor-on-link {
         display: none;
     }
 
+    /* the socials: lower, and only the name, there is no room for the handle under it */
     .icon-row .icon-link {
         height: 2.75rem;
+
+        .icon-handle {
+            display: none;
+        }
     }
 }
 
@@ -3798,10 +3907,11 @@ body.cursor-on-link {
 
     .site-footer {
         padding-block: 0.25rem;
+    }
 
-        & div {
-            padding-block: 0.125rem;
-        }
+    /* the footer bar a little thinner */
+    .footer-pill {
+        padding-block: 0.125rem;
     }
 
 }
@@ -4189,9 +4299,26 @@ body.cursor-on-link {
         }
     }
 
-    /* the row of socials is too narrow for the names, only the icons stay */
-    .icon-row .icon-link .icon-label {
-        display: none;
+    /* the row of socials is too narrow for side by side: each cell has its icon with the name under it,
+       in small mono, and no handle or arrow */
+    .icon-row .icon-link {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 0.375rem;
+        height: auto;
+        padding: 0.75rem 0.125rem 0.625rem;
+
+        /* the name: small mono, a little smaller still on the narrowest phones, so even mastodon fits a
+           fifth of the screen */
+        .icon-label {
+            font: 700 min(0.6875rem, 3.2vw) / 1 var(--font-mono);
+            letter-spacing: 0;
+        }
+
+        /* no room for the handle and the arrow */
+        :is(.icon-handle, .go-arrow) {
+            display: none;
+        }
     }
 
     /* the three points of the story stack */

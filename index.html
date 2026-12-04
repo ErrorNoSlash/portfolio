@@ -422,27 +422,31 @@
 
             </div>
 
-            <!-- the socials, part of the footer -->
+            <!-- the socials, part of the footer: icon, name and handle, the arrow turns when pointed at -->
             <nav class="row icon-row" aria-label="Socials in de footer">
                 <a class="icon-link" href="https://blog.errornoslash.be/" target="_blank" rel="noopener" aria-label="Blog" title="Blog">
-                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-blog"/></svg><span class="icon-label">Blog</span>
+                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-blog"/></svg><span class="icon-text"><span class="icon-label">Blog</span><small class="icon-handle">blog.errornoslash.be</small></span><span class="go-arrow" aria-hidden="true">&nearr;</span>
                 </a>
                 <a class="icon-link" href="https://github.com/ErrorNoSlash" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
-                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-github"/></svg><span class="icon-label">GitHub</span>
+                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-github"/></svg><span class="icon-text"><span class="icon-label">GitHub</span><small class="icon-handle">ErrorNoSlash</small></span><span class="go-arrow" aria-hidden="true">&nearr;</span>
                 </a>
                 <a class="icon-link" href="https://gitlab.com/ErrorN0Slash/" target="_blank" rel="noopener" aria-label="GitLab" title="GitLab">
-                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-gitlab"/></svg><span class="icon-label">GitLab</span>
+                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-gitlab"/></svg><span class="icon-text"><span class="icon-label">GitLab</span><small class="icon-handle">ErrorN0Slash</small></span><span class="go-arrow" aria-hidden="true">&nearr;</span>
                 </a>
                 <a class="icon-link" href="https://mastodon.social/@slashy" target="_blank" rel="me noopener" aria-label="Mastodon" title="Mastodon">
-                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-mastodon"/></svg><span class="icon-label">Mastodon</span>
+                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-mastodon"/></svg><span class="icon-text"><span class="icon-label">Mastodon</span><small class="icon-handle">@slashy</small></span><span class="go-arrow" aria-hidden="true">&nearr;</span>
                 </a>
                 <a class="icon-link" href="mailto:dias.stas@pm.me" aria-label="Mail" title="Mail">
-                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-mail"/></svg><span class="icon-label">Mail</span>
+                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-mail"/></svg><span class="icon-text"><span class="icon-label">Mail</span><small class="icon-handle">dias.stas@pm.me</small></span><span class="go-arrow" aria-hidden="true">&nearr;</span>
                 </a>
             </nav>
 
+            <!-- the footer bar: the name and the year on the left, small chips on the right (like the blog and the minecraft site) -->
             <footer class="row site-footer">
-                <div>&copy;<span id="year"></span> - Dias Stas</div>
+                <div class="footer-pill">
+                    <span><b>Dias Stas</b> <small>&copy; <span id="year"></span></small></span>
+                    <span><a class="footer-chip" href="https://contact.errornoslash.be/">links</a> <a class="footer-chip" href="#home">top</a></span>
+                </div>
             </footer>
         </section>
 
