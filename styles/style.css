@@ -1028,6 +1028,11 @@ a {
     height: calc(100dvh - 2 * var(--page-gap));
     overflow: hidden;
 
+    /* nothing to scroll back up on one screen, so the footer has no "top" chip */
+    .footer-top {
+        display: none;
+    }
+
     .title.compact {
         flex: 0 0 clamp(7rem, 19vh, 12.5rem);
     }
@@ -2512,6 +2517,7 @@ a {
         height: clamp(3rem, 6.5vh, 4.5rem);
         padding-inline: clamp(0.75rem, 1.2vw, 1.25rem);
 
+        /* the icon: a little smaller than the name next to it */
         & svg {
             width: clamp(1.25rem, 1.5vw, 1.5rem);
             height: clamp(1.25rem, 1.5vw, 1.5rem);
@@ -2721,11 +2727,26 @@ a {
     }
 }
 
-/* the arrow in a button or link card (GO ↗, open mail ↗, verstuur ↗): when its link or button is
-   pointed at, it turns to point straight to the right and moves a little that way, a clear "go" */
+/* the arrow in a button or link card (GO ↗, open mail ↗, verstuur ↗): drawn from a small svg in a box as
+   tall as the capitals (1cap) and as wide as the ↗ of outfit it replaces (so buttons keep their width),
+   that sits on the text's line, so it lines up with the letters in every font and size. the ↗ in the html
+   is only a fallback and is pushed out of the box. when its link or button is pointed at, it turns to
+   point straight to the right and moves a little that way, a clear "go" */
 .go-arrow {
     display: inline-block;
+    width: 0.776em;
+    height: 1cap;
+    overflow: hidden;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.9'%3E%3Cpath d='M2.5 13.5 13 3M5 2.5h8.5V11'/%3E%3C/svg%3E") center / contain no-repeat;
+    text-indent: 100%;
+    white-space: nowrap;
     transition: transform var(--fill-time) var(--fill-ease);
+}
+
+/* in a pill (open mail ↗) the text and the arrow are a flex row, which drops the space between them */
+.pill .go-arrow {
+    margin-left: 0.3em;
 }
 
 /* pointing at the link or button it sits in (or reaching it with the keyboard) */
@@ -2923,18 +2944,26 @@ body.popup-open .sheet :is(*, *::before, *::after) {
     }
 }
 
-/* the footer bar: one filled pill, the name and the year on the left, small chips on the right (the same
-   bar as on the blog and the minecraft site) */
+/* the footer bar: one filled pill with the name, the year and small chips, centred on desktop like the old
+   footer, the name left and the chips right on phones (the same bar as on the blog and the minecraft site) */
 .footer-pill {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem 1rem;
-    padding: 0.3rem 0.3rem 0.3rem 1rem;
+    /* as tall as the old footer: the same padding around a line of the same height (see the chips) */
+    padding: 0.375rem 0.375rem 0.375rem 1rem;
     border-radius: var(--pill-radius);
     background: var(--foreground);
     color: var(--background);
+
+    /* desktop: everything centred in the bar, like the old footer, with even room on both ends */
+    @media (min-width: 761px) {
+        justify-content: center;
+        gap: 1.25rem;
+        padding-inline: 0.375rem;
+    }
 
     /* the narrowest phones (a folded phone is 280px wide): a little less room, so it still fits on one line */
     @media (max-width: 19.375rem) {
@@ -2972,12 +3001,14 @@ body.popup-open .sheet :is(*, *::before, *::after) {
     /* a chip in the footer bar: a small pill in the page colours that turns into an outline when pointed at.
        the text flips halfway through, like the other pills, so the word never fades away */
     .footer-chip {
-        padding: 0.2rem 0.65rem 0.25rem;
+        padding-inline: 0.65rem;
         border-radius: var(--pill-radius);
         background: var(--background);
         box-shadow: inset 0 0 0 var(--line-width) var(--background);
         color: var(--foreground);
-        font: 700 0.6875rem / 1.2 var(--font-mono);
+        /* one line as tall as a line of the old footer's 13px text, so the bar keeps its height and the
+           screen above it does not move */
+        font: 700 0.6875rem / 1.21875rem var(--font-mono);
         text-decoration: none;
         transition: background-color 0.3s, color 0s 0.15s;
 
@@ -3573,6 +3604,11 @@ body.cursor-on-link {
     .sheet.project-page {
         height: auto;
         overflow: visible;
+
+        /* the page scrolls again, so the "top" chip is back */
+        .footer-top {
+            display: inline;
+        }
     }
 
     .project-body {
@@ -3792,6 +3828,11 @@ body.cursor-on-link {
     .sheet.project-page {
         height: auto;
         overflow: visible;
+
+        /* the page scrolls again, so the "top" chip is back */
+        .footer-top {
+            display: inline;
+        }
     }
 
     .project-body {
@@ -4166,6 +4207,11 @@ body.cursor-on-link {
     .sheet.project-page {
         height: auto;
         overflow: visible;
+
+        /* the page scrolls again, so the "top" chip is back */
+        .footer-top {
+            display: inline;
+        }
     }
 
     .project-body {
@@ -4300,13 +4346,13 @@ body.cursor-on-link {
     }
 
     /* the row of socials is too narrow for side by side: each cell has its icon with the name under it,
-       in small mono, and no handle or arrow */
+       in small mono, and no handle or arrow, centred in the same height as before */
     .icon-row .icon-link {
         grid-template-columns: minmax(0, 1fr);
+        align-content: center;
         justify-items: center;
         gap: 0.375rem;
-        height: auto;
-        padding: 0.75rem 0.125rem 0.625rem;
+        padding-inline: 0.125rem;
 
         /* the name: small mono, a little smaller still on the narrowest phones, so even mastodon fits a
            fifth of the screen */
