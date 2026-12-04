@@ -49,7 +49,7 @@ Plus a page with every project, a page per project, a 404 page and a page for vi
 
 Every project page fits one screen: the story and numbered features on the left, a window with the project on the right, and the links as cards at the bottom.
 
-[pages/projects/](pages/projects/index.html) lists every project, also the ones without a page of their own (DS Network, homelab, the contact site): one row each with its type, stack and a small screenshot, and pills to show one kind (web, systeem, server).
+[pages/projects/](pages/projects/index.html) lists every project, also the ones without a page of their own (DS Network, homelab, the contact site and the docs): one row each with its type, stack and a small screenshot, and pills to show one kind (web, systeem, server).
 
 </details>
 
