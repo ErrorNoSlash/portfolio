@@ -236,7 +236,7 @@ a {
 
 /* small uppercase label */
 .caption {
-    font-size: 0.6875rem;
+    font-size: max(11px, 0.6875rem);
     letter-spacing: 0.04em;
     text-transform: uppercase;
 }
@@ -468,7 +468,7 @@ a {
 
     /* small lowercase label above the typed line, like on the name card */
     .stage-label {
-        font-size: 0.75rem;
+        font-size: max(11px, 0.75rem);
         opacity: 0.7;
     }
 }
@@ -584,7 +584,7 @@ a {
     border-radius: 999px;
     background: var(--foreground);
     color: var(--background);
-    font: 700 clamp(0.75rem, 1vw, 0.9375rem) var(--font-mono);
+    font: 700 clamp(max(11px, 0.75rem), 1vw, 0.9375rem) var(--font-mono);
     transform: rotate(8deg);
     pointer-events: none;
 }
@@ -801,7 +801,7 @@ a {
         -webkit-box-orient: vertical;
         -webkit-line-clamp: 2;
         line-clamp: 2;
-        font-size: 0.8125rem;
+        font-size: max(11px, 0.8125rem);
         line-height: 1.5;
         opacity: 0.8;
     }
@@ -856,7 +856,7 @@ a {
         font: 800 0.9375rem / 1.2 var(--font-display);
 
         & span {
-            font: 700 0.6875rem var(--font-mono);
+            font: 700 max(11px, 0.6875rem) var(--font-mono);
             opacity: 0.7;
         }
     }
@@ -1234,7 +1234,7 @@ a {
 
     .pill {
         height: 1.75rem;
-        font-size: 0.8125rem;
+        font-size: max(11px, 0.8125rem);
     }
 }
 
@@ -1309,7 +1309,7 @@ a {
         overflow: hidden;
         margin: 0;
         padding: 0.875rem 1.25rem;
-        font: 400 clamp(0.6875rem, min(0.95vw, 1.55vh), 0.9375rem) / 1.45 var(--font-mono);
+        font: 400 clamp(max(11px, 0.6875rem), min(0.95vw, 1.55vh), 0.9375rem) / 1.45 var(--font-mono);
         opacity: 0.8;
     }
 
@@ -1348,7 +1348,7 @@ a {
 
         & p {
             margin: 0;
-            font-size: clamp(0.75rem, 1vw, 0.9375rem);
+            font-size: clamp(max(11px, 0.75rem), 1vw, 0.9375rem);
         }
     }
 
@@ -1440,7 +1440,7 @@ a {
     .project-row-number {
         align-self: start;
         margin-top: 0.5rem;
-        font-size: 0.75rem;
+        font-size: max(11px, 0.75rem);
         opacity: 0.6;
     }
 
@@ -1462,14 +1462,14 @@ a {
     /* one or two lines about the project */
     .project-row-about {
         max-width: 38rem;
-        font-size: 0.8125rem;
+        font-size: max(11px, 0.8125rem);
         line-height: 1.55;
         opacity: 0.8;
     }
 
     /* where it lives, small and quiet */
     .project-row-url {
-        font-size: 0.6875rem;
+        font-size: max(11px, 0.6875rem);
         opacity: 0.55;
     }
 
@@ -1514,7 +1514,7 @@ a {
         gap: 0.15rem;
         height: 100%;
         padding: 0.6rem 0.75rem;
-        font: 700 0.6875rem / 1.35 var(--font-mono);
+        font: 700 max(11px, 0.6875rem) / 1.35 var(--font-mono);
 
         .is-dim {
             font-weight: 400;
@@ -1803,7 +1803,7 @@ a {
     }
 
     .card-label {
-        font-size: 0.75rem;
+        font-size: max(11px, 0.75rem);
         opacity: 0.7;
     }
 
@@ -1813,7 +1813,7 @@ a {
     }
 
     .card-role {
-        font-size: 0.8125rem;
+        font-size: max(11px, 0.8125rem);
         font-weight: 700;
     }
 
@@ -1863,7 +1863,7 @@ a {
     .now-updated {
         padding-top: 0.5rem;
         border-top: var(--line-width) dashed var(--line-color);
-        font-size: 0.75rem;
+        font-size: max(11px, 0.75rem);
         opacity: 0.7;
     }
 }
@@ -1967,7 +1967,7 @@ a {
         width: var(--gutter);
         padding: 0.875rem 0.625rem 0 0;
         border-right: var(--line-width) solid color-mix(in srgb, var(--line-color) 35%, transparent);
-        font: 400 0.6875rem / 1.75rem var(--font-mono);
+        font: 400 max(11px, 0.6875rem) / 1.75rem var(--font-mono);
         text-align: right;
         white-space: pre;
         opacity: 0.3;
@@ -1980,7 +1980,7 @@ a {
         position: absolute;
         bottom: clamp(0.75rem, 2vh, 1.25rem);
         left: calc(var(--gutter) + clamp(0.875rem, 2vw, 1.75rem));
-        font: 700 0.6875rem / 1 var(--font-mono);
+        font: 700 max(11px, 0.6875rem) / 1 var(--font-mono);
         letter-spacing: 0.04em;
         opacity: 0.45;
         pointer-events: none;
@@ -2058,7 +2058,7 @@ a {
     }
 
     .about-point-number {
-        font: 700 0.75rem / 1 var(--font-mono);
+        font: 700 max(11px, 0.75rem) / 1 var(--font-mono);
         opacity: 0.6;
     }
 }
@@ -2150,7 +2150,7 @@ a {
 
         & small {
             overflow: hidden;
-            font-size: 0.75rem;
+            font-size: max(11px, 0.75rem);
             white-space: nowrap;
             text-overflow: ellipsis;
             opacity: 0.75;
@@ -2315,7 +2315,7 @@ a {
 
     .compose-command {
         min-width: 0;
-        font-size: 0.8125rem;
+        font-size: max(11px, 0.8125rem);
         font-weight: 700;
         overflow-wrap: anywhere;
     }
@@ -2366,7 +2366,7 @@ a {
     }
 
     & span {
-        font-size: 0.6875rem;
+        font-size: max(11px, 0.6875rem);
         font-weight: 700;
     }
 }
@@ -2501,7 +2501,7 @@ a {
     .day-parts {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        font-size: 0.6875rem;
+        font-size: max(11px, 0.6875rem);
 
         & span {
             opacity: 0.5;
@@ -2551,7 +2551,7 @@ a {
         /* the handle: small faded mono, on one line */
         .icon-handle {
             overflow: hidden;
-            font: 400 0.6875rem / 1.2 var(--font-mono);
+            font: 400 max(11px, 0.6875rem) / 1.2 var(--font-mono);
             white-space: nowrap;
             text-overflow: ellipsis;
             opacity: 0.55;
@@ -2670,7 +2670,7 @@ a {
 
     /* which projects are behind it: small and quiet */
     .all-projects-bar-more {
-        font-size: 0.75rem;
+        font-size: max(11px, 0.75rem);
         opacity: 0.7;
     }
 
@@ -2781,7 +2781,7 @@ a {
     .link-number {
         align-self: start;
         margin-top: 0.375rem;
-        font-size: 0.75rem;
+        font-size: max(11px, 0.75rem);
         font-style: normal;
         opacity: 0.6;
     }
@@ -2844,7 +2844,7 @@ a {
         padding: 0.125rem 0.75rem 0.1875rem;
         border: var(--line-width) solid var(--foreground);
         border-radius: var(--pill-radius);
-        font-size: 0.8125rem;
+        font-size: max(11px, 0.8125rem);
         font-weight: 700;
     }
 }
@@ -3004,7 +3004,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
 
     /* the year: small mono, faded */
     & small {
-        font: 400 0.6875rem var(--font-mono);
+        font: 400 max(11px, 0.6875rem) var(--font-mono);
         opacity: 0.55;
     }
 
@@ -3019,7 +3019,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
         /* outfit, like the name: it sits in the middle of its line the same way in every browser (space mono sits
            higher in chrome than in firefox). one line as tall as a line of the old footer's 13px text, so the bar
            keeps its height and the screen above it does not move */
-        font: 700 0.75rem / 1.21875rem var(--font-display);
+        font: 700 max(11px, 0.75rem) / 1.21875rem var(--font-display);
         letter-spacing: 0.02em;
         text-decoration: none;
         transition: background-color 0.3s, color 0s 0.15s;
@@ -3210,7 +3210,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
     }
 
     .rotate-notice-hint {
-        font-size: 0.75rem;
+        font-size: max(11px, 0.75rem);
         opacity: 0.7;
     }
 }
@@ -3989,6 +3989,11 @@ body.cursor-on-link {
     }
 }
 
+/* small print is never under 11px */
+small {
+    font-size: max(11px, 80%);
+}
+
 /* ------------------------------ */
 /* MOBILE (up to ~760px width)    */
 /* ------------------------------ */
@@ -4027,7 +4032,7 @@ body.cursor-on-link {
 
         .nav-prompt {
             padding: 0 0.625rem;
-            font-size: 0.8125rem;
+            font-size: max(11px, 0.8125rem);
         }
 
         .nav-tabs {
@@ -4119,7 +4124,7 @@ body.cursor-on-link {
         }
 
         .section-prompt {
-            font-size: 0.8125rem;
+            font-size: max(11px, 0.8125rem);
         }
 
         .section-caption {
@@ -4392,7 +4397,7 @@ body.cursor-on-link {
     /* the sticker on the donut card stays inside the screen */
     .intro .sticker {
         right: 0.5rem;
-        font-size: 0.6875rem;
+        font-size: max(11px, 0.6875rem);
     }
 }
 
@@ -4458,7 +4463,7 @@ body.cursor-on-link {
     background: var(--surface, var(--background));
     color: var(--foreground);
     box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.45);
-    font: 400 0.8125rem / 1.5 var(--font-mono);
+    font: 400 max(11px, 0.8125rem) / 1.5 var(--font-mono);
     opacity: 0;
     transition: opacity 0.2s ease, transform 0.3s var(--ease-out);
     pointer-events: none;
@@ -4543,5 +4548,35 @@ body.cursor-on-link {
 @media (max-width: 760px) {
     :root.can-theme .nav-tabs .theme-divider {
         margin-inline: 0.125rem;
+    }
+}
+
+/* very narrow phones: a smaller prompt without the caret, so the command is not cut off */
+@media (max-width: 360px) {
+    .nav .nav-prompt {
+        padding-inline: 0.25rem;
+        font-size: 11px;
+    }
+
+    .nav .nav-prompt .caret {
+        display: none;
+    }
+
+    /* the logo column and the buttons give up a little room to the command */
+    .nav {
+        grid-template-columns: 3rem minmax(0, 1fr) auto;
+    }
+
+    .nav .nav-tabs {
+        padding-inline: 0.25rem;
+    }
+
+    .nav .nav-logo {
+        padding-inline: 0.5rem;
+    }
+
+    /* the doors' descriptions wrap instead of ending in ... */
+    .row.doors .link-row .link-url {
+        white-space: normal;
     }
 }
