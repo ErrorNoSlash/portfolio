@@ -59,8 +59,6 @@
     <script src="../../scripts/pageTransition.js" defer></script>
     <script src="../../scripts/cursor.js" defer></script>
     <script src="../../scripts/getYear.js" defer></script>
-    <script src="../../scripts/title.js" defer></script>
-    <script src="../../scripts/reveal.js" defer></script>
     <script src="../../scripts/pictureSymbols.js" defer></script>
     <script src="../../scripts/popup.js" defer></script>
     <script src="../../scripts/card.js" defer></script>
@@ -121,9 +119,6 @@
         </div>
 
         <div class="row title compact">
-            <div class="title-label"><span><span class="title-star">&#10035;</span> PROJECT 02 / 03 — SLASHYOS/</span><span class="title-star">&#10035;</span></div>
-            <div class="echo echo-far" aria-hidden="true">SLASHYOS</div>
-            <div class="echo echo-near" aria-hidden="true">SLASHYOS</div>
             <h1>SLASHYOS</h1>
         </div>
 
@@ -131,7 +126,6 @@
         <div class="row project-body project-slashyos">
             <div class="project-story">
                 <div class="project-text">
-                    <span class="caption">cat slashyos.md</span>
                     <p>Omdat alles in één flake staat, is de config van beide machines altijd hetzelfde en makkelijk terug te vinden in git.</p>
                     <p class="project-more">Elke rebuild maakt een nieuwe generatie, dus als er iets stuk gaat kan ik gewoon terug naar de vorige.</p>
                     <ul class="chips" aria-label="Stack"><li>nix</li><li>linux</li></ul>
@@ -139,9 +133,9 @@
                 <div class="project-features">
                     <span class="caption project-features-head">ls ./features — 03</span>
                     <ol class="feature-list">
-                        <li><span class="feature-number">01</span><span class="feature-text">multihost — laptop en desktop uit dezelfde flake</span></li>
-                        <li><span class="feature-number">02</span><span class="feature-text">modulaire opbouw, per host in of uit te schakelen</span></li>
-                        <li><span class="feature-number">03</span><span class="feature-text">rollbacks via NixOS-generaties</span></li>
+                        <li><span class="feature-text">multihost — laptop en desktop uit dezelfde flake</span></li>
+                        <li><span class="feature-text">modulaire opbouw, per host in of uit te schakelen</span></li>
+                        <li><span class="feature-text">rollbacks via NixOS-generaties</span></li>
                     </ol>
                 </div>
             </div>
@@ -164,13 +158,13 @@
         <!-- the links: cards that press in, like the doors on the landing -->
         <nav class="row doors project-doors" aria-label="Links">
             <a class="link-row" href="https://gitlab.com/nixos-projects/slashyos" target="_blank" rel="noopener">
-                <span class="link-number">01</span><span><b class="link-name">Code</b><small class="link-url">gitlab.com/nixos-projects/slashyos</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                <span><b class="link-name">Code</b><small class="link-url">gitlab.com/nixos-projects/slashyos</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
             </a>
             <a class="link-row" href="https://docs.errornoslash.be/slashyos/" target="_blank" rel="noopener">
-                <span class="link-number">02</span><span><b class="link-name">Docs</b><small class="link-url">docs.errornoslash.be/slashyos</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                <span><b class="link-name">Docs</b><small class="link-url">docs.errornoslash.be/slashyos</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
             </a>
             <a class="link-row" href="../../index.html#projecten">
-                <span class="link-number">03</span><span><b class="link-name">Terug</b><small class="link-url">~/projecten</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                <span><b class="link-name">Terug</b><small class="link-url">~/projecten</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
             </a>
         </nav>
 
@@ -189,20 +183,20 @@
         <section class="panel" id="panel-menu" data-hash data-phone-only role="dialog" aria-modal="true" aria-label="Menu">
             <div class="panel-head">
                 <span>dias@stas:~$ ls</span>
-                <button class="pill" type="button" data-close>sluit &#10005;</button>
+                <button class="pill" type="button" data-close>sluit <span class="close-icon" aria-hidden="true"></span></button>
             </div>
             <nav class="panel-body" aria-label="Menu">
                 <a class="link-row" href="../../index.html#home">
-                    <span class="link-number">01</span><span><b class="link-name">Home</b><small class="link-url">~</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                    <span><b class="link-name">Home</b><small class="link-url">~</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
                 </a>
                 <a class="link-row" href="../../index.html#projecten">
-                    <span class="link-number">02</span><span><b class="link-name">Projecten</b><small class="link-url">~/projecten</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                    <span><b class="link-name">Projecten</b><small class="link-url">~/projecten</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
                 </a>
                 <a class="link-row" href="../../index.html#over">
-                    <span class="link-number">03</span><span><b class="link-name">Over</b><small class="link-url">~/over</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                    <span><b class="link-name">Over</b><small class="link-url">~/over</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
                 </a>
                 <a class="link-row" href="../../index.html#contact">
-                    <span class="link-number">04</span><span><b class="link-name">Contact</b><small class="link-url">dias.stas@pm.me</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                    <span><b class="link-name">Contact</b><small class="link-url">dias.stas@pm.me</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
                 </a>
             </nav>
             <nav class="panel-icons" aria-label="Socials">

@@ -59,8 +59,6 @@
     <script src="../../scripts/pageTransition.js" defer></script>
     <script src="../../scripts/cursor.js" defer></script>
     <script src="../../scripts/getYear.js" defer></script>
-    <script src="../../scripts/title.js" defer></script>
-    <script src="../../scripts/reveal.js" defer></script>
     <script src="../../scripts/pictureSymbols.js" defer></script>
     <script src="../../scripts/popup.js" defer></script>
     <script src="../../scripts/card.js" defer></script>
@@ -122,15 +120,11 @@
         </div>
 
         <div class="row title compact">
-            <div class="title-label"><span><span class="title-star">&#10035;</span> ALLE PROJECTEN — 07</span><span class="title-star">&#10035;</span></div>
-            <div class="echo echo-far" aria-hidden="true">PROJECTEN</div>
-            <div class="echo echo-near" aria-hidden="true">PROJECTEN</div>
             <h1>PROJECTEN</h1>
         </div>
 
         <!-- how many there are, and the filter: everything, or one kind (projectFilter.js) -->
         <div class="row section-head projects-head">
-            <div class="cell section-number" aria-hidden="true">07</div>
             <p class="cell section-prompt section-output" id="projects-found" aria-live="polite">&gt; 7 projecten gevonden</p>
             <div class="cell projects-filter" role="group" aria-label="Filter op soort">
                 <button class="pill is-active" type="button" data-filter="all" aria-pressed="true">alles <span class="filter-count">07</span></button>
@@ -143,7 +137,6 @@
         <!-- every project as one clean row: number, name and a line about it, type and stack, a picture, GO -->
         <nav class="row project-list" aria-label="Projecten">
             <a class="project-row" href="personal-website.html" data-kind="web">
-                <span class="project-row-number">01</span>
                 <span class="project-row-main">
                     <b class="project-row-name">personal-website/</b>
                     <span class="project-row-about">Deze site. Vanilla HTML, CSS en JavaScript met een live gerenderde ASCII-donut.</span>
@@ -157,7 +150,6 @@
                 <span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
             </a>
             <a class="project-row" href="slashyos.html" data-kind="systeem">
-                <span class="project-row-number">02</span>
                 <span class="project-row-main">
                     <b class="project-row-name">SlashyOS/</b>
                     <span class="project-row-about">Mijn NixOS-configuratie voor laptop en desktop, uit één flake.</span>
@@ -171,7 +163,6 @@
                 <span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
             </a>
             <a class="project-row" href="blog.html" data-kind="web">
-                <span class="project-row-number">03</span>
                 <span class="project-row-main">
                     <b class="project-row-name">blog/</b>
                     <span class="project-row-about">Waar ik schrijf over wat ik bouw, wat stukging en hoe ik het oploste. Zola, met PagesCMS om posts te maken.</span>
@@ -185,7 +176,6 @@
                 <span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
             </a>
             <a class="project-row" href="https://join.errornoslash.be" target="_blank" rel="noopener" data-kind="server">
-                <span class="project-row-number">04</span>
                 <span class="project-row-main">
                     <b class="project-row-name">ds-network/</b>
                     <span class="project-row-about">Een kleine Minecraft-server voor vrienden: een join-site met live status, een eigen Velocity-plugin voor de whitelist en de hele serverstack in Docker.</span>
@@ -199,7 +189,6 @@
                 <span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
             </a>
             <a class="project-row" href="https://docs.errornoslash.be/homelab/" target="_blank" rel="noopener" data-kind="server">
-                <span class="project-row-number">05</span>
                 <span class="project-row-main">
                     <b class="project-row-name">homelab/</b>
                     <span class="project-row-about">Mijn thuisserver: NixOS uit één flake, Docker-stacks met versleutelde secrets (sops) en elke nacht een back-up.</span>
@@ -213,7 +202,6 @@
                 <span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
             </a>
             <a class="project-row" href="https://contact.errornoslash.be" target="_blank" rel="noopener" data-kind="web">
-                <span class="project-row-number">06</span>
                 <span class="project-row-main">
                     <b class="project-row-name">contact/</b>
                     <span class="project-row-about">Mijn linkpagina: wie ik ben en de zes deuren om me te bereiken.</span>
@@ -227,7 +215,6 @@
                 <span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
             </a>
             <a class="project-row" href="https://docs.errornoslash.be" target="_blank" rel="noopener" data-kind="web">
-                <span class="project-row-number">07</span>
                 <span class="project-row-main">
                     <b class="project-row-name">docs/</b>
                     <span class="project-row-about">Mijn documentatie: elk project uitgeschreven, in de stijl van mijn andere sites.</span>
@@ -245,13 +232,13 @@
         <!-- where the code lives, and the way back -->
         <nav class="row doors project-doors" aria-label="Links">
             <a class="link-row" href="https://github.com/ErrorNoSlash" target="_blank" rel="noopener">
-                <span class="link-number">01</span><span><b class="link-name">GitHub</b><small class="link-url">github.com/ErrorNoSlash</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                <span><b class="link-name">GitHub</b><small class="link-url">github.com/ErrorNoSlash</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
             </a>
             <a class="link-row" href="https://gitlab.com/ErrorN0Slash/" target="_blank" rel="noopener">
-                <span class="link-number">02</span><span><b class="link-name">GitLab</b><small class="link-url">gitlab.com/ErrorN0Slash</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                <span><b class="link-name">GitLab</b><small class="link-url">gitlab.com/ErrorN0Slash</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
             </a>
             <a class="link-row" href="../../index.html#projecten">
-                <span class="link-number">03</span><span><b class="link-name">Terug</b><small class="link-url">~/</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                <span><b class="link-name">Terug</b><small class="link-url">~/</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
             </a>
         </nav>
 
@@ -270,20 +257,20 @@
         <section class="panel" id="panel-menu" data-hash data-phone-only role="dialog" aria-modal="true" aria-label="Menu">
             <div class="panel-head">
                 <span>dias@stas:~$ ls</span>
-                <button class="pill" type="button" data-close>sluit &#10005;</button>
+                <button class="pill" type="button" data-close>sluit <span class="close-icon" aria-hidden="true"></span></button>
             </div>
             <nav class="panel-body" aria-label="Menu">
                 <a class="link-row" href="../../index.html#home">
-                    <span class="link-number">01</span><span><b class="link-name">Home</b><small class="link-url">~</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                    <span><b class="link-name">Home</b><small class="link-url">~</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
                 </a>
                 <a class="link-row" href="../../index.html#projecten">
-                    <span class="link-number">02</span><span><b class="link-name">Projecten</b><small class="link-url">~/projecten</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                    <span><b class="link-name">Projecten</b><small class="link-url">~/projecten</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
                 </a>
                 <a class="link-row" href="../../index.html#over">
-                    <span class="link-number">03</span><span><b class="link-name">Over</b><small class="link-url">~/over</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                    <span><b class="link-name">Over</b><small class="link-url">~/over</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
                 </a>
                 <a class="link-row" href="../../index.html#contact">
-                    <span class="link-number">04</span><span><b class="link-name">Contact</b><small class="link-url">dias.stas@pm.me</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                    <span><b class="link-name">Contact</b><small class="link-url">dias.stas@pm.me</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
                 </a>
             </nav>
             <nav class="panel-icons" aria-label="Socials">

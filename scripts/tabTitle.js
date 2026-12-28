@@ -55,4 +55,4 @@ function tick() {
 }
 
 /* start typing in the tab title (not inside the small live preview: that page has no tab of its own) */
-if (window.self === window.top) tick();
+if (window.self === window.top && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) tick();

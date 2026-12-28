@@ -47,7 +47,7 @@ function updateProgress() {
     const progress = canFinish ? timeProgress : Math.min(timeProgress, 0.9);
     const percent = Math.round(progress * 100);
 
-    preloaderFill.style.width = `${percent}%`;
+    preloaderFill.style.transform = `scaleX(${percent / 100})`;
     preloaderCount.textContent = percent;
 
     if (percent < 100) requestAnimationFrame(updateProgress);

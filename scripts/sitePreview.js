@@ -66,7 +66,17 @@ function startPreviewTour() {
 previewTabs.forEach(function (tab, index) {
     tab.addEventListener("click", function () {
         showPreviewScreen(index);
-        startPreviewTour();
+        isTourStopped = true;
+        updatePreviewTour();
+    });
+});
+
+/* resting the mouse on the window holds the tour, so it can be read */
+["pointerenter", "pointerleave"].forEach(function (type) {
+    previewWindow.closest(".project-window").addEventListener(type, function (e) {
+        if (e.pointerType !== "mouse") return;
+        isPreviewHovered = type === "pointerenter";
+        updatePreviewTour();
     });
 });
 
@@ -75,8 +85,11 @@ new ResizeObserver(scalePreview).observe(previewWindow);
 
 // the tour only runs while the preview can be seen: not when it is scrolled away or the tab is hidden
 let isPreviewInView = true;
+// it stops for good once someone picks a screen, waits while the mouse is on it, and never starts for less motion
+let isTourStopped = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let isPreviewHovered = false;
 function updatePreviewTour() {
-    const shouldRun = isPreviewLoaded && isPreviewInView && !document.hidden;
+    const shouldRun = !isTourStopped && !isPreviewHovered && isPreviewLoaded && isPreviewInView && !document.hidden;
     if (shouldRun && previewTimer === null) startPreviewTour();
     if (!shouldRun && previewTimer !== null) {
         clearInterval(previewTimer);

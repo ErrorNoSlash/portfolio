@@ -59,8 +59,6 @@
     <script src="../../scripts/pageTransition.js" defer></script>
     <script src="../../scripts/cursor.js" defer></script>
     <script src="../../scripts/getYear.js" defer></script>
-    <script src="../../scripts/title.js" defer></script>
-    <script src="../../scripts/reveal.js" defer></script>
     <script src="../../scripts/pictureSymbols.js" defer></script>
     <script src="../../scripts/popup.js" defer></script>
     <script src="../../scripts/card.js" defer></script>
@@ -121,9 +119,6 @@
         </div>
 
         <div class="row title compact">
-            <div class="title-label"><span><span class="title-star">&#10035;</span> PROJECT 03 / 03 — BLOG/</span><span class="title-star">&#10035;</span></div>
-            <div class="echo echo-far" aria-hidden="true">BLOG</div>
-            <div class="echo echo-near" aria-hidden="true">BLOG</div>
             <h1>BLOG</h1>
         </div>
 
@@ -131,7 +126,6 @@
         <div class="row project-body project-blog">
             <div class="project-story">
                 <div class="project-text">
-                    <span class="caption">cat blog.md</span>
                     <p>Mijn blog, gehost op GitHub Pages en live op <a href="https://blog.errornoslash.be" target="_blank" rel="noopener">blog.errornoslash.be</a>. Hier documenteer ik de projecten die ik maak.</p>
                     <p class="project-more">Gebouwd met Zola: één binary, geen runtime, output is gewoon statische HTML. Het Terminus-thema zit als git submodule in de repo, met daarbovenop een eigen kleurenschema in CSS-variabelen. Posts zijn Markdown-bestanden met wat front matter, en een push naar main bouwt en deployt de site.</p>
                     <ul class="chips" aria-label="Stack"><li>zola</li><li>rust</li></ul>
@@ -139,11 +133,11 @@
                 <div class="project-features">
                     <span class="caption project-features-head">ls ./features — 05</span>
                     <ol class="feature-list">
-                        <li><span class="feature-number">01</span><span class="feature-text">statisch gegenereerd met Zola, geen runtime nodig</span></li>
-                        <li><span class="feature-number">02</span><span class="feature-text">eigen licht/donker kleurenschema bovenop Terminus</span></li>
-                        <li><span class="feature-number">03</span><span class="feature-text">tags met een eigen pagina en feed per term</span></li>
-                        <li><span class="feature-number">04</span><span class="feature-text">nix devshell voor een reproduceerbare build</span></li>
-                        <li><span class="feature-number">05</span><span class="feature-text">posts schrijven is één Markdown-bestand toevoegen</span></li>
+                        <li><span class="feature-text">statisch gegenereerd met Zola, geen runtime nodig</span></li>
+                        <li><span class="feature-text">eigen licht/donker kleurenschema bovenop Terminus</span></li>
+                        <li><span class="feature-text">tags met een eigen pagina en feed per term</span></li>
+                        <li><span class="feature-text">nix devshell voor een reproduceerbare build</span></li>
+                        <li><span class="feature-text">posts schrijven is één Markdown-bestand toevoegen</span></li>
                     </ol>
                 </div>
             </div>
@@ -181,13 +175,13 @@ een Markdown-bestand.</pre>
         <!-- the links: cards that press in, like the doors on the landing -->
         <nav class="row doors project-doors" aria-label="Links">
             <a class="link-row" href="https://blog.errornoslash.be" target="_blank" rel="noopener">
-                <span class="link-number">01</span><span><b class="link-name">Live</b><small class="link-url">blog.errornoslash.be</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                <span><b class="link-name">Live</b><small class="link-url">blog.errornoslash.be</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
             </a>
             <a class="link-row" href="https://github.com/ErrorNoSlash/blog" target="_blank" rel="noopener">
-                <span class="link-number">02</span><span><b class="link-name">Code</b><small class="link-url">github.com/ErrorNoSlash/blog</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                <span><b class="link-name">Code</b><small class="link-url">github.com/ErrorNoSlash/blog</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
             </a>
             <a class="link-row" href="../../index.html#projecten">
-                <span class="link-number">03</span><span><b class="link-name">Terug</b><small class="link-url">~/projecten</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                <span><b class="link-name">Terug</b><small class="link-url">~/projecten</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
             </a>
         </nav>
 
@@ -206,20 +200,20 @@ een Markdown-bestand.</pre>
         <section class="panel" id="panel-menu" data-hash data-phone-only role="dialog" aria-modal="true" aria-label="Menu">
             <div class="panel-head">
                 <span>dias@stas:~$ ls</span>
-                <button class="pill" type="button" data-close>sluit &#10005;</button>
+                <button class="pill" type="button" data-close>sluit <span class="close-icon" aria-hidden="true"></span></button>
             </div>
             <nav class="panel-body" aria-label="Menu">
                 <a class="link-row" href="../../index.html#home">
-                    <span class="link-number">01</span><span><b class="link-name">Home</b><small class="link-url">~</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                    <span><b class="link-name">Home</b><small class="link-url">~</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
                 </a>
                 <a class="link-row" href="../../index.html#projecten">
-                    <span class="link-number">02</span><span><b class="link-name">Projecten</b><small class="link-url">~/projecten</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                    <span><b class="link-name">Projecten</b><small class="link-url">~/projecten</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
                 </a>
                 <a class="link-row" href="../../index.html#over">
-                    <span class="link-number">03</span><span><b class="link-name">Over</b><small class="link-url">~/over</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                    <span><b class="link-name">Over</b><small class="link-url">~/over</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
                 </a>
                 <a class="link-row" href="../../index.html#contact">
-                    <span class="link-number">04</span><span><b class="link-name">Contact</b><small class="link-url">dias.stas@pm.me</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                    <span><b class="link-name">Contact</b><small class="link-url">dias.stas@pm.me</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
                 </a>
             </nav>
             <nav class="panel-icons" aria-label="Socials">

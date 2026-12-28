@@ -34,3 +34,9 @@ try {
         if (bar) bar.content = "#e4e4e4";
     }
 } catch (error) { }
+
+// iphones only show :active styles once something listens for touches
+document.addEventListener("touchstart", function () { }, { passive: true });
+
+// iphones only show a pressed button (:active) when something listens for touches
+document.addEventListener("touchstart", function () { }, { passive: true });

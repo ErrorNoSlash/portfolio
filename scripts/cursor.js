@@ -3,7 +3,8 @@
   on a 60hz laptop, a 144hz monitor or a 4k screen at any windows scale*/
 const cursorDot = document.querySelector("[data-cursor-dot]");
 const cursorOutline = document.querySelector("[data-cursor-outline]");
-const cursorFollow = 0.2;
+// with less motion asked for, the ring sits right on the pointer
+const cursorFollow = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 0.2;
 const cursorGrow = 2;
 const cursorPress = 0.8;
 const cursorLinks = "a, button, label, input, textarea";

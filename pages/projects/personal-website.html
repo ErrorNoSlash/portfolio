@@ -59,8 +59,6 @@
     <script src="../../scripts/pageTransition.js" defer></script>
     <script src="../../scripts/cursor.js" defer></script>
     <script src="../../scripts/getYear.js" defer></script>
-    <script src="../../scripts/title.js" defer></script>
-    <script src="../../scripts/reveal.js" defer></script>
     <script src="../../scripts/pictureSymbols.js" defer></script>
     <script src="../../scripts/popup.js" defer></script>
     <script src="../../scripts/sitePreview.js" defer></script>
@@ -122,9 +120,6 @@
         </div>
 
         <div class="row title compact">
-            <div class="title-label"><span><span class="title-star">&#10035;</span> PROJECT 01 / 03 — PERSONAL-WEBSITE/</span><span class="title-star">&#10035;</span></div>
-            <div class="echo echo-far" aria-hidden="true">WEBSITE</div>
-            <div class="echo echo-near" aria-hidden="true">WEBSITE</div>
             <h1>WEBSITE</h1>
         </div>
 
@@ -132,26 +127,19 @@
         <div class="row project-body project-personal-website">
             <div class="project-story">
                 <div class="project-text">
-                    <span class="caption">cat personal-website.md</span>
                     <p>Deze site. Vanilla HTML, CSS en JavaScript — geen frameworks, geen build-stap.</p>
                     <p class="project-more">Herbouwd in dezelfde stijl als mijn contactpagina: één groot raster van lijnen, twee lettertypes en verder alleen zwart en wit. De ASCII-donut op de homepage wordt nog altijd live gerenderd.</p>
                     <ul class="chips" aria-label="Stack"><li>html</li><li>css</li><li>js</li></ul>
                 </div>
-                <div class="status project-stats" role="group" aria-label="De site in cijfers">
-                    <div class="status-item"><span class="caption">frameworks</span><span class="status-value">0</span></div>
-                    <div class="status-item"><span class="caption">build-stappen</span><span class="status-value">0</span></div>
-                    <div class="status-item"><span class="caption">scripts</span><span class="status-value">20</span></div>
-                    <div class="status-item"><span class="caption">schermen</span><span class="status-value">04</span></div>
-                </div>
                 <div class="project-features">
                     <span class="caption project-features-head">ls ./features — 06</span>
                     <ol class="feature-list">
-                        <li><span class="feature-number">01</span><span class="feature-text">live gerenderde ASCII-donut</span></li>
-                        <li><span class="feature-number">02</span><span class="feature-text">terminal-preloader met voortgangsbalk</span></li>
-                        <li><span class="feature-number">03</span><span class="feature-text">gordijn-overgang tussen de pagina's</span></li>
-                        <li><span class="feature-number">04</span><span class="feature-text">licht en donker thema dat het systeem volgt</span></li>
-                        <li><span class="feature-number">05</span><span class="feature-text">eigen cursor: een punt met een ring</span></li>
-                        <li><span class="feature-number">06</span><span class="feature-text">volledig responsive, van telefoon tot 4k-scherm</span></li>
+                        <li><span class="feature-text">live gerenderde ASCII-donut</span></li>
+                        <li><span class="feature-text">terminal-preloader met voortgangsbalk</span></li>
+                        <li><span class="feature-text">gordijn-overgang tussen de pagina's</span></li>
+                        <li><span class="feature-text">licht en donker thema dat het systeem volgt</span></li>
+                        <li><span class="feature-text">eigen cursor: een punt met een ring</span></li>
+                        <li><span class="feature-text">volledig responsive, van telefoon tot 4k-scherm</span></li>
                     </ol>
                 </div>
             </div>
@@ -160,15 +148,15 @@
                     <div class="project-window-bar">
                         <span class="caption">live / hello.errornoslash.be</span>
                         <nav class="site-preview-tabs" aria-label="Schermen van de site">
-                            <button class="pill" type="button" data-screen="home">01 landing</button>
-                            <button class="pill" type="button" data-screen="projecten">02 projecten</button>
-                            <button class="pill" type="button" data-screen="over">03 over</button>
-                            <button class="pill" type="button" data-screen="contact">04 contact</button>
+                            <button class="pill" type="button" data-screen="home">landing</button>
+                            <button class="pill" type="button" data-screen="projecten">projecten</button>
+                            <button class="pill" type="button" data-screen="over">over</button>
+                            <button class="pill" type="button" data-screen="contact">contact</button>
                         </nav>
                     </div>
                     <!-- the real home page, scaled down (sitePreview.js) -->
                     <div class="project-window-body site-preview-window">
-                        <iframe src="../../index.html?via=curtain" title="De homepage, verkleind" tabindex="-1"></iframe>
+                        <iframe src="../../index.html?via=curtain" title="De homepage, verkleind" tabindex="-1" loading="lazy"></iframe>
                     </div>
                     <span class="sticker">/0 frameworks/</span>
                 </div>
@@ -178,10 +166,10 @@
         <!-- the links: cards that press in, like the doors on the landing -->
         <nav class="row doors project-doors" aria-label="Links">
             <a class="link-row" href="https://github.com/ErrorNoSlash/portfolio" target="_blank" rel="noopener">
-                <span class="link-number">01</span><span><b class="link-name">Code</b><small class="link-url">github.com/ErrorNoSlash/portfolio</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                <span><b class="link-name">Code</b><small class="link-url">github.com/ErrorNoSlash/portfolio</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
             </a>
             <a class="link-row" href="../../index.html#projecten">
-                <span class="link-number">02</span><span><b class="link-name">Terug</b><small class="link-url">~/projecten</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                <span><b class="link-name">Terug</b><small class="link-url">~/projecten</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
             </a>
         </nav>
 
@@ -200,20 +188,20 @@
         <section class="panel" id="panel-menu" data-hash data-phone-only role="dialog" aria-modal="true" aria-label="Menu">
             <div class="panel-head">
                 <span>dias@stas:~$ ls</span>
-                <button class="pill" type="button" data-close>sluit &#10005;</button>
+                <button class="pill" type="button" data-close>sluit <span class="close-icon" aria-hidden="true"></span></button>
             </div>
             <nav class="panel-body" aria-label="Menu">
                 <a class="link-row" href="../../index.html#home">
-                    <span class="link-number">01</span><span><b class="link-name">Home</b><small class="link-url">~</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                    <span><b class="link-name">Home</b><small class="link-url">~</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
                 </a>
                 <a class="link-row" href="../../index.html#projecten">
-                    <span class="link-number">02</span><span><b class="link-name">Projecten</b><small class="link-url">~/projecten</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                    <span><b class="link-name">Projecten</b><small class="link-url">~/projecten</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
                 </a>
                 <a class="link-row" href="../../index.html#over">
-                    <span class="link-number">03</span><span><b class="link-name">Over</b><small class="link-url">~/over</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                    <span><b class="link-name">Over</b><small class="link-url">~/over</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
                 </a>
                 <a class="link-row" href="../../index.html#contact">
-                    <span class="link-number">04</span><span><b class="link-name">Contact</b><small class="link-url">dias.stas@pm.me</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                    <span><b class="link-name">Contact</b><small class="link-url">dias.stas@pm.me</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
                 </a>
             </nav>
             <nav class="panel-icons" aria-label="Socials">

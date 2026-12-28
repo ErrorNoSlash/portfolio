@@ -60,13 +60,9 @@
     <script src="scripts/cursor.js" defer></script>
     <script src="scripts/getYear.js" defer></script>
     <script src="scripts/tabTitle.js" defer></script>
-    <script src="scripts/title.js" defer></script>
-    <script src="scripts/reveal.js" defer></script>
     <script src="scripts/marquee.js" defer></script>
-    <script src="scripts/typedIntro.js" defer></script>
     <script src="scripts/asciiDonut.js" defer></script>
     <script src="scripts/navOnScroll.js" defer></script>
-    <script src="scripts/scrollSnap.js" defer></script>
     <script src="scripts/localTime.js" defer></script>
     <script src="scripts/cardSpotlight.js" defer></script>
     <script src="scripts/pictureSymbols.js" defer></script>
@@ -141,23 +137,19 @@
         </div>
 
         <!-- 01: landing -->
-        <section class="screen landing" id="home" data-command="./portfolio" aria-label="Home">
+        <section class="screen hero-block" id="home" data-command="./portfolio" aria-label="Home">
 
-            <div class="row title hero">
-                <div class="title-label"><span><span class="title-star">&#10035;</span> DIAS + STAS</span><span class="title-star">&#10035;</span></div>
-                <div class="echo echo-far" aria-hidden="true">PORTFOLIO</div>
-                <div class="echo echo-near" aria-hidden="true">PORTFOLIO</div>
-                <h1>PORTFOLIO</h1>
-            </div>
-            <!-- intro: who I am on the left, the ascii donut on a tilted card on the right -->
-            <div class="row intro">
-                <div class="cell intro-text">
-                    <small class="stage-label">{ whoami }</small>
-                    <p class="typed-line" id="typed-line" data-text="hey, ik ben dias stas"><span class="visually-hidden">hey, ik ben dias stas</span><span class="typed-text" aria-hidden="true"></span><span class="caret"></span></p>
+            <div class="row hero-row">
+                <div class="hero-text">
+                    <h1>Dias<br>Stas</h1>
                     <p class="intro-statement">front-end developer — ik bouw <mark>websites</mark>, mobiele apps &amp; software.</p>
                     <ul class="chips" aria-label="Stack"><li>html</li><li>css</li><li>javascript</li></ul>
+                    <div class="hero-actions">
+                        <a class="brut-button is-filled" href="#projecten">bekijk projecten</a>
+                        <a class="brut-button" href="#contact">mail me</a>
+                    </div>
                 </div>
-                <div class="cell intro-visual" aria-hidden="true">
+                <div class="hero-visual" aria-hidden="true">
                     <div class="donut-card">
                         <span class="caption donut-card-label">asciiDonut.js</span>
                         <div class="ascii"><pre id="ascii-art"></pre></div>
@@ -166,109 +158,77 @@
                 </div>
             </div>
 
-            <!-- the three doors to the other screens: big cards that press in -->
-            <nav class="row doors" aria-label="Naar een sectie">
-                <a class="link-row" href="#projecten">
-                    <span class="link-number">01</span><span><b class="link-name">Projecten</b><small class="link-url">ls ./projecten — 07 stuks</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
-                </a>
-                <a class="link-row" href="#over">
-                    <span class="link-number">02</span><span><b class="link-name">Over</b><small class="link-url">cat over.txt — wie, wat, skills</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
-                </a>
-                <a class="link-row" href="#contact">
-                    <span class="link-number">03</span><span><b class="link-name">Contact</b><small class="link-url">dias.stas@pm.me</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
-                </a>
-            </nav>
-
             <div class="row marquee" aria-hidden="true"><span>FRONT-END DEVELOPER * DRIVEN BY CURIOSITY * </span></div>
 
         </section>
 
-        <!-- 02: projecten -->
-        <section class="screen" id="projecten" data-command="ls ./projecten" aria-label="Projecten">
-
-            <div class="row section-head">
-                <div class="cell section-number" aria-hidden="true">02</div>
-                <p class="cell section-prompt section-output">&gt; 3 van de 7 projecten — de rest staat onderaan</p>
-                <div class="cell section-caption"><span class="caption">PROJECTEN / UITGELICHT</span></div>
+        <section class="screen row block" id="projecten" data-command="ls ./projecten" aria-label="Projecten">
+            <div class="block-head">
+                <h2>Projecten</h2>
+                <a class="brut-button" href="pages/projects/index.html">filter alle 07</a>
             </div>
-            <div class="row title compact">
-                <div class="title-label"><span><span class="title-star">&#10035;</span> WAT IK BOUW</span><span class="title-star">&#10035;</span></div>
-                <div class="echo echo-far" aria-hidden="true">PROJECTEN</div>
-                <div class="echo echo-near" aria-hidden="true">PROJECTEN</div>
-                <h2>PROJECTEN</h2>
-            </div>
-            <!-- the projects as three folders side by side, they lift when you point at them -->
-            <nav class="row project-cards" aria-label="Projecten">
-                <a class="project-card" href="pages/projects/personal-website.html">
-                    <span class="project-card-tab"><span class="caption">type /</span><b>website</b></span>
-                    <span class="project-card-sheet">
-                        <span class="project-card-visual" aria-hidden="true"><span class="thumb thumb-site"><span class="thumb-site-nav">ds/<span>~$ ./portfolio</span></span><span class="thumb-site-title"><span class="thumb-site-echo thumb-site-echo-far"><span style="--letter: 0">P</span><span style="--letter: 1">O</span><span style="--letter: 2">R</span><span style="--letter: 3">T</span><span style="--letter: 4">F</span><span style="--letter: 5">O</span><span style="--letter: 6">L</span><span style="--letter: 7">I</span><span style="--letter: 8">O</span></span><span class="thumb-site-echo thumb-site-echo-near"><span style="--letter: 0">P</span><span style="--letter: 1">O</span><span style="--letter: 2">R</span><span style="--letter: 3">T</span><span style="--letter: 4">F</span><span style="--letter: 5">O</span><span style="--letter: 6">L</span><span style="--letter: 7">I</span><span style="--letter: 8">O</span></span><b class="thumb-site-word"><span style="--letter: 0">P</span><span style="--letter: 1">O</span><span style="--letter: 2">R</span><span style="--letter: 3">T</span><span style="--letter: 4">F</span><span style="--letter: 5">O</span><span style="--letter: 6">L</span><span style="--letter: 7">I</span><span style="--letter: 8">O</span></b></span><span class="thumb-site-intro"><span class="caption">{ whoami }</span><b>hey, ik ben dias stas</b><span>front-end developer — ik bouw <mark>websites</mark>, mobiele apps &amp; software.</span></span><span class="thumb-site-doors"><span>projecten</span><span>over</span><span>contact</span></span></span></span>
-                        <span class="project-card-label"><b class="project-card-name">personal-website/</b><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span></span>
-                        <span class="project-card-body">
-                            <span class="project-card-info">
-                                <span class="chips"><span>html</span><span>css</span><span>js</span></span>
-                                <span class="project-card-about">Deze site. Vanilla HTML, CSS en JavaScript met een live gerenderde ASCII-donut.</span>
-                            </span>
-                            <span class="project-card-number" aria-hidden="true">01</span>
-                        </span>
+            <nav class="work-grid" aria-label="Projecten">
+                <a class="work-card work-card-feature" href="pages/projects/slashyos.html">
+                    <span class="work-picture" aria-hidden="true"><img src="images/slashyos-480.webp" srcset="images/slashyos-480.webp 480w, images/slashyos-960.webp 960w, images/slashyos-1600.webp 1600w" sizes="(max-width: 760px) 90vw, 60vw" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
+                    <span class="work-body">
+                        <b class="work-name">SlashyOS/<span class="go-arrow" aria-hidden="true">&nearr;</span></b>
+                        <span class="work-about">Mijn NixOS-configuratie voor laptop en desktop, uit één flake.</span>
+                        <span class="chips"><span>nix</span><span>linux</span></span>
                     </span>
                 </a>
-                <a class="project-card" href="pages/projects/slashyos.html">
-                    <span class="project-card-tab"><span class="caption">type /</span><b>besturingssysteem</b></span>
-                    <span class="project-card-sheet">
-                        <span class="project-card-visual" aria-hidden="true"><span class="thumb thumb-shot"><img src="images/slashyos-960.webp" srcset="images/slashyos-480.webp 480w, images/slashyos-960.webp 960w, images/slashyos-1600.webp 1600w" sizes="(max-width: 480px) 80vw, (max-width: 760px) 45vw, 29vw" alt="" width="1600" height="1066" loading="lazy" decoding="async"><span class="thumb-shot-colour"><img src="images/slashyos-960.webp" srcset="images/slashyos-480.webp 480w, images/slashyos-960.webp 960w, images/slashyos-1600.webp 1600w" sizes="(max-width: 480px) 80vw, (max-width: 760px) 45vw, 29vw" alt="" width="1600" height="1066" loading="lazy" decoding="async"></span></span></span>
-                        <span class="project-card-label"><b class="project-card-name">SlashyOS/</b><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span></span>
-                        <span class="project-card-body">
-                            <span class="project-card-info">
-                                <span class="chips"><span>nix</span><span>linux</span></span>
-                                <span class="project-card-about">SlashyOS is een van mijn grotere projecten. Dit is het systeem dat ik gebruik op mijn laptop en desktop.</span>
-                            </span>
-                            <span class="project-card-number" aria-hidden="true">02</span>
-                        </span>
+                <a class="work-card" href="pages/projects/personal-website.html">
+                    <span class="work-picture" aria-hidden="true"><img src="images/project-website-480.webp" srcset="images/project-website-480.webp 480w, images/project-website-960.webp 960w" sizes="(max-width: 760px) 90vw, 30vw" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                    <span class="work-body">
+                        <b class="work-name">personal-website/<span class="go-arrow" aria-hidden="true">&nearr;</span></b>
+                        <span class="work-about">Deze site. Vanilla HTML, CSS en JavaScript met een live gerenderde ASCII-donut.</span>
+                        <span class="chips"><span>html</span><span>css</span><span>js</span></span>
                     </span>
                 </a>
-                <a class="project-card" href="pages/projects/blog.html">
-                    <span class="project-card-tab"><span class="caption">type /</span><b>blog</b></span>
-                    <span class="project-card-sheet">
-                        <span class="project-card-visual" aria-hidden="true"><span class="thumb thumb-page"><img src="images/blog-870.webp" srcset="images/blog-480.webp 480w, images/blog-870.webp 870w" sizes="(max-width: 760px) 92vw, 30vw" alt="" width="870" height="1114" loading="lazy" decoding="async"></span></span>
-                        <span class="project-card-label"><b class="project-card-name">blog/</b><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span></span>
-                        <span class="project-card-body">
-                            <span class="project-card-info">
-                                <span class="chips"><span>zola</span><span>rust</span></span>
-                                <span class="project-card-about">Mijn blog is ook een van mijn projecten. De blog maakt gebruik van zola &amp; pagescms voor een gui voor het maken van posts.</span>
-                            </span>
-                            <span class="project-card-number" aria-hidden="true">03</span>
-                        </span>
+                <a class="work-card" href="pages/projects/blog.html">
+                    <span class="work-picture" aria-hidden="true"><img src="images/blog-480.webp" srcset="images/blog-480.webp 480w, images/blog-870.webp 870w" sizes="(max-width: 760px) 90vw, 30vw" alt="" width="480" height="615" loading="lazy" decoding="async"></span>
+                    <span class="work-body">
+                        <b class="work-name">blog/<span class="go-arrow" aria-hidden="true">&nearr;</span></b>
+                        <span class="work-about">Waar ik schrijf over wat ik bouw, wat stukging en hoe ik het oploste. Zola, met PagesCMS om posts te maken.</span>
+                        <span class="chips"><span>zola</span><span>rust</span></span>
+                    </span>
+                </a>
+                <a class="work-card" href="https://join.errornoslash.be" target="_blank" rel="noopener">
+                    <span class="work-picture" aria-hidden="true"><img src="images/project-ds-network-480.webp" srcset="images/project-ds-network-480.webp 480w, images/project-ds-network-960.webp 960w" sizes="(max-width: 760px) 90vw, 30vw" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                    <span class="work-body">
+                        <b class="work-name">ds-network/<span class="go-arrow" aria-hidden="true">&nearr;</span></b>
+                        <span class="work-about">Een kleine Minecraft-server voor vrienden: een join-site met live status, een eigen Velocity-plugin voor de whitelist en de hele serverstack in Docker.</span>
+                        <span class="chips"><span>html</span><span>css</span><span>js</span><span>java</span><span>docker</span></span>
+                    </span>
+                </a>
+                <a class="work-card" href="https://docs.errornoslash.be/homelab/" target="_blank" rel="noopener">
+                    <span class="work-picture" aria-hidden="true"><span class="work-terminal"><span>slashy@thalamus:~$</span><span>systemctl status</span><span>● running · nixos</span></span></span>
+                    <span class="work-body">
+                        <b class="work-name">homelab/<span class="go-arrow" aria-hidden="true">&nearr;</span></b>
+                        <span class="work-about">Mijn thuisserver: NixOS uit één flake, Docker-stacks met versleutelde secrets (sops) en elke nacht een back-up.</span>
+                        <span class="chips"><span>nix</span><span>docker</span></span>
+                    </span>
+                </a>
+                <a class="work-card" href="https://contact.errornoslash.be" target="_blank" rel="noopener">
+                    <span class="work-picture" aria-hidden="true"><img src="images/project-contact-480.webp" srcset="images/project-contact-480.webp 480w, images/project-contact-960.webp 960w" sizes="(max-width: 760px) 90vw, 30vw" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                    <span class="work-body">
+                        <b class="work-name">contact/<span class="go-arrow" aria-hidden="true">&nearr;</span></b>
+                        <span class="work-about">Mijn linkpagina: wie ik ben en de zes deuren om me te bereiken.</span>
+                        <span class="chips"><span>html</span><span>css</span><span>js</span></span>
+                    </span>
+                </a>
+                <a class="work-card work-card-wide" href="https://docs.errornoslash.be" target="_blank" rel="noopener">
+                    <span class="work-picture" aria-hidden="true"><img src="images/project-docs-480.webp" srcset="images/project-docs-480.webp 480w, images/project-docs-960.webp 960w" sizes="(max-width: 760px) 90vw, 60vw" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
+                    <span class="work-body">
+                        <b class="work-name">docs/<span class="go-arrow" aria-hidden="true">&nearr;</span></b>
+                        <span class="work-about">Mijn documentatie: elk project uitgeschreven, in de stijl van mijn andere sites.</span>
+                        <span class="chips"><span>zensical</span><span>markdown</span><span>css</span></span>
                     </span>
                 </a>
             </nav>
-
-            <!-- the way to every project, as a big filled bar under the cards: hard to miss -->
-            <a class="row all-projects-bar" href="pages/projects/index.html">
-                <span class="all-projects-bar-count">+04</span>
-                <span class="all-projects-bar-text">
-                    <b class="all-projects-bar-word">ALLE PROJECTEN</b>
-                    <small class="all-projects-bar-more">ook ds-network, homelab, contact en docs</small>
-                </span>
-                <span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
-            </a>
-
-            <div class="row marquee is-inverted" aria-hidden="true"><span>HTML · CSS · JS * NIX · LINUX * ZOLA · RUST * </span></div>
-
         </section>
 
-        <!-- 03: over -->
-        <section class="screen" id="over" data-command="cat over.txt" aria-label="Over">
-
-            <div class="row section-head">
-                <div class="cell section-number" aria-hidden="true">03</div>
-                <p class="cell section-prompt section-output">&gt; wie ik ben, wat ik kan, en waar je me vindt</p>
-                <div class="cell section-caption"><span class="caption">OVER / DIAS</span></div>
-            </div>
-            <!-- the badge on its strap on the left, the story, the skills and the socials on the right -->
-            <div class="row about-body">
-
-                <!-- the badge: the possessed portrait (pictureSymbols.js) and the name, with a spotlight (cardSpotlight.js) -->
+        <section class="screen row block" id="over" data-command="cat over.txt" aria-label="Over">
+            <div class="about-grid">
                 <div class="badge-desk">
                     <span class="badge-strap" aria-hidden="true"></span>
                     <article class="profile-card badge">
@@ -278,7 +238,6 @@
                             <canvas class="symbol-grid" aria-hidden="true"></canvas>
                         </div>
                         <div class="badge-info">
-                            <small class="card-label">{ whoami }</small>
                             <b class="card-name">Dias Stas</b>
                             <small class="card-role">[ front-end developer ]</small>
                         </div>
@@ -286,6 +245,28 @@
                     </article>
 
                     <!-- a note taped under the badge: what I am busy with right now -->
+
+                </div>
+                <div class="about-story">
+                    <h2 class="about-lead">Ik bouw graag dingen voor het <mark>web</mark>.</h2>
+                    <p class="about-intro">Van kleine experimenten tot volledige interfaces. Momenteel verdiep ik me verder in
+                            front-end development, en ik ben altijd op zoek naar nieuwe projecten om van te leren.</p>
+                    <ol class="about-points" aria-label="Waar ik op let">
+                            <li><span>schone<b>code</b></span></li>
+                            <li><span>subtiele<b>details</b></span></li>
+                            <li><span>snelle<b>interfaces</b></span></li>
+                        </ol>
+                    <div class="skills">
+                        <span class="caption">ls ./skills — 06</span>
+                        <ul class="skill-stickers" aria-label="Skills">
+                            <li class="skill">html</li>
+                            <li class="skill">css</li>
+                            <li class="skill">javascript</li>
+                            <li class="skill">gsap</li>
+                            <li class="skill">git</li>
+                            <li class="skill">responsive design</li>
+                        </ul>
+                    </div>
                     <div class="now-note">
                         <span class="now-tape" aria-hidden="true"></span>
                         <p class="now-title">~/now.txt</p>
@@ -298,78 +279,17 @@
                         <p class="now-updated">bijgewerkt: okt 2026</p>
                     </div>
                 </div>
-
-                <div class="about">
-                    <!-- the story: one big line, a calm paragraph and what I care about as three numbered points -->
-                    <div class="about-text">
-                        <span class="caption">cat over.txt</span>
-                        <p class="about-lead">Ik bouw graag dingen voor het <mark>web</mark>.</p>
-                        <p class="about-intro">Van kleine experimenten tot volledige interfaces. Momenteel verdiep ik me verder in
-                            front-end development, en ik ben altijd op zoek naar nieuwe projecten om van te leren.</p>
-                        <ol class="about-points" aria-label="Waar ik op let">
-                            <li><span class="about-point-number">01</span><span>schone<b>code</b></span></li>
-                            <li><span class="about-point-number">02</span><span>subtiele<b>details</b></span></li>
-                            <li><span class="about-point-number">03</span><span>snelle<b>interfaces</b></span></li>
-                        </ol>
-                    </div>
-                    <div class="skills">
-                        <span class="caption">ls ./skills — 06</span>
-                        <ul class="skill-stickers" aria-label="Skills">
-                            <li class="skill">html</li>
-                            <li class="skill">css</li>
-                            <li class="skill">javascript</li>
-                            <li class="skill">gsap</li>
-                            <li class="skill">git</li>
-                            <li class="skill">responsive design</li>
-                        </ul>
-                    </div>
-                    <nav class="social-grid" aria-label="Socials">
-                        <a class="social-tile" href="https://blog.errornoslash.be/" target="_blank" rel="noopener">
-                            <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-blog"/></svg>
-                            <span class="social-text"><b>Blog</b><small>blog.errornoslash.be</small></span>
-                            <span class="social-arrow" aria-hidden="true">&nearr;</span>
-                        </a>
-                        <a class="social-tile" href="https://github.com/ErrorNoSlash" target="_blank" rel="noopener">
-                            <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-github"/></svg>
-                            <span class="social-text"><b>GitHub</b><small>github.com/ErrorNoSlash</small></span>
-                            <span class="social-arrow" aria-hidden="true">&nearr;</span>
-                        </a>
-                        <a class="social-tile" href="https://gitlab.com/ErrorN0Slash/" target="_blank" rel="noopener">
-                            <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-gitlab"/></svg>
-                            <span class="social-text"><b>GitLab</b><small>gitlab.com/ErrorN0Slash</small></span>
-                            <span class="social-arrow" aria-hidden="true">&nearr;</span>
-                        </a>
-                        <a class="social-tile" href="https://mastodon.social/@slashy" target="_blank" rel="me noopener">
-                            <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-mastodon"/></svg>
-                            <span class="social-text"><b>Mastodon</b><small>@slashy@mastodon.social</small></span>
-                            <span class="social-arrow" aria-hidden="true">&nearr;</span>
-                        </a>
-                    </nav>
-                </div>
-
             </div>
-
         </section>
 
-        <!-- 04: contact -->
         <section class="screen contact" id="contact" data-command='mail -s "hallo" dias.stas@pm.me' aria-label="Contact">
-
-            <div class="row section-head">
-                <div class="cell section-number" aria-hidden="true">04</div>
-                <p class="cell section-prompt section-output">&gt; 1 adres gevonden — schrijf hieronder, of mail direct</p>
-                <div class="cell section-caption"><span class="caption">CONTACT / MAIL</span></div>
-            </div>
-            <a class="row title mail-title" href="mailto:dias.stas@pm.me">
-                <div class="title-label"><span><span class="title-star">&#10035;</span> HEB JE EEN PROJECT, EEN VRAAG OF GEWOON ZIN OM TE PRATEN OVER CODE?</span><span class="title-star">&#10035;</span></div>
-                <div class="echo echo-far" aria-hidden="true">ZEG HALLO</div>
-                <div class="echo echo-near" aria-hidden="true">ZEG HALLO</div>
-                <h2>ZEG HALLO</h2>
-            </a>
-            <!-- a mail window with a stamp on the left, the address and the socials on the right -->
-            <div class="row contact-body">
-
-                <!-- the mail window: opens your own mail app with everything filled in (mailComposer.js) -->
-                <div class="mail-desk">
+            <div class="row block">
+                <div class="block-head">
+                    <h2>Zeg hallo</h2>
+                    <p>Heb je een project, een vraag of gewoon zin om te praten over code?</p>
+                </div>
+                <div class="contact-grid">
+                    <div class="mail-desk">
                     <form class="mail-window" id="mail-composer" data-mail="dias.stas@pm.me" aria-label="Schrijf een mail">
                         <div class="mail-window-bar">
                             <span class="mail-window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -391,14 +311,11 @@
                         <span class="stamp" aria-hidden="true"><b>ds/</b><span>2026</span></span>
                     </form>
                 </div>
-
-                <!-- the address with a copy button (copy.js) and a status window with my local time (localTime.js) -->
-                <aside class="contact-side">
+                    <aside class="contact-side">
                     <div class="mail-direct">
-                        <span class="caption">of mail direct</span>
                         <b class="mail-address">dias.stas@pm.me</b>
                         <div class="mail-actions">
-                            <button class="pill" type="button" data-copy="dias.stas@pm.me" data-copied="gekopieerd ✓" data-copy-failed="lukt niet hier">kopieer</button>
+                            <button class="pill" type="button" data-copy="dias.stas@pm.me" aria-live="polite" data-copied="gekopieerd ✓" data-copy-failed="lukt niet hier">kopieer</button>
                             <a class="pill" href="mailto:dias.stas@pm.me">open mail <span class="go-arrow" aria-hidden="true">&nearr;</span></a>
                         </div>
                     </div>
@@ -419,10 +336,9 @@
                         <p class="status-window-hint">&gt; schrijf gerust, ik lees alles<span class="caret"></span></p>
                     </div>
                 </aside>
-
+                </div>
             </div>
 
-            <!-- the socials, part of the footer: icon, name and handle, the arrow turns when pointed at -->
             <nav class="row icon-row" aria-label="Socials in de footer">
                 <a class="icon-link" href="https://blog.errornoslash.be/" target="_blank" rel="noopener" aria-label="Blog" title="Blog">
                     <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-blog"/></svg><span class="icon-text"><span class="icon-label">Blog</span><small class="icon-handle">blog.errornoslash.be</small></span><span class="go-arrow" aria-hidden="true">&nearr;</span>
@@ -441,7 +357,6 @@
                 </a>
             </nav>
 
-            <!-- the footer bar: the name, the year and small chips, centred on desktop, spread out on phones (like the blog and the minecraft site) -->
             <footer class="row site-footer">
                 <div class="footer-pill">
                     <span><b>Dias Stas</b> <small>&copy;<span id="year"></span></small></span>
@@ -457,20 +372,20 @@
         <section class="panel" id="panel-menu" data-hash data-phone-only role="dialog" aria-modal="true" aria-label="Menu">
             <div class="panel-head">
                 <span>dias@stas:~$ ls</span>
-                <button class="pill" type="button" data-close>sluit &#10005;</button>
+                <button class="pill" type="button" data-close>sluit <span class="close-icon" aria-hidden="true"></span></button>
             </div>
             <nav class="panel-body" aria-label="Menu">
                 <a class="link-row" href="#home">
-                    <span class="link-number">01</span><span><b class="link-name">Home</b><small class="link-url">~</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                    <span><b class="link-name">Home</b><small class="link-url">~</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
                 </a>
                 <a class="link-row" href="#projecten">
-                    <span class="link-number">02</span><span><b class="link-name">Projecten</b><small class="link-url">~/projecten</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                    <span><b class="link-name">Projecten</b><small class="link-url">~/projecten</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
                 </a>
                 <a class="link-row" href="#over">
-                    <span class="link-number">03</span><span><b class="link-name">Over</b><small class="link-url">~/over</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                    <span><b class="link-name">Over</b><small class="link-url">~/over</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
                 </a>
                 <a class="link-row" href="#contact">
-                    <span class="link-number">04</span><span><b class="link-name">Contact</b><small class="link-url">dias.stas@pm.me</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                    <span><b class="link-name">Contact</b><small class="link-url">dias.stas@pm.me</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
                 </a>
             </nav>
             <nav class="panel-icons" aria-label="Socials in het menu">

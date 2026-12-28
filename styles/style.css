@@ -1,6 +1,28 @@
 /* FONTS: Outfit for the big words and Space Mono for everything else, both free (SIL OFL,
    fonts/Outfit-OFL.txt and fonts/SpaceMono-OFL.txt). served from this site instead of Google Fonts:
    no extra connections before the text can show, and visitors are not sent to Google */
+/* stand-ins while the fonts load, sized to match so lines do not rewrap */
+@font-face {
+    font-family: "Outfit fallback";
+    src: local("Arial"), local("Liberation Sans");
+    size-adjust: 94%;
+    font-weight: 400 700;
+}
+
+@font-face {
+    font-family: "Outfit fallback";
+    src: local("Arial Bold"), local("Liberation Sans Bold");
+    size-adjust: 99%;
+    font-weight: 800 900;
+}
+
+@font-face {
+    font-family: "Space Mono fallback";
+    src: local("Courier New"), local("Liberation Mono");
+    size-adjust: 102%;
+    font-weight: 400 700;
+}
+
 @font-face {
     font-family: "Outfit";
     src: url("../fonts/outfit-400.woff2") format("woff2");
@@ -74,7 +96,7 @@
     color-scheme: dark;
 
     /* the circle that fills a link on hover: soft and not too fast, so a big area never flips at once */
-    --fill-time: 0.8s;
+    --fill-time: 0.3s;
     --fill-ease: cubic-bezier(0.65, 0, 0.35, 1);
 
     --line-width: 0.0625rem;
@@ -83,11 +105,11 @@
     /* the round ends of pills and buttons */
     --pill-radius: 3.125rem;
     /* motion: quick at the start, a soft landing */
-    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --nav-height: 3.625rem;
     --page-gap: clamp(0.5rem, 2vw, 1.5rem);
-    --font-display: "Outfit", "Arial Black", Arial, sans-serif;
-    --font-mono: "Space Mono", ui-monospace, Menlo, Consolas, monospace;
+    --font-display: "Outfit", "Outfit fallback", "Arial Black", Arial, sans-serif;
+    --font-mono: "Space Mono", "Space Mono fallback", ui-monospace, Menlo, Consolas, monospace;
 }
 
 /* light theme: only when picked with the toggle in the nav (theme.js) */
@@ -137,16 +159,6 @@
     }
 }
 
-/* text only for screen readers: read out, but not shown */
-.visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-}
-
 /* every element counts padding and border inside its width */
 *,
 *::before,
@@ -188,7 +200,32 @@ body {
     padding: var(--page-gap);
     background: var(--background);
     color: var(--foreground);
-    font: 0.875rem/1.5 var(--font-mono);
+    font: max(12px, 0.875rem)/1.5 var(--font-mono);
+}
+
+/* no grey tap flash or double-tap wait, the buttons show their own press */
+a,
+button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+/* pressed: a small push in */
+:is(.pill, .icon-link, .footer-chip, .compose-send, .window-reload, .window-chip, .mail-copy, .mail-client):active {
+    scale: 0.97;
+    translate: 0 0.125rem;
+    transition: scale 0.1s var(--ease-out), translate 0.1s var(--ease-out);
+}
+
+/* text selection and the typing caret in the site's colors */
+::selection {
+    background: var(--foreground);
+    color: var(--background);
+}
+
+/* text fields */
+:is(input, textarea) {
+    caret-color: var(--foreground);
 }
 
 /* links keep the text color and have no underline */
@@ -224,7 +261,7 @@ a {
 }
 
 /* rows made of columns get a line between them */
-:is(.nav, .section-head, .status)>*+* {
+:is(.nav, .section-head)>*+* {
     border-left: var(--line);
 }
 
@@ -236,7 +273,7 @@ a {
 
 /* small uppercase label */
 .caption {
-    font-size: max(11px, 0.6875rem);
+    font-size: max(12px, 0.6875rem);
     letter-spacing: 0.04em;
     text-transform: uppercase;
 }
@@ -282,9 +319,11 @@ a {
         transition: background-color 0.3s, color 0s 0.15s, border-color 0.3s, box-shadow 0.3s;
     }
 
-    & a.nav-logo:hover {
-        background: var(--foreground);
-        color: var(--background);
+    @media (hover: hover) and (pointer: fine) {
+        & a.nav-logo:hover {
+            background: var(--foreground);
+            color: var(--background);
+    }
     }
 
     .nav-prompt {
@@ -363,71 +402,6 @@ a {
     display: none;
 }
 
-/* title: a huge word, letters spread over the row, with two sliced echoes on top.
-   title.js sets --letters, so any word fills the row (container units) */
-.title {
-    --letters: 9;
-    flex: 0 0 clamp(11rem, 38vh, 24rem);
-    container-type: size;
-    position: relative;
-    overflow: hidden;
-    /* label on top, the word and its echoes at the bottom, any extra height goes in between */
-    grid-template-rows: auto minmax(0, 1fr) auto auto;
-    padding: 0 clamp(0.875rem, 2vw, 1.75rem) 0.6rem;
-
-    .echo-far {
-        align-self: end;
-    }
-
-    .title-label {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        height: 2.5rem;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-
-        .title-star {
-            font-style: normal;
-            font-size: 1.5em;
-        }
-    }
-
-    .echo,
-    :is(h1, h2) {
-        display: flex;
-        justify-content: space-between;
-        margin: 0;
-        font: 900 min(calc(100cqw / (var(--letters) * 0.74)), calc((100cqh - 3.7rem) / 1.44)) var(--font-display);
-        letter-spacing: -0.045em;
-        white-space: nowrap;
-    }
-
-    .echo {
-        overflow: hidden;
-        line-height: 0.78;
-    }
-
-    .echo-far {
-        height: 0.2em;
-        opacity: 0.3;
-    }
-
-    .echo-near {
-        height: 0.34em;
-        opacity: 0.65;
-    }
-
-    :is(h1, h2) {
-        line-height: 0.9;
-    }
-
-    /* the shorter title on the project pages */
-    &.compact {
-        flex-basis: clamp(10rem, 30vh, 18rem);
-    }
-}
-
 /* the spinning ascii donut: asciiDonut.js writes the middle 36 x 20 characters of its grid and the donut uses
    about 30 x 16 of them, so the font is sized to that part and the empty edges are cut off */
 .ascii {
@@ -450,89 +424,14 @@ a {
     }
 }
 
-/* landing: the big word keeps the height of a normal title, the intro under it takes whatever is left */
-.title.hero {
-    flex: 0 0 clamp(11rem, 30vh, 21rem);
-}
-
-/* landing intro: who I am on the left, the donut card on the right */
-.intro {
-    flex: 1 1 0;
-    min-height: clamp(14rem, 30vh, 20rem);
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    grid-template-rows: minmax(0, 1fr);
-
-    &>*+* {
-        border-left: var(--line);
-    }
-
-    /* small lowercase label above the typed line, like on the name card */
-    .stage-label {
-        font-size: max(11px, 0.75rem);
-        opacity: 0.7;
-    }
-}
-
-/* the text: label, typed line, one statement with a marked word and the stack, in the middle of the cell */
-.intro-text {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    gap: clamp(0.5rem, 1.6vh, 1.125rem);
-    padding: clamp(1rem, 3vh, 2.25rem) clamp(0.875rem, 2vw, 1.75rem);
-
-    & p {
-        margin: 0;
-    }
-
-    /* one line, sized to the column, so the caret never drops to a new line */
-    .typed-line {
-        min-height: 1.2em;
-        font: 800 clamp(1.75rem, min(4.4vw, 6.5vh), 5rem) / 1.1 var(--font-display);
-        letter-spacing: -0.03em;
-        white-space: nowrap;
-    }
-
-    .intro-statement {
-        max-width: 34ch;
-        font: 600 clamp(1.125rem, min(2.3vw, 3.4vh), 2.5rem) / 1.25 var(--font-display);
-        letter-spacing: -0.01em;
-    }
-
-    /* the marked word: an inverted block that sits a bit crooked, like a marker stroke */
-    & mark {
-        display: inline-block;
-        padding: 0 0.3em;
-        background: var(--foreground);
-        color: var(--background);
-        transform: rotate(-2deg);
-    }
-
-    /* the stack: a quiet footnote under the sentence, a little space above it so it reads as its own thing */
-    .chips {
-        margin-top: 0.375rem;
-        opacity: 0.65;
-    }
-}
-
 /* graph paper: faint lines every 1.5rem, behind the cards on the landing and the windows of the project pages */
-:is(.intro-visual, .project-visual) {
+:is(.project-visual) {
     --paper-line: color-mix(in srgb, var(--line-color) 30%, transparent);
     background-image:
         linear-gradient(var(--paper-line) var(--line-width), transparent var(--line-width)),
         linear-gradient(90deg, var(--paper-line) var(--line-width), transparent var(--line-width));
     background-size: 1.5rem 1.5rem;
     background-position: -1px -1px;
-}
-
-/* the right cell: graph paper with the donut card on top of it */
-.intro-visual {
-    position: relative;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-    padding: clamp(1.25rem, 3.5vh, 2.5rem) clamp(1.25rem, 2.5vw, 2.5rem);
 }
 
 /* the donut card: a square card with a thick border and a hard shadow, turned a little */
@@ -551,8 +450,10 @@ a {
     transform: rotate(-3deg);
     transition: transform 0.3s;
 
-    &:hover {
-        transform: rotate(0deg);
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            transform: rotate(0deg);
+    }
     }
 
     /* the file name in a strip on top, like the title bar of a window */
@@ -584,7 +485,7 @@ a {
     border-radius: 999px;
     background: var(--foreground);
     color: var(--background);
-    font: 700 clamp(max(11px, 0.75rem), 1vw, 0.9375rem) var(--font-mono);
+    font: 700 clamp(max(12px, 0.75rem), 1vw, 0.9375rem) var(--font-mono);
     transform: rotate(8deg);
     pointer-events: none;
 }
@@ -602,7 +503,7 @@ a {
         grid-template-columns: minmax(0, 1fr) auto;
         grid-template-rows: auto 1fr;
         align-items: end;
-        min-height: clamp(6.5rem, 15vh, 10rem);
+        min-height: clamp(5.5rem, 12vh, 8rem);
         border: var(--line);
         border-radius: 1rem;
         transition: color var(--fill-time) var(--fill-ease), transform 0.2s, box-shadow 0.2s, border-color 0.2s;
@@ -613,18 +514,18 @@ a {
 
         /* the shadow is grey, not the text color: the card fills with the text color, so a shadow
            in that same color would melt into it (white on white in dark mode) */
-        &:hover,
         &:focus-visible {
             border-color: var(--foreground);
             transform: translate(-0.25rem, -0.25rem);
             box-shadow: 0.25rem 0.25rem 0 var(--line-color);
         }
 
-        /* the number on top, the name and the GO button at the bottom */
-        .link-number {
-            grid-column: 1 / -1;
-            align-self: start;
-            margin: 0;
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                border-color: var(--foreground);
+                transform: translate(-0.25rem, -0.25rem);
+                box-shadow: 0.25rem 0.25rem 0 var(--line-color);
+    }
         }
 
         .link-name {
@@ -654,406 +555,16 @@ a {
     }
 }
 
-/* projects screen: the three projects as folders side by side, sharing the height under the title */
-.project-cards {
-    flex: 1 1 0;
-    min-height: 0;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1rem, 2.2vw, 2rem);
-    padding: clamp(1.25rem, 3vh, 2rem) clamp(0.875rem, 2vw, 1.75rem) clamp(1rem, 2.5vh, 1.75rem);
-}
-
-/* one project: a folder with a tab on top, it lifts when you point at it and pulls its paper out a bit */
-.project-card {
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    min-height: 0;
-    transition: transform 0.3s var(--ease-out);
-    /* drawn once on its own layer, so lifting it on hover is only a move */
-    will-change: transform;
-
-    &:hover,
-    &:focus-visible {
-        transform: translateY(-0.5rem);
-    }
-
-    /* the tab of the folder: what kind of project it is */
-    .project-card-tab {
-        position: relative;
-        z-index: 1;
-        align-self: flex-start;
-        display: flex;
-        align-items: baseline;
-        gap: 0.375rem;
-        margin-bottom: -0.125rem;
-        padding: 0.5rem 1rem 0.375rem;
-        border: 0.125rem solid var(--foreground);
-        border-bottom: none;
-        border-radius: 0.75rem 0.75rem 0 0;
-        background: var(--background);
-        /* the text flips halfway through the fill, so it never fades into a grey of its own */
-        transition: background 0.6s var(--fill-ease), color 0s 0.3s;
-
-        & b {
-            font: 700 0.9375rem var(--font-mono);
-        }
-    }
-
-    &:is(:hover, :focus-visible) .project-card-tab {
-        background: var(--foreground);
-        color: var(--background);
-    }
-
-    /* the folder itself */
-    .project-card-sheet {
-        position: relative;
-        flex: 1 1 0;
-        min-height: 0;
-        display: flex;
-        flex-direction: column;
-        border: 0.125rem solid var(--foreground);
-        border-radius: 0 1rem 1rem 1rem;
-        background: var(--background);
-
-        /* a paper that sticks out of the folder behind it */
-        &::before {
-            content: "";
-            position: absolute;
-            z-index: -1;
-            top: -1.125rem;
-            right: 1.25rem;
-            width: 45%;
-            height: 3rem;
-            border: 0.125rem solid var(--foreground);
-            border-radius: 0.5rem 0.5rem 0 0;
-            background: var(--card-background);
-            transition: transform 0.3s var(--ease-out);
-        }
-    }
-
-    &:is(:hover, :focus-visible) .project-card-sheet::before {
-        transform: translateY(-0.625rem);
-    }
-
-    /* the picture fills the top of the folder, its corners follow the folder */
-    .project-card-visual {
-        position: relative;
-        flex: 1 1 0;
-        min-height: 0;
-        overflow: hidden;
-        border-radius: 0 0.875rem 0 0;
-    }
-
-    /* the name and the GO button in an inverted band across the folder */
-    .project-card-label {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 1rem;
-        padding: clamp(0.625rem, 1.8vh, 1rem) clamp(0.875rem, 1.5vw, 1.25rem);
-        background: var(--foreground);
-        color: var(--background);
-    }
-
-    .project-card-name {
-        min-width: 0;
-        font: 900 clamp(1.375rem, min(2.3vw, 4.2vh), 2.875rem) / 0.95 var(--font-display);
-        letter-spacing: -0.03em;
-        text-transform: uppercase;
-        overflow-wrap: anywhere;
-    }
-
-    /* the GO pill, inverted on the band */
-    .link-go {
-        flex: none;
-        padding: 0.25rem 1.25rem;
-        border-radius: var(--pill-radius);
-        background: var(--background);
-        color: var(--foreground);
-        font: 900 1.125rem var(--font-display);
-        white-space: nowrap;
-    }
-
-    /* the stack and the story on the left, the number of the project on the right */
-    .project-card-body {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        gap: 1rem;
-        padding: clamp(0.75rem, 2vh, 1.25rem) clamp(0.875rem, 1.5vw, 1.25rem);
-    }
-
-    .project-card-info {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.625rem;
-        min-width: 0;
-    }
-
-    /* the story stops after two lines, so the three folders line up; the project page tells the rest */
-    .project-card-about {
-        display: -webkit-box;
-        overflow: hidden;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 2;
-        line-clamp: 2;
-        font-size: max(11px, 0.8125rem);
-        line-height: 1.5;
-        opacity: 0.8;
-    }
-
-    /* the big number: only its outline, filled in when you point at the folder */
-    .project-card-number {
-        flex: none;
-        margin-bottom: -0.12em;
-        color: transparent;
-        -webkit-text-stroke: 0.0625rem var(--foreground);
-        font: 900 clamp(2.25rem, min(4vw, 7vh), 4.5rem) / 0.8 var(--font-display);
-        letter-spacing: -0.05em;
-        opacity: 0.35;
-        transition: color 0.3s, opacity 0.3s;
-    }
-
-    &:is(:hover, :focus-visible) .project-card-number {
-        color: var(--foreground);
-        opacity: 1;
-    }
-}
-
-/* the picture of a project, it fills the top of its folder and zooms in a little when you point at it */
-.thumb {
-    position: absolute;
-    inset: 0;
-    display: block;
-    transition: transform 0.6s var(--ease-out);
-    will-change: transform;
-}
-
-/* pointing at a project zooms its picture in a little */
-.project-card:is(:hover, :focus-visible) .thumb {
-    transform: scale(1.04);
-}
-
-/* personal-website: the landing in small on a field of dots: the nav, the big word with its echoes, the intro and the doors */
-.thumb-site {
-    display: grid;
-    grid-template-rows: auto auto minmax(0, 1fr) auto;
-    container-type: size;
-    background-image: radial-gradient(color-mix(in srgb, var(--foreground) 22%, transparent) 0.0625rem, transparent 0.0938rem);
-    background-size: 0.875rem 0.875rem;
-
-    .thumb-site-nav {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        padding: 0.5rem 1rem;
-        border-bottom: var(--line);
-        background: var(--background);
-        font: 800 0.9375rem / 1.2 var(--font-display);
-
-        & span {
-            font: 700 max(11px, 0.6875rem) var(--font-mono);
-            opacity: 0.7;
-        }
-    }
-
-    /* the doors: three small cards with their names, always on the last row */
-    .thumb-site-doors {
-        grid-row: 4;
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 0.625rem;
-        padding: 0 1rem 1rem;
-
-        & span {
-            overflow: hidden;
-            padding: 0.375rem 0.5rem;
-            border: var(--line-width) solid var(--foreground);
-            border-radius: 0.375rem;
-            background: var(--background);
-            box-shadow: 0.1875rem 0.1875rem 0 var(--foreground);
-            font: 800 clamp(0.5625rem, 4cqw, 0.875rem) var(--font-display);
-            text-transform: uppercase;
-            white-space: nowrap;
-            text-overflow: ellipsis;
-        }
-    }
-}
-
-/* the big word, like the title of the site: letters spread over the width, two sliced echoes on top */
-.thumb-site-title {
-    padding: 1rem 1rem 0.75rem;
-    border-bottom: var(--line);
-
-    &>* {
-        display: flex;
-        justify-content: space-between;
-        font: 900 calc(100cqw / 7.4) / 0.78 var(--font-display);
-        letter-spacing: -0.04em;
-    }
-
-    /* the echoes only show the top of their letters */
-    .thumb-site-echo {
-        overflow: hidden;
-    }
-
-    .thumb-site-echo-far {
-        height: 0.2em;
-        opacity: 0.3;
-    }
-
-    .thumb-site-echo-near {
-        height: 0.34em;
-        opacity: 0.65;
-    }
-
-    /* every letter jumps up a moment after the one before it when you point at the folder */
-    & span span,
-    & b span {
-        transition: transform 0.4s var(--ease-out);
-        transition-delay: calc(var(--letter) * 40ms);
-    }
-}
-
-/* pointing at the folder makes the letters of the big word jump up, one after the other */
-.project-card:is(:hover, :focus-visible) .thumb-site-title .thumb-site-word span {
-    transform: translateY(-0.12em);
-}
-
-/* the intro under the word: the label, the hello and one line with the marked word */
-.thumb-site-intro {
-    align-self: center;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.375rem;
-    min-height: 0;
-    overflow: hidden;
-    padding: 0.75rem 1rem;
-
-    & b {
-        font: 800 clamp(1.125rem, 8cqw, 2.25rem) / 1.1 var(--font-display);
-        letter-spacing: -0.03em;
-    }
-
-    &>span:last-child {
-        max-width: 26ch;
-        font: 600 clamp(0.75rem, 4.2cqw, 1.125rem) / 1.3 var(--font-display);
-    }
-
-    & mark {
-        padding: 0 0.25em;
-        background: var(--foreground);
-        color: var(--background);
-    }
-}
-
-/* a low folder has no room for the intro */
-@container (max-height: 15rem) {
-    .thumb-site-intro {
-        display: none;
-    }
-}
-
-/* slashyos: the whole screenshot, on a blurred and darker copy of itself that fills the rest of the folder.
-   grey until you point at the project: a grey copy is drawn once, the colour copy on top only fades in
-   (animating the filter itself redrew the big screenshot on every frame, which lagged on windows) */
-.thumb-shot {
-    display: grid;
-    place-items: center;
-    padding: 1rem;
-    overflow: hidden;
-    container-type: size;
-
-    /* a tiny copy that is already blurred and darker, stretched out: it looks soft and costs nothing to draw */
-    &::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: url("../images/slashyos-blur.jpg") center / cover;
-        filter: grayscale(1) contrast(1.15);
-    }
-
-    &>img {
-        filter: grayscale(1) contrast(1.15);
-    }
-
-    /* as big as fits in the folder in its own shape (1600 × 1066), so it is never cut off or stretched */
-    & img {
-        position: relative;
-        display: block;
-        width: min(100cqw, 100cqh * 1600 / 1066);
-        height: auto;
-        border: var(--line);
-        border-radius: 0.5rem;
-    }
-
-    /* the same picture in colour, on top, hidden until you point at the project */
-    .thumb-shot-colour {
-        position: absolute;
-        inset: 0;
-        display: grid;
-        place-items: center;
-        padding: 1rem;
-        background: url("../images/slashyos-blur.jpg") center / cover;
-        opacity: 0;
-        transition: opacity 0.6s;
-        will-change: opacity;
-    }
-}
-
-/* pointing at the project brings the colour back */
-.project-card:is(:hover, :focus-visible) .thumb-shot-colour {
-    opacity: 1;
-}
-
-/* blog: a screenshot of the home page of the blog, it scrolls down slowly when you point at the project.
-   it moves with transform (the graphics card slides it), not object-position (which redrew it on every frame) */
-.thumb-page {
-    container-type: size;
-    overflow: hidden;
-
-    & img {
-        display: block;
-        width: 100%;
-        height: auto;
-        min-height: 100cqh;
-        object-fit: cover;
-        object-position: 50% 0%;
-        transition: transform 2.4s ease-in-out;
-    }
-}
-
-/* pointing at the project scrolls the screenshot of the blog down to its footer */
-.project-card:is(:hover, :focus-visible) .thumb-page img {
-    transform: translateY(min(0px, calc(100cqh - 100%)));
-}
-
 /* project page: one screen, the body takes the height between the title and the link cards */
 .sheet.project-page {
-    height: calc(100dvh - 2 * var(--page-gap));
-    overflow: hidden;
-
-    /* nothing to scroll back up on one screen, so the footer has no "top" chip */
-    .footer-top {
-        display: none;
-    }
-
-    .title.compact {
-        flex: 0 0 clamp(7rem, 19vh, 12.5rem);
-    }
+    /* at least one screen tall, longer when the features need the room */
+    min-height: calc(100dvh - 2 * var(--page-gap));
 }
 
 /* the body of a project: the story and features on the left, the window on graph paper on the right */
 .project-body {
-    flex: 1 1 0;
-    min-height: 0;
+    flex: 1 0 auto;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-rows: minmax(0, 1fr);
 
     &>*+* {
         border-left: var(--line);
@@ -1097,24 +608,18 @@ a {
         text-underline-offset: 0.1875rem;
         text-decoration-thickness: 0.125rem;
 
-        &:hover {
-            background: var(--foreground);
-            color: var(--background);
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background: var(--foreground);
+                color: var(--background);
+    }
         }
     }
 }
 
-/* personal-website: the numbers about the site, the same bar as the status bar */
-.project-stats {
-    flex: none;
-    display: grid;
-    border-bottom: var(--line);
-}
-
 /* the features: a list of tiles in two columns that share the height that is left */
 .project-features {
-    flex: 1 1 0;
-    min-height: 0;
+    flex: 1 0 auto;
     display: flex;
     flex-direction: column;
 
@@ -1124,13 +629,12 @@ a {
     }
 }
 
-/* one feature: its number in an inverted block with a hard shadow, the text next to it */
+/* one feature: a small square marker, the text next to it */
 .feature-list {
-    flex: 1 1 0;
-    min-height: 0;
+    flex: 1 0 auto;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -1139,9 +643,7 @@ a {
         display: flex;
         align-items: center;
         gap: clamp(0.75rem, 1.2vw, 1.25rem);
-        min-height: 0;
-        overflow: hidden;
-        padding: 0.5rem clamp(0.875rem, 2vw, 1.75rem);
+        padding: 0.875rem clamp(0.875rem, 2vw, 1.75rem);
 
         /* a line between the rows and between the two columns */
         &:nth-child(n + 3) {
@@ -1158,23 +660,7 @@ a {
         }
     }
 
-    .feature-number {
-        flex: none;
-        display: grid;
-        place-items: center;
-        width: 2.75rem;
-        aspect-ratio: 1;
-        border: 0.125rem solid var(--foreground);
-        border-radius: 0.625rem;
-        background: var(--foreground);
-        color: var(--background);
-        box-shadow: 0.25rem 0.25rem 0 var(--line-color);
-        font: 900 1.125rem / 1 var(--font-display);
-        transition: transform 0.2s;
-    }
-
-    & li:hover .feature-number {
-        transform: rotate(-6deg);
+    @media (hover: hover) and (pointer: fine) {
     }
 
     .feature-text {
@@ -1234,7 +720,7 @@ a {
 
     .pill {
         height: 1.75rem;
-        font-size: max(11px, 0.8125rem);
+        font-size: max(12px, 0.8125rem);
     }
 }
 
@@ -1270,13 +756,15 @@ a {
     inset: 0;
     filter: none;
     opacity: 0;
-    transition: opacity 0.6s;
+    transition: opacity 0.3s var(--ease-out);
     will-change: opacity;
 }
 
 /* pointing at the screenshot brings its colour back */
-.project-screenshot:hover .project-screenshot-colour {
-    opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+    .project-screenshot:hover .project-screenshot-colour {
+        opacity: 1;
+    }
 }
 
 /* slashyos: the window takes the shape of the screenshot and is as big as fits in the column, so the
@@ -1309,7 +797,7 @@ a {
         overflow: hidden;
         margin: 0;
         padding: 0.875rem 1.25rem;
-        font: 400 clamp(max(11px, 0.6875rem), min(0.95vw, 1.55vh), 0.9375rem) / 1.45 var(--font-mono);
+        font: 400 clamp(max(12px, 0.6875rem), min(0.95vw, 1.55vh), 0.9375rem) / 1.45 var(--font-mono);
         opacity: 0.8;
     }
 
@@ -1348,7 +836,7 @@ a {
 
         & p {
             margin: 0;
-            font-size: clamp(max(11px, 0.75rem), 1vw, 0.9375rem);
+            font-size: clamp(max(12px, 0.75rem), 1vw, 0.9375rem);
         }
     }
 
@@ -1364,29 +852,17 @@ a {
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
 
-    /* one line per card: the number, the name with its address and the GO button */
+    /* one line per card: the name with its address and the GO button */
     .link-row {
-        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-columns: minmax(0, 1fr) auto;
         grid-template-rows: none;
         align-items: center;
         min-height: 0;
         padding-block: clamp(0.625rem, 1.6vh, 1rem);
 
-        .link-number {
-            grid-column: auto;
-            align-self: center;
-        }
-
         .link-name {
             font-size: clamp(1.375rem, min(2.2vw, 3.6vh), 2.25rem);
         }
-    }
-}
-
-/* the page with every project (pages/projects/): it scrolls, the title a bit lower than on the landing */
-.sheet.projects-page {
-    .title.compact {
-        flex: 0 0 clamp(7rem, 19vh, 12.5rem);
     }
 }
 
@@ -1415,16 +891,16 @@ a {
     display: block;
 }
 
-/* one project: number, name and its lines, type and stack, a picture, GO */
+/* one project: name and its lines, type and stack, a picture, GO */
 .project-row {
     display: grid;
-    grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 14rem) 15rem auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 14rem) 15rem auto;
     align-items: center;
     gap: clamp(1rem, 2.2vw, 2rem);
     padding: clamp(1rem, 2.4vh, 1.5rem) clamp(0.875rem, 2vw, 1.75rem);
     border-bottom: var(--line);
     /* the text flips halfway through the fill, so it never fades into a grey of its own */
-    transition: background-color 0.35s var(--fill-ease), color 0s 0.175s;
+    transition: background-color 0.3s var(--fill-ease), color 0s 0.15s;
 
     /* the last row has no line under it, the row around the list draws that one */
     &:last-child {
@@ -1434,14 +910,6 @@ a {
     /* filtered out */
     &[hidden] {
         display: none;
-    }
-
-    /* the number, small, at the top, like the link rows */
-    .project-row-number {
-        align-self: start;
-        margin-top: 0.5rem;
-        font-size: max(11px, 0.75rem);
-        opacity: 0.6;
     }
 
     /* the name and its lines, stacked */
@@ -1462,15 +930,15 @@ a {
     /* one or two lines about the project */
     .project-row-about {
         max-width: 38rem;
-        font-size: max(11px, 0.8125rem);
+        font-size: max(12px, 0.8125rem);
         line-height: 1.55;
         opacity: 0.8;
     }
 
     /* where it lives, small and quiet */
     .project-row-url {
-        font-size: max(11px, 0.6875rem);
-        opacity: 0.55;
+        font-size: max(12px, 0.6875rem);
+        opacity: 0.65;
     }
 
     /* type and stack, stacked; the type's label quiet, the kind itself bold */
@@ -1493,7 +961,7 @@ a {
         border-radius: 0.5rem;
         background: var(--surface);
         transform: rotate(-1.5deg);
-        transition: transform 0.45s var(--fill-ease);
+        transition: transform 0.3s var(--fill-ease);
 
         /* the screenshot fills the frame from the top, in black and white until pointed at */
         & img {
@@ -1503,7 +971,7 @@ a {
             object-fit: cover;
             object-position: top;
             filter: grayscale(1) contrast(1.05);
-            transition: filter 0.45s var(--fill-ease);
+            transition: filter 0.3s var(--fill-ease);
         }
     }
 
@@ -1514,7 +982,7 @@ a {
         gap: 0.15rem;
         height: 100%;
         padding: 0.6rem 0.75rem;
-        font: 700 max(11px, 0.6875rem) / 1.35 var(--font-mono);
+        font: 700 max(12px, 0.6875rem) / 1.35 var(--font-mono);
 
         .is-dim {
             font-weight: 400;
@@ -1530,7 +998,7 @@ a {
         color: var(--background);
         font: 900 1.25rem var(--font-display);
         white-space: nowrap;
-        transition: background-color 0.35s var(--fill-ease), color 0s 0.175s;
+        transition: background-color 0.3s var(--fill-ease), color 0s 0.15s;
     }
 
     /* the keyboard outline sits inside the row, so the rows around it don't cover it */
@@ -1541,7 +1009,7 @@ a {
 
 /* pointing at a project (or reaching it with the keyboard): the row fills in, the picture straightens
    and gets its colour, the chips and GO flip the other way */
-.project-row:is(:hover, :focus-visible) {
+.project-row:focus-visible {
     background: var(--foreground);
     color: var(--background);
 
@@ -1564,115 +1032,50 @@ a {
     }
 }
 
+@media (hover: hover) and (pointer: fine) {
+    .project-row:hover {
+        background: var(--foreground);
+        color: var(--background);
+    
+        .project-row-thumb {
+            border-color: var(--background);
+            transform: rotate(0deg) scale(1.03);
+        }
+    
+        .project-row-thumb img {
+            filter: none;
+        }
+    
+        .chips span {
+            border-color: var(--background);
+        }
+    
+        .link-go {
+            background: var(--background);
+            color: var(--foreground);
+        }
+    }
+}
+
 /* medium screens: type and stack move under the name, the picture keeps its own column */
 @media (max-width: 1100px) {
     .project-row {
-        grid-template-columns: 3rem minmax(0, 1fr) 11rem auto;
+        grid-template-columns: minmax(0, 1fr) 11rem auto;
 
         .project-row-meta {
-            grid-column: 2;
+            grid-column: 1;
             grid-row: 2;
         }
 
         .project-row-thumb {
-            grid-column: 3;
+            grid-column: 2;
             grid-row: 1 / 3;
         }
 
         .link-go {
-            grid-column: 4;
+            grid-column: 3;
             grid-row: 1 / 3;
         }
-    }
-}
-
-/* status bar: small facts in a row, like the bottom line of a terminal */
-.status {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-
-    .status-item {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 0.125rem;
-        min-width: 0;
-        padding: 0.625rem clamp(0.875rem, 2vw, 1.75rem);
-    }
-
-    .status-value {
-        overflow: hidden;
-        font: 800 clamp(1.125rem, 1.8vw, 1.625rem) / 1.1 var(--font-display);
-        font-variant-numeric: tabular-nums;
-        letter-spacing: -0.02em;
-        white-space: nowrap;
-        text-overflow: ellipsis;
-    }
-}
-
-/* one screen of the page: at least as tall as the window under the nav, its rows share the height */
-.screen {
-    display: flex;
-    flex-direction: column;
-    min-height: calc(100dvh - var(--nav-height));
-
-    /* the last row keeps its line, so the next screen starts with one */
-    &>.row:last-child {
-        border-bottom: var(--line);
-    }
-
-    /* except the footer at the very end of the page, the sheet's own border closes it */
-    &:last-child>.site-footer:last-child {
-        border-bottom: none;
-    }
-
-    /* titles inside a screen are a bit shorter, so the content still fits */
-    .title.compact {
-        flex-basis: clamp(8rem, 22vh, 13rem);
-    }
-}
-
-/* the landing screen ends right at the bottom of the window (under the gap above the sheet and the nav) */
-.screen.landing {
-    min-height: calc(100dvh - var(--nav-height) - var(--page-gap) - 2 * var(--line-width));
-}
-
-/* the last screen leaves room for the bottom border and the gap under the sheet,
-   so when it snaps into place the page is scrolled all the way down */
-.screen:last-child {
-    min-height: calc(100dvh - var(--nav-height) - var(--page-gap) - var(--line-width));
-}
-
-/* the giant mail link: a title you can click, filled with a circle on hover like the link rows */
-.mail-title {
-    /* tall enough for the word at full width, the composer below takes the rest of the screen */
-    flex: 0 1 clamp(8rem, 28vh, 24rem);
-    min-height: 9rem;
-    z-index: 0;
-    transition: color var(--fill-time) var(--fill-ease);
-
-    &::after {
-        content: "";
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: 150%;
-        min-height: 150%;
-        aspect-ratio: 1;
-        border-radius: 50%;
-        z-index: -1;
-        background: var(--foreground);
-        transform: translate(-50%, -50%) scale(0);
-        transition: transform var(--fill-time) var(--fill-ease);
-    }
-
-    &:hover,
-    &:focus-visible {
-        color: var(--background);
-    }
-
-    &:hover::after,
-    &:focus-visible::after {
-        transform: translate(-50%, -50%) scale(1);
     }
 }
 
@@ -1680,17 +1083,6 @@ a {
 :is(.badge-desk, .mail-desk) {
     background-image: radial-gradient(color-mix(in srgb, var(--foreground) 22%, transparent) 0.0625rem, transparent 0.0938rem);
     background-size: 1rem 1rem;
-}
-
-/* over: the badge on the left, the story, skills and socials on the right (it takes the free height of the screen) */
-.about-body {
-    flex: 1 1 auto;
-    min-height: 0;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-
-    &>*+* {
-        border-left: var(--line);
-    }
 }
 
 /* the left cell: the badge hangs from a strap that comes down from the top, the note is taped below it */
@@ -1733,7 +1125,7 @@ a {
     background: var(--background);
     box-shadow: 0.5rem 0.5rem 0 var(--foreground);
     transform-origin: 50% -1.5rem;
-    transition: transform 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
+    transition: transform 0.3s var(--ease-out);
 
     /* the slot the strap goes through */
     &::before {
@@ -1774,7 +1166,7 @@ a {
 
     .card-asterisk {
         font: 900 1.5rem / 1 var(--font-display);
-        transition: transform 0.6s;
+        transition: transform 0.3s var(--ease-out);
     }
 
     /* the possessed portrait: moving over it turns the cells into flickering symbols (pictureSymbols.js) */
@@ -1802,18 +1194,13 @@ a {
         padding: 0.75rem 1rem 0.5rem;
     }
 
-    .card-label {
-        font-size: max(11px, 0.75rem);
-        opacity: 0.7;
-    }
-
     .card-name {
         font: 900 clamp(1.75rem, min(3.2vw, 5vh), 3rem) / 0.95 var(--font-display);
         letter-spacing: -0.04em;
     }
 
     .card-role {
-        font-size: max(11px, 0.8125rem);
+        font-size: max(12px, 0.8125rem);
         font-weight: 700;
     }
 
@@ -1845,8 +1232,10 @@ a {
     transform: rotate(2deg);
     transition: transform 0.3s;
 
-    &:hover {
-        transform: rotate(0deg);
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            transform: rotate(0deg);
+    }
     }
 
     & p {
@@ -1863,7 +1252,7 @@ a {
     .now-updated {
         padding-top: 0.5rem;
         border-top: var(--line-width) dashed var(--line-color);
-        font-size: max(11px, 0.75rem);
+        font-size: max(12px, 0.75rem);
         opacity: 0.7;
     }
 }
@@ -1901,15 +1290,8 @@ a {
     }
 }
 
-/* a window up to 940px high has no room for the note, the badge gets the whole cell */
-@media (max-height: 940px) and (min-width: 761px) {
-    .now-note {
-        display: none;
-    }
-}
-
 /* pointing at the badge (or holding it on a phone): it swings, the spotlight shows and the asterisk spins */
-.profile-card.badge:is(:hover, .is-touched) {
+.profile-card.badge.is-touched {
     transform: rotate(-3deg);
 
     &::after {
@@ -1921,113 +1303,26 @@ a {
     }
 }
 
+@media (hover: hover) and (pointer: fine) {
+    .profile-card.badge:hover {
+        transform: rotate(-3deg);
+    
+        &::after {
+            opacity: 1;
+        }
+    
+        .card-asterisk {
+            transform: rotate(180deg);
+        }
+    }
+}
+
 /* touch screens: no hover, so the hold effect is used instead */
 @media (hover: none) {
     .profile-card {
         -webkit-user-select: none;
         user-select: none;
         -webkit-touch-callout: none;
-    }
-}
-
-/* the right side of over: the story, the skills and the socials */
-.about {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    min-height: 0;
-}
-
-/* the story: a caption, one big line with a marked word, a calm paragraph and three numbered points.
-   it is read like the file it is named after: faint line numbers down the left (cat -n) and (END) at the bottom */
-.about-text {
-    --gutter: 2.75rem;
-    position: relative;
-    flex: 1 1 auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    gap: clamp(0.875rem, 2.4vh, 1.75rem);
-    overflow: hidden;
-    /* room on the left for the line numbers and at the bottom for (END) */
-    padding: clamp(1rem, 3vh, 2.5rem) clamp(0.875rem, 2vw, 1.75rem) calc(clamp(1rem, 3vh, 2.5rem) + 1.75rem) calc(var(--gutter) + clamp(0.875rem, 2vw, 1.75rem));
-
-    & p {
-        margin: 0;
-    }
-
-    /* the line numbers: quiet enough to read past, they only fill the empty height */
-    &::before {
-        content: "1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 10\A 11\A 12\A 13\A 14\A 15\A 16\A 17\A 18\A 19\A 20\A 21\A 22\A 23\A 24\A 25\A 26\A 27\A 28\A 29\A 30\A 31\A 32\A 33\A 34\A 35\A 36\A 37\A 38\A 39\A 40";
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 0;
-        width: var(--gutter);
-        padding: 0.875rem 0.625rem 0 0;
-        border-right: var(--line-width) solid color-mix(in srgb, var(--line-color) 35%, transparent);
-        font: 400 max(11px, 0.6875rem) / 1.75rem var(--font-mono);
-        text-align: right;
-        white-space: pre;
-        opacity: 0.3;
-        pointer-events: none;
-    }
-
-    /* the end of the file, like a pager shows it */
-    &::after {
-        content: "(END)";
-        position: absolute;
-        bottom: clamp(0.75rem, 2vh, 1.25rem);
-        left: calc(var(--gutter) + clamp(0.875rem, 2vw, 1.75rem));
-        font: 700 max(11px, 0.6875rem) / 1 var(--font-mono);
-        letter-spacing: 0.04em;
-        opacity: 0.45;
-        pointer-events: none;
-    }
-
-    /* the big line */
-    .about-lead {
-        font: 900 clamp(2rem, min(4.4vw, 7vh), 5rem) / 1 var(--font-display);
-        letter-spacing: -0.04em;
-    }
-
-    /* the marked word: a thick bar under it with a hard shadow, like the numbered blocks on the
-       project pages. the bar sits under the word in its own line's space, so it never touches the line
-       above or the text below, whatever the size. it draws in from the left when the line comes in and
-       when you point at it */
-    & mark {
-        position: relative;
-        background: none;
-        color: inherit;
-
-        &::after {
-            content: "";
-            position: absolute;
-            left: 0.02em;
-            right: 0.02em;
-            bottom: 0;
-            height: max(0.25rem, 0.09em);
-            background: var(--foreground);
-            box-shadow: 0.06em 0.06em 0 color-mix(in srgb, var(--foreground) 35%, transparent);
-            transform-origin: left;
-        }
-    }
-
-    .about-lead:hover mark::after,
-    .about-lead.is-revealed mark::after {
-        animation: underline 0.45s var(--ease-out) both;
-    }
-
-    .about-lead.is-revealed mark::after {
-        animation-delay: calc(var(--reveal-i, 0) * 70ms + 0.25s);
-    }
-
-    /* the paragraph: lighter and with room between the lines, so it reads easily */
-    .about-intro {
-        max-width: 52ch;
-        font: 400 clamp(1rem, min(1.4vw, 2.4vh), 1.375rem) / 1.6 var(--font-display);
-        opacity: 0.8;
     }
 }
 
@@ -2055,11 +1350,6 @@ a {
             display: block;
             font-weight: 800;
         }
-    }
-
-    .about-point-number {
-        font: 700 max(11px, 0.75rem) / 1 var(--font-mono);
-        opacity: 0.6;
     }
 }
 
@@ -2096,93 +1386,12 @@ a {
         }
 
         /* pointing at one: it stands up straight and lifts off the page */
-        &:hover {
-            transform: translateY(-0.25rem);
-            box-shadow: 0.25rem 0.25rem 0 var(--foreground);
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                transform: translateY(-0.25rem);
+                box-shadow: 0.25rem 0.25rem 0 var(--foreground);
+    }
         }
-    }
-}
-
-/* the socials: four tiles in two columns with the icon, the name, the address and an arrow that turns */
-.social-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-top: var(--line);
-}
-
-/* one social tile: icon, name with address, and the arrow */
-.social-tile {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: clamp(0.75rem, 1.5vw, 1.25rem);
-    min-width: 0;
-    padding: clamp(0.875rem, 2.4vh, 1.75rem) clamp(0.875rem, 2vw, 1.75rem);
-    /* the text flips halfway through the fill, so it never fades into a grey of its own */
-    transition: background 0.6s var(--fill-ease), color 0s 0.3s;
-
-    /* lines between the tiles */
-    &:nth-child(even) {
-        border-left: var(--line);
-    }
-
-    &:nth-child(n + 3) {
-        border-top: var(--line);
-    }
-
-    & svg {
-        width: clamp(1.375rem, 1.8vw, 1.875rem);
-        height: clamp(1.375rem, 1.8vw, 1.875rem);
-        fill: currentColor;
-        opacity: 0.8;
-    }
-
-    .social-text {
-        display: flex;
-        flex-direction: column;
-        gap: 0.25rem;
-        min-width: 0;
-
-        & b {
-            font: 700 clamp(1.0625rem, min(1.4vw, 2.6vh), 1.5rem) / 1 var(--font-display);
-            letter-spacing: -0.01em;
-        }
-
-        & small {
-            overflow: hidden;
-            font-size: max(11px, 0.75rem);
-            white-space: nowrap;
-            text-overflow: ellipsis;
-            opacity: 0.75;
-        }
-    }
-
-    .social-arrow {
-        font: 700 clamp(1.125rem, 1.6vw, 1.5rem) / 1 var(--font-display);
-        opacity: 0.6;
-        transition: transform 0.3s, opacity 0.3s;
-    }
-
-    /* pointing at one inverts it and turns the arrow to the right */
-    &:hover,
-    &:focus-visible {
-        background: var(--foreground);
-        color: var(--background);
-
-        .social-arrow {
-            transform: rotate(45deg);
-        }
-    }
-}
-
-/* contact: the mail window on the left, the address and the socials on the right */
-.contact-body {
-    flex: 1 1 auto;
-    min-height: 0;
-    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-
-    &>*+* {
-        border-left: var(--line);
     }
 }
 
@@ -2299,7 +1508,7 @@ a {
 
     :is(input, textarea)::placeholder {
         color: var(--foreground);
-        opacity: 0.3;
+        opacity: 0.55;
     }
 
     /* the bottom: the mail command as you type, and the send button */
@@ -2315,7 +1524,7 @@ a {
 
     .compose-command {
         min-width: 0;
-        font-size: max(11px, 0.8125rem);
+        font-size: max(12px, 0.8125rem);
         font-weight: 700;
         overflow-wrap: anywhere;
     }
@@ -2333,10 +1542,16 @@ a {
         cursor: pointer;
         transition: transform 0.2s, box-shadow 0.2s;
 
-        &:hover,
         &:focus-visible {
             transform: translate(0.25rem, 0.25rem);
             box-shadow: 0 0 0 var(--line-color);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                transform: translate(0.25rem, 0.25rem);
+                box-shadow: 0 0 0 var(--line-color);
+    }
         }
     }
 }
@@ -2357,7 +1572,7 @@ a {
     background: var(--card-background);
     color: var(--foreground);
     transform: rotate(6deg);
-    transition: transform 0.4s;
+    transition: transform 0.3s;
     pointer-events: none;
 
     & b {
@@ -2366,7 +1581,7 @@ a {
     }
 
     & span {
-        font-size: max(11px, 0.6875rem);
+        font-size: max(12px, 0.6875rem);
         font-weight: 700;
     }
 }
@@ -2501,7 +1716,7 @@ a {
     .day-parts {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        font-size: max(11px, 0.6875rem);
+        font-size: max(12px, 0.6875rem);
 
         & span {
             opacity: 0.5;
@@ -2551,16 +1766,16 @@ a {
         /* the handle: small faded mono, on one line */
         .icon-handle {
             overflow: hidden;
-            font: 400 max(11px, 0.6875rem) / 1.2 var(--font-mono);
+            font: 400 max(12px, 0.6875rem) / 1.2 var(--font-mono);
             white-space: nowrap;
             text-overflow: ellipsis;
-            opacity: 0.55;
+            opacity: 0.65;
         }
 
         /* the arrow: small and quiet, it turns to point right when the cell is pointed at (.go-arrow) */
         .go-arrow {
             font-size: 0.875rem;
-            opacity: 0.55;
+            opacity: 0.65;
         }
     }
 }
@@ -2594,26 +1809,9 @@ a {
     }
 }
 
-/* an inverted marquee that runs the other way */
-.marquee.is-inverted {
-    background: var(--foreground);
-    color: var(--background);
-
-    & span {
-        animation-direction: reverse;
-    }
-}
-
 /* section head: number / terminal command / caption, starts every part of the page */
 .section-head {
     grid-template-columns: 6rem 1fr auto;
-
-    .section-number {
-        display: grid;
-        place-items: center;
-        font: 900 1.75rem var(--font-display);
-        letter-spacing: -0.04em;
-    }
 
     .section-prompt {
         display: flex;
@@ -2624,11 +1822,6 @@ a {
         overflow-wrap: anywhere;
     }
 
-    .section-caption {
-        display: flex;
-        align-items: center;
-    }
-
     /* the output of the command in the nav: lighter than a command */
     .section-output {
         font-weight: 400;
@@ -2636,66 +1829,9 @@ a {
     }
 }
 
-/* the way to every project: a big filled bar under the project cards, so nobody misses it:
-   how many more, the words with the other projects under them, GO
-   (.row. so its fill colour wins over the shared one of the link rows) */
-.row.all-projects-bar {
-    --clr: var(--background);
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: clamp(0.875rem, 2vw, 2rem);
-    padding: clamp(0.75rem, 2vh, 1.25rem) clamp(0.875rem, 2vw, 1.75rem);
-    background: var(--foreground);
-    color: var(--background);
-
-    /* how many more there are: big, in the display face, a little quieter than the words */
-    .all-projects-bar-count {
-        font: 900 clamp(1.25rem, 2.4vw, 2.25rem) / 1 var(--font-display);
-        opacity: 0.55;
-    }
-
-    /* the words and the line under them */
-    .all-projects-bar-text {
-        display: grid;
-        gap: 0.3rem;
-        min-width: 0;
-    }
-
-    /* the words: as big as the project names */
-    .all-projects-bar-word {
-        font: 900 clamp(1.6rem, 4vw, 3.5rem) / 0.95 var(--font-display);
-        letter-spacing: -0.02em;
-    }
-
-    /* which projects are behind it: small and quiet */
-    .all-projects-bar-more {
-        font-size: max(11px, 0.75rem);
-        opacity: 0.7;
-    }
-
-    /* GO: the other way round from the bar, like on the link rows */
-    .link-go {
-        padding: 0.25rem 1.5rem;
-        border-radius: var(--pill-radius);
-        background: var(--background);
-        color: var(--foreground);
-        font: 900 clamp(1rem, 1.6vw, 1.5rem) var(--font-display);
-        white-space: nowrap;
-        /* GO's text flips halfway through, so it never fades into a grey of its own */
-        transition: background-color var(--fill-time) var(--fill-ease), color 0s calc(var(--fill-time) / 2);
-    }
-
-    /* pointed at, the circle makes the bar dark: GO goes back to filled */
-    &:is(:hover, :focus-visible) .link-go {
-        background: var(--foreground);
-        color: var(--background);
-    }
-}
-
 /* the hover fill of the link rows and the icon buttons: a circle grows from the middle behind them,
    and their text turns the other color */
-:is(.link-row, .icon-link, .all-projects-bar) {
+:is(.link-row, .icon-link) {
     --clr: var(--foreground);
     position: relative;
     overflow: hidden;
@@ -2719,8 +1855,8 @@ a {
 }
 
 /* filled: on hover, with keyboard focus, and on the icon buttons while pressed (phones) */
-.link-row:is(:hover, :focus-visible),
-.icon-link:is(:hover, :focus-visible, :active) {
+.link-row:focus-visible,
+.icon-link:is(:focus-visible, :active) {
     color: var(--background);
 
     &::after {
@@ -2728,12 +1864,14 @@ a {
     }
 }
 
-/* the all projects bar is filled already: the circle fills it the other way */
-.all-projects-bar:is(:hover, :focus-visible) {
-    color: var(--foreground);
-
-    &::after {
-        transform: translate(-50%, -50%) scale(1);
+@media (hover: hover) and (pointer: fine) {
+    .link-row:hover,
+    .icon-link:hover {
+        color: var(--background);
+    
+        &::after {
+            transform: translate(-50%, -50%) scale(1);
+        }
     }
 }
 
@@ -2760,15 +1898,21 @@ a {
 }
 
 /* pointing at the link or button it sits in (or reaching it with the keyboard) */
-:is(a, button):is(:hover, :focus-visible) .go-arrow {
+:is(a, button):focus-visible .go-arrow {
     transform: translateX(0.15em) rotate(45deg);
 }
 
-/* one link: number, name, address and the GO button (the page scrolls, so rows keep their own height) */
+@media (hover: hover) and (pointer: fine) {
+    :is(a, button):hover .go-arrow {
+        transform: translateX(0.15em) rotate(45deg);
+    }
+}
+
+/* one link: name, address and the GO button (the page scrolls, so rows keep their own height) */
 .link-row {
     flex: none;
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: 1fr auto;
     align-items: center;
     gap: clamp(0.625rem, 2vw, 1.5rem);
     padding: clamp(0.75rem, 2vh, 1.25rem) clamp(0.875rem, 2vw, 1.75rem);
@@ -2776,14 +1920,6 @@ a {
 
     &:last-child {
         border-bottom: none;
-    }
-
-    .link-number {
-        align-self: start;
-        margin-top: 0.375rem;
-        font-size: max(11px, 0.75rem);
-        font-style: normal;
-        opacity: 0.6;
     }
 
     .link-name {
@@ -2812,10 +1948,16 @@ a {
         transition: background var(--fill-time) var(--fill-ease), color 0s calc(var(--fill-time) / 2);
     }
 
-    &:hover .link-go,
     &:focus-visible .link-go {
         background: var(--background);
         color: var(--foreground);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover .link-go {
+            background: var(--background);
+            color: var(--foreground);
+    }
     }
 }
 
@@ -2844,7 +1986,7 @@ a {
         padding: 0.125rem 0.75rem 0.1875rem;
         border: var(--line-width) solid var(--foreground);
         border-radius: var(--pill-radius);
-        font-size: max(11px, 0.8125rem);
+        font-size: max(12px, 0.8125rem);
         font-weight: 700;
     }
 }
@@ -2871,6 +2013,21 @@ a {
     }
 }
 
+/* the close and down icons, drawn like the go arrow */
+.close-icon {
+    display: inline-block;
+    width: 1cap;
+    height: 1cap;
+    background: currentColor;
+    mask: var(--icon) center / contain no-repeat;
+}
+
+/* close */
+.close-icon {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' stroke='%23000' stroke-width='2.9'%3E%3Cpath d='M3 3l10 10M13 3 3 13'/%3E%3C/svg%3E");
+    margin-left: 0.5em;
+}
+
 /* overlay: dimmed veil + panel (the menu on phones) */
 .veil {
     position: fixed;
@@ -2886,13 +2043,13 @@ a {
     visibility: hidden;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.35s, visibility 0s 0.35s;
+    transition: opacity 0.2s ease, visibility 0s 0.2s;
 
     &.is-open {
         visibility: visible;
         opacity: 1;
         pointer-events: auto;
-        transition: opacity 0.35s;
+        transition: opacity 0.3s;
     }
 }
 
@@ -2909,7 +2066,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
     background: var(--background);
     border: var(--line-width) solid var(--foreground);
     border-radius: 1.625rem;
-    animation: rise 0.45s var(--ease-out);
+    animation: rise 0.3s var(--ease-out);
 
     &[hidden] {
         display: none;
@@ -3004,8 +2161,8 @@ body.popup-open .sheet :is(*, *::before, *::after) {
 
     /* the year: small mono, faded */
     & small {
-        font: 400 max(11px, 0.6875rem) var(--font-mono);
-        opacity: 0.55;
+        font: 400 max(12px, 0.6875rem) var(--font-mono);
+        opacity: 0.65;
     }
 
     /* a chip in the footer bar: a small pill in the page colours that turns into an outline when pointed at.
@@ -3019,7 +2176,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
         /* outfit, like the name: it sits in the middle of its line the same way in every browser (space mono sits
            higher in chrome than in firefox). one line as tall as a line of the old footer's 13px text, so the bar
            keeps its height and the screen above it does not move */
-        font: 700 max(11px, 0.75rem) / 1.21875rem var(--font-display);
+        font: 700 max(12px, 0.75rem) / 1.21875rem var(--font-display);
         letter-spacing: 0.02em;
         text-decoration: none;
         transition: background-color 0.3s, color 0s 0.15s;
@@ -3053,7 +2210,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
     display: flex;
     padding: clamp(0.5rem, 2vw, 1.5rem);
     background: var(--background);
-    transition: opacity 0.45s, visibility 0s 0.45s;
+    transition: opacity 0.3s, visibility 0s 0.3s;
 
     &.is-done {
         opacity: 0;
@@ -3087,17 +2244,19 @@ body.popup-open .sheet :is(*, *::before, *::after) {
 
     .preloader-fill {
         display: block;
-        width: 0;
+        width: 100%;
         height: 100%;
         border-radius: var(--pill-radius);
         background: var(--foreground);
+        transform: scaleX(0);
+        transform-origin: left;
     }
 
     .preloader-count {
         margin: 0.5rem 0 0;
         text-align: right;
         font: 900 clamp(3rem, 12vw, 6rem) / 1 var(--font-display);
-        letter-spacing: -0.045em;
+        letter-spacing: -0.04em;
     }
 }
 
@@ -3113,7 +2272,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
     visibility: hidden;
     pointer-events: none;
     transform: translateY(100%);
-    transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+    transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
 
     &.is-covering,
     &.is-exiting {
@@ -3210,7 +2369,7 @@ body.popup-open .sheet :is(*, *::before, *::after) {
     }
 
     .rotate-notice-hint {
-        font-size: max(11px, 0.75rem);
+        font-size: max(12px, 0.75rem);
         opacity: 0.7;
     }
 }
@@ -3305,46 +2464,6 @@ body.cursor-on-link {
     }
 }
 
-/* title letters rise in one after the other (title.js sets --i on every letter and --start on the title) */
-.title :is(h1, h2, .echo) span {
-    animation: letter-rise 0.9s var(--ease-out) both;
-    animation-delay: calc(var(--start, 0.9s) + var(--i, 0) * 0.045s);
-}
-
-/* done rising: no animation left on the letters, so they stop being separate layers (title.js adds has-risen) */
-.title.has-risen :is(h1, h2, .echo) span {
-    animation: none;
-}
-
-/* titles further down wait until they scroll into view (title.js adds is-visible) */
-.title:not(.is-visible) :is(h1, h2, .echo) span {
-    animation-play-state: paused;
-}
-
-/* the echoes follow a moment later, so the word seems to leave a trail */
-.title .echo-near span {
-    animation-delay: calc(var(--start, 0.9s) + 0.1s + var(--i, 0) * 0.045s);
-}
-
-/* the far echo follows last */
-.title .echo-far span {
-    animation-delay: calc(var(--start, 0.9s) + 0.2s + var(--i, 0) * 0.045s);
-}
-
-/* reveal: an element waits hidden a bit lower, then fades and rises in when it comes into view (reveal.js) */
-.will-reveal {
-    opacity: 0;
-    transform: translateY(1.25rem);
-}
-
-/* revealed: back in place, each one a little later than the one before (--reveal-i) */
-.will-reveal.is-revealed {
-    opacity: 1;
-    transform: none;
-    transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
-    transition-delay: calc(var(--reveal-i, 0) * 70ms);
-}
-
 /* blink: fades the caret in and out */
 @keyframes blink {
     50% {
@@ -3377,14 +2496,6 @@ body.cursor-on-link {
     }
 }
 
-/* letter-rise: one title letter comes up while it fades in */
-@keyframes letter-rise {
-    from {
-        opacity: 0;
-        transform: translateY(0.5em);
-    }
-}
-
 /* underline: a bar drawing itself under a word from left to right */
 @keyframes underline {
     from {
@@ -3400,42 +2511,11 @@ body.cursor-on-link {
     }
 }
 
-/* ------------------------------ */
-/* SHORT SCREENS (landing page)   */
-/* ------------------------------ */
-@media (max-height: 760px) and (min-width: 761px) {
-    .doors .link-row {
-        min-height: 5.25rem;
-        padding-block: 0.5rem;
-    }
-
-    .marquee {
-        font-size: 1.1rem;
-        line-height: 1.4;
-    }
-
-    .status .status-item {
-        padding-block: 0.375rem;
-    }
-
-    .site-footer {
-        padding-block: 0.25rem;
-    }
-}
-
 /* tablets and small laptops: the stage columns share the width more evenly and the door numbers step aside */
 @media (min-width: 761px) and (max-width: 1100px) {
     /* the socials: only the names, the handles would be cut off */
     .icon-row .icon-link .icon-handle {
         display: none;
-    }
-
-    .intro {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    }
-
-    .intro-text .typed-line {
-        font-size: clamp(1.5rem, 3.6vw, 2.5rem);
     }
 
     /* the cards are narrow here: the name and the GO button stack */
@@ -3456,386 +2536,11 @@ body.cursor-on-link {
     }
 }
 
-/* very short desktop windows (a 768p laptop at 150%): the status bar steps aside */
-@media (max-height: 600px) and (min-width: 761px) {
-    .status {
-        display: none;
-    }
-}
-
-/* low desktop windows (a 1080p screen at 150% or more): the intro gets lower and the doors become one line each */
-@media (max-height: 680px) and (min-width: 761px) {
-    /* the intro may get lower and the sticker would cover the card */
-    .intro {
-        min-height: 9rem;
-
-        .sticker {
-            display: none;
-        }
-    }
-
-    /* the doors become one line each: name and GO button */
-    .doors .link-row {
-        grid-template-columns: minmax(0, 1fr) auto;
-        grid-template-rows: none;
-        align-items: center;
-        min-height: 0;
-
-        .link-number,
-        .link-url {
-            display: none;
-        }
-    }
-}
-
-/* the lowest desktop windows (a 1080p screen at 200%): the intro text tightens up */
-@media (max-height: 520px) and (min-width: 761px) {
-    .intro {
-        min-height: 7rem;
-    }
-
-    .intro-text {
-        gap: 0.375rem;
-        padding-block: 0.625rem;
-
-        .stage-label,
-        .chips {
-            display: none;
-        }
-    }
-
-    .doors {
-        padding-block: 0.5rem 0.875rem;
-
-        .link-row {
-            padding-block: 0.375rem;
-        }
-    }
-}
-
-/* ------------------------------ */
-/* PROJECTS ON SHORT SCREENS      */
-/* ------------------------------ */
-/* screens up to 1000px high: the second paragraph of a project stops after three lines,
-   and only the first four features show, so every tile stays big enough to read */
-@media (max-height: 1000px) and (min-width: 761px) {
-    .project-text .project-more {
-        display: -webkit-box;
-        overflow: hidden;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 3;
-        line-clamp: 3;
-    }
-
-    .feature-list li:nth-child(n + 5) {
-        display: none;
-    }
-}
-
-/* screens up to 900px high: the second paragraph of a project steps aside,
-   and every number of the site sits on one line next to its label */
-@media (max-height: 900px) and (min-width: 761px) {
-    .project-text .project-more {
-        display: none;
-    }
-
-    .project-stats .status-item {
-        flex-direction: row;
-        justify-content: flex-start;
-        align-items: baseline;
-        gap: 0.5rem;
-        padding-block: 0.5rem;
-
-        .caption {
-            overflow: hidden;
-            white-space: nowrap;
-            text-overflow: ellipsis;
-        }
-
-        .status-value {
-            flex: none;
-        }
-    }
-}
-
-/* laptops: the features get smaller */
-@media (max-height: 820px) and (min-width: 761px) {
-    .feature-list {
-        & li {
-            padding-block: 0.25rem;
-        }
-
-        .feature-number {
-            width: 2.125rem;
-            border-radius: 0.5rem;
-            box-shadow: 0.1875rem 0.1875rem 0 var(--line-color);
-            font-size: 0.9375rem;
-        }
-
-        .feature-text {
-            font-size: clamp(0.8125rem, min(1.1vw, 2vh), 1.0625rem);
-        }
-    }
-
-    .project-card .project-card-about {
-        -webkit-line-clamp: 2;
-        line-clamp: 2;
-    }
-
-    .project-features .project-features-head {
-        padding-block: 0.375rem;
-    }
-}
-
-/* low windows (a 1080p screen at 150%): the numbers of the site and the project cards tighten up */
-@media (max-height: 680px) and (min-width: 761px) {
-    .project-stats .status-item {
-        padding-block: 0.25rem;
-    }
-
-    .project-text {
-        gap: 0.5rem;
-        padding-block: 0.75rem;
-    }
-
-    /* the folders keep their stack and number, the story waits for a taller window */
-    .project-card {
-        .project-card-about {
-            display: none;
-        }
-
-        .project-card-number {
-            font-size: 2.75rem;
-        }
-    }
-}
-
-/* the lowest windows (a 1080p screen at 175% and 200%): a project page scrolls instead of squeezing everything,
-   and the project cards drop their picture */
-@media (max-height: 560px) and (min-width: 761px) {
-    .sheet.project-page {
-        height: auto;
-        overflow: visible;
-
-        /* the page scrolls again, so the "top" chip is back */
-        .footer-top {
-            display: inline;
-        }
-    }
-
-    .project-body {
-        flex: none;
-        grid-template-rows: none;
-    }
-
-    .project-features,
-    .feature-list {
-        flex: none;
-    }
-
-    .feature-list {
-        grid-auto-rows: auto;
-
-        & li {
-            padding-block: 0.625rem;
-        }
-    }
-
-    .project-visual {
-        min-height: 26rem;
-    }
-
-    /* slashyos: the window as wide as the column, the paper as tall as it needs */
-    .project-visual:has(.project-screenshot) {
-        height: auto;
-        min-height: 0;
-        container-type: normal;
-
-        .project-window {
-            width: 100%;
-        }
-    }
-
-    .project-card .project-card-visual {
-        display: none;
-    }
-}
-
-/* ------------------------------ */
-/* OVER AND CONTACT ON SHORT SCREENS */
-/* ------------------------------ */
-/* screens up to 900px high: the status keeps only the open line and the times */
-@media (max-height: 900px) and (min-width: 761px) {
-    .status-window {
-        gap: 0.5rem;
-        padding-block: 0.75rem;
-
-        .status-window-hint,
-        .status-window-lines div:nth-child(even),
-        .day-bar {
-            display: none;
-        }
-    }
-}
-
-/* low windows (a 1080p screen at 150%): the mail window drops the address it goes to and its fields get lower */
-@media (max-height: 680px) and (min-width: 761px) {
-    .mail-window {
-        .compose-to {
-            display: none;
-        }
-
-        .compose-field {
-            padding-block: 0.5rem;
-        }
-
-        & input {
-            font-size: 1.5rem;
-        }
-    }
-
-    .stamp {
-        width: 4.25rem;
-
-        & b {
-            font-size: 1.375rem;
-        }
-    }
-
-    .about-text .about-intro {
-        display: none;
-    }
-
-    .social-tile {
-        padding-block: 0.625rem;
-    }
-}
-
-/* the lowest windows (a 1080p screen at 175% and 200%): only what matters most stays on over and contact */
-@media (max-height: 560px) and (min-width: 761px) {
-    .profile-card.badge {
-        .badge-head {
-            padding: 1.125rem 0.75rem 0.25rem;
-        }
-
-        .badge-info {
-            padding: 0.5rem 0.75rem;
-        }
-
-        .card-label,
-        .badge-code {
-            display: none;
-        }
-
-        .card-name {
-            font-size: 1.5rem;
-        }
-    }
-
-    .badge-desk {
-        padding-top: 2rem;
-
-        .badge-strap {
-            height: 3rem;
-        }
-    }
-
-    .about-text {
-        gap: 0.5rem;
-        padding-block: 0.75rem;
-
-        .about-lead {
-            font-size: 1.75rem;
-        }
-
-        /* no room under the points for (END) */
-        &::after {
-            display: none;
-        }
-    }
-
-    .about-points li {
-        padding-block: 0.375rem;
-    }
-
-    .skills {
-        gap: 0.5rem;
-        padding-block: 0.625rem;
-    }
-
-    .skill-stickers .skill {
-        padding: 0.25rem 0.75rem;
-        font-size: 1rem;
-    }
-
-    .social-tile {
-        padding-block: 0.5rem;
-
-        .social-text small {
-            display: none;
-        }
-    }
-
-    .mail-desk {
-        padding-block: 1rem 1.25rem;
-    }
-
-    .mail-window {
-        .mail-window-bar {
-            padding-block: 0.375rem;
-        }
-
-        .compose-message textarea {
-            min-height: 1.5rem;
-        }
-
-        .mail-window-foot {
-            padding-block: 0.5rem;
-        }
-
-        .compose-send {
-            padding-block: 0.25rem;
-        }
-    }
-
-    .mail-direct {
-        gap: 0.5rem;
-        padding-block: 0.75rem;
-    }
-
-    .status-window {
-        display: none;
-    }
-
-    /* the socials: lower, and only the name, there is no room for the handle under it */
-    .icon-row .icon-link {
-        height: 2.75rem;
-
-        .icon-handle {
-            display: none;
-        }
-    }
-}
-
 /* ------------------------------ */
 /* UPRIGHT TABLETS                */
 /* ------------------------------ */
 /* an ipad standing up is too narrow for things side by side: the project cards and the project pages stack */
 @media (min-width: 761px) and (max-width: 1100px) and (orientation: portrait) {
-    .project-cards {
-        flex: none;
-        grid-template-columns: 1fr;
-
-        /* the folder gets the height of what is inside */
-        .project-card-sheet {
-            flex: none;
-        }
-
-        .project-card-visual {
-            flex: none;
-            height: 16rem;
-        }
-    }
 
     .sheet.project-page {
         height: auto;
@@ -3886,16 +2591,6 @@ body.cursor-on-link {
         }
     }
 
-    /* over and contact stack: the badge above the story, the mail window above the address */
-    :is(.about-body, .contact-body) {
-        grid-template-columns: 1fr;
-
-        &>*+* {
-            border-left: none;
-            border-top: var(--line);
-        }
-    }
-
     .profile-card.badge {
         flex: none;
         max-height: none;
@@ -3916,72 +2611,6 @@ body.cursor-on-link {
     }
 }
 
-/* ------------------------------ */
-/* VERY SHORT WINDOWS             */
-/* ------------------------------ */
-/* a 1080p screen at 125% to 200% windows scaling (or a 1440p one at 175%+) leaves 450 to 780 pixels:
-   every screen tightens up so it still fits the window */
-@media (max-height: 780px) and (min-width: 761px) {
-    .section-head {
-        .cell {
-            padding-block: 0.5rem;
-        }
-
-        .section-number {
-            font-size: 1.25rem;
-        }
-    }
-
-    /* the label above a big word gets lower, and the word is sized with that lower label in mind */
-    .title {
-        .title-label {
-            height: 1.75rem;
-        }
-
-        .echo,
-        :is(h1, h2) {
-            font-size: min(calc(100cqw / (var(--letters) * 0.74)), calc((100cqh - 2.6rem) / 1.44));
-        }
-    }
-
-    .screen .title.compact {
-        flex-basis: clamp(6.5rem, 17vh, 8rem);
-    }
-
-    .marquee {
-        font-size: 1rem;
-        line-height: 1.3;
-    }
-
-    .mail-title {
-        flex-basis: 20vh;
-        min-height: 5rem;
-    }
-
-    .site-footer {
-        padding-block: 0.25rem;
-    }
-
-    /* the footer bar a little thinner */
-    .footer-pill {
-        padding-block: 0.125rem;
-    }
-
-}
-
-/* the very shortest (1080p at 175% and 200%): the title rows give up some more height */
-@media (max-height: 560px) and (min-width: 761px) {
-    .screen .title.compact {
-        flex-basis: 5.25rem;
-    }
-
-    .mail-title {
-        flex-basis: 5.5rem;
-        min-height: 5.5rem;
-    }
-
-}
-
 /* phones: the nav prompt drops the user name, so the command itself has room */
 @media (max-width: 480px) {
     .nav .nav-user {
@@ -3991,22 +2620,13 @@ body.cursor-on-link {
 
 /* small print is never under 11px */
 small {
-    font-size: max(11px, 80%);
+    font-size: max(12px, 80%);
 }
 
 /* ------------------------------ */
 /* MOBILE (up to ~760px width)    */
 /* ------------------------------ */
 @media (max-width: 760px) {
-
-    /* a phone is too narrow for the line numbers, the text gets the whole width */
-    .about-text {
-        --gutter: 0rem;
-
-        &::before {
-            display: none;
-        }
-    }
     :root {
         --nav-height: 3.125rem;
     }
@@ -4032,7 +2652,7 @@ small {
 
         .nav-prompt {
             padding: 0 0.625rem;
-            font-size: max(11px, 0.8125rem);
+            font-size: max(12px, 0.8125rem);
         }
 
         .nav-tabs {
@@ -4048,43 +2668,6 @@ small {
         }
     }
 
-    .title,
-    .title.compact {
-        flex: 0 0 clamp(8rem, 20dvh, 11rem);
-    }
-
-    .title.hero {
-        flex: 0 0 clamp(8rem, 20dvh, 11rem);
-    }
-
-    .screen,
-    .screen.landing {
-        min-height: 0;
-    }
-
-    .mail-title {
-        flex-basis: clamp(7rem, 18dvh, 10rem);
-    }
-
-    /* the intro stacks: the text, then the donut card on its paper */
-    .intro {
-        flex: none;
-        grid-template-columns: 1fr;
-
-        &>*+* {
-            border-left: none;
-            border-top: var(--line);
-        }
-    }
-
-    .intro-text .typed-line {
-        font-size: clamp(1.5rem, 8vw, 2.25rem);
-    }
-
-    .intro-visual {
-        height: 18rem;
-    }
-
     /* the doors stack too, each card one line */
     .doors {
         grid-template-columns: 1fr;
@@ -4097,42 +2680,18 @@ small {
             min-height: 0;
             padding-block: 0.875rem;
 
-            .link-number {
-                grid-column: auto;
-                align-self: center;
-            }
-        }
-    }
-
-    .status {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-
-        &>*:nth-child(n+3) {
-            border-top: var(--line);
-        }
-
-        &>*:nth-child(even) {
-            border-left: var(--line);
         }
     }
 
     .section-head {
         grid-template-columns: 4rem 1fr;
 
-        .section-number {
-            font-size: 1.5rem;
-        }
-
         .section-prompt {
-            font-size: max(11px, 0.8125rem);
-        }
-
-        .section-caption {
-            display: none;
+            font-size: max(12px, 0.8125rem);
         }
     }
 
-    :is(.nav, .section-head, .status)>*+* {
+    :is(.nav, .section-head)>*+* {
         border-left: none;
     }
 
@@ -4147,10 +2706,6 @@ small {
 
     .link-row {
         grid-template-columns: 1fr auto;
-
-        .link-number {
-            display: none;
-        }
 
         .link-name,
         .link-url {
@@ -4174,10 +2729,6 @@ small {
     .projects-head {
         grid-template-columns: 1fr;
 
-        .section-number {
-            display: none;
-        }
-
         .projects-filter {
             border-left: none;
             border-top: var(--line);
@@ -4186,7 +2737,7 @@ small {
 
     /* a project: number, name and GO on top, its lines and stack under the name, no picture */
     .project-row {
-        grid-template-columns: 2rem minmax(0, 1fr) auto;
+        grid-template-columns: minmax(0, 1fr) auto;
         gap: 0.75rem 0.875rem;
 
         .project-row-thumb {
@@ -4194,30 +2745,15 @@ small {
         }
 
         .project-row-meta {
-            grid-column: 2 / 4;
+            grid-column: 1 / -1;
         }
 
         .link-go {
-            grid-column: 3;
+            grid-column: 2;
             grid-row: 1;
             align-self: start;
             padding: 0.2rem 0.9rem;
             font-size: 1rem;
-        }
-    }
-
-    .project-cards {
-        flex: none;
-        grid-template-columns: 1fr;
-
-        /* the folder gets the height of what is inside */
-        .project-card-sheet {
-            flex: none;
-        }
-
-        .project-card-visual {
-            flex: none;
-            height: 15.5rem;
         }
     }
 
@@ -4295,16 +2831,6 @@ small {
         padding-inline: 1rem;
     }
 
-    /* over and contact stack: the badge above the story, the mail window above the address */
-    :is(.about-body, .contact-body) {
-        grid-template-columns: 1fr;
-
-        &>*+* {
-            border-left: none;
-            border-top: var(--line);
-        }
-    }
-
     .profile-card.badge {
         flex: none;
         max-height: none;
@@ -4326,19 +2852,6 @@ small {
 
     .profile-card.badge {
         width: min(100%, 20rem);
-    }
-
-    /* the socials and the field labels get a column of their own */
-    .social-grid {
-        grid-template-columns: 1fr;
-
-        .social-tile:nth-child(even) {
-            border-left: none;
-        }
-
-        .social-tile:nth-child(n + 2) {
-            border-top: var(--line);
-        }
     }
 
     .mail-window {
@@ -4374,7 +2887,7 @@ small {
         /* the name: small mono, a little smaller still on the narrowest phones, so even mastodon fits a
            fifth of the screen */
         .icon-label {
-            font: 700 min(0.6875rem, 3.2vw) / 1 var(--font-mono);
+            font: 700 max(12px, min(0.6875rem, 3.2vw)) / 1 var(--font-mono);
             letter-spacing: 0;
         }
 
@@ -4387,17 +2900,6 @@ small {
     /* the three points of the story stack */
     .about-points {
         grid-template-columns: 1fr;
-    }
-
-    /* the folder of the website is too low for the mini intro: the word and the doors stay */
-    .thumb-site .thumb-site-intro {
-        display: none;
-    }
-
-    /* the sticker on the donut card stays inside the screen */
-    .intro .sticker {
-        right: 0.5rem;
-        font-size: max(11px, 0.6875rem);
     }
 }
 
@@ -4430,7 +2932,7 @@ small {
     position: absolute;
     width: 1.125rem;
     height: 1.125rem;
-    transition: transform 0.45s var(--ease-out), opacity 0.3s ease;
+    transition: transform 0.3s var(--ease-out), opacity 0.3s ease;
 }
 
 /* dark mode: the sun is out, the moon waits below the edge */
@@ -4463,24 +2965,10 @@ small {
     background: var(--surface, var(--background));
     color: var(--foreground);
     box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.45);
-    font: 400 max(11px, 0.8125rem) / 1.5 var(--font-mono);
+    font: 400 max(12px, 0.8125rem) / 1.5 var(--font-mono);
     opacity: 0;
     transition: opacity 0.2s ease, transform 0.3s var(--ease-out);
     pointer-events: none;
-}
-
-/* the light mode question: under the toggle (theme.js places it), sliding down a little as it shows */
-.prompt-card-theme {
-    width: min(21rem, calc(100vw - 1.5rem));
-    transform: translateY(-0.375rem);
-}
-
-/* "nothing opened?": bottom right, sliding up a little as it shows */
-.prompt-card-mail {
-    right: 0.75rem;
-    bottom: 0.75rem;
-    width: min(20rem, calc(100vw - 1.5rem));
-    transform: translateY(0.5rem);
 }
 
 /* shown */
@@ -4497,15 +2985,6 @@ small {
     font: 800 1.125rem / 1.15 var(--font-display);
 }
 
-/* the answers, side by side under the text, the suggested one (filled) on the right */
-.prompt-card-answers {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 0.375rem;
-    margin-top: 0.875rem;
-}
-
 /* a softer shadow on the light theme, black looks heavy there */
 :root[data-theme="light"] .prompt-card {
     box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.18);
@@ -4519,8 +2998,14 @@ small {
     }
 
     /* the arrows in the buttons stay where they are */
-    :is(a, button):is(:hover, :focus-visible) .go-arrow {
+    :is(a, button):focus-visible .go-arrow {
         transform: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        :is(a, button):hover .go-arrow {
+            transform: none;
+    }
     }
 }
 
@@ -4555,7 +3040,7 @@ small {
 @media (max-width: 360px) {
     .nav .nav-prompt {
         padding-inline: 0.25rem;
-        font-size: 11px;
+        font-size: 12px;
     }
 
     .nav .nav-prompt .caret {
@@ -4579,4 +3064,558 @@ small {
     .row.doors .link-row .link-url {
         white-space: normal;
     }
+}
+
+/* a screen's header with only its output line */
+.section-head:has(> .section-prompt:only-child) {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* the doors without numbers: name and address sit at the bottom */
+.doors .link-row {
+    grid-template-rows: 1fr;
+}
+
+/* a bigger tap area than the chip looks */
+.footer-chip {
+    position: relative;
+}
+
+/* the area itself */
+.footer-chip::before {
+    content: "";
+    position: absolute;
+    inset: -0.375rem -0.125rem;
+}
+
+/* filtering the project list: rows that come back rise in instead of popping */
+.project-row:not([hidden]) {
+    animation: rise 0.25s var(--ease-out) backwards;
+}
+
+/* copied: a small pop */
+[data-copy].is-copied {
+    animation: pop 0.2s var(--ease-out);
+}
+
+/* pop: from slightly smaller */
+@keyframes pop {
+    from {
+        scale: 0.95;
+    }
+}
+
+/* less motion: nothing loops, slides or scrolls by itself */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .marquee span,
+    .caret,
+    .panel,
+    .project-row,
+    [data-copy].is-copied,
+    .about-lead mark::after {
+        animation: none !important;
+    }
+}
+
+/* ------------------------------ */
+/* LAYOUT                         */
+/* ------------------------------ */
+
+/* the room around one part of a page */
+.block {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+    padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1rem, 4vw, 3.5rem);
+}
+
+/* a part's heading, with its button or line beside it */
+.block-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+
+    & h2 {
+        margin: 0;
+        font: 900 clamp(2.75rem, 8vw, 6rem) / 0.95 var(--font-display);
+        letter-spacing: -0.035em;
+    }
+
+    & p {
+        margin: 0;
+        max-width: 28rem;
+    }
+}
+
+/* the thick border and hard shadow everything pressable shares */
+.brut-button,
+.work-card {
+    border: 0.125rem solid var(--foreground);
+    box-shadow: 0.375rem 0.375rem 0 var(--foreground);
+    color: inherit;
+    transition: translate 0.16s var(--ease-out), box-shadow 0.16s var(--ease-out), background-color 0.2s ease, color 0.2s ease;
+}
+
+/* the shadow grows when pointed at; the button itself stays put, so it never slips from under the pointer */
+@media (hover: hover) and (pointer: fine) {
+
+    .brut-button:hover,
+    .work-card:hover {
+        box-shadow: 0.5625rem 0.5625rem 0 var(--foreground);
+    }
+}
+
+/* pressed: down into its own shadow. after the hover rule, or the hover shadow would win on desktop */
+.brut-button:active,
+.work-card:active {
+    translate: 0.375rem 0.375rem;
+    box-shadow: 0 0 0 var(--foreground);
+    transition-duration: 0.1s;
+}
+
+/* the spot a button sank away from still counts, so a click on its edge is not lost */
+.brut-button {
+    position: relative;
+
+    &:active::after {
+        content: "";
+        position: absolute;
+        inset: -0.5rem;
+    }
+}
+
+/* a big button */
+.brut-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.875rem;
+    padding: 0 1.5rem 0.125rem;
+    border-radius: var(--pill-radius);
+    background: var(--background);
+    font-weight: 700;
+
+    &.is-filled {
+        background: var(--foreground);
+        color: var(--background);
+    }
+}
+
+/* the opening: name and what I do on the left, the donut on the right */
+.hero-row {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    min-height: min(44rem, calc(100dvh - 10rem));
+}
+
+/* the words */
+.hero-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 3.5rem);
+
+    & h1 {
+        margin: 0;
+        font: 900 clamp(4rem, 13vw, 6rem) / 0.85 var(--font-display);
+        letter-spacing: -0.04em;
+        text-transform: uppercase;
+    }
+
+    .intro-statement {
+        margin: 0;
+        max-width: 34rem;
+        font: 600 clamp(1.25rem, 2vw, 1.75rem) / 1.35 var(--font-display);
+
+        & mark {
+            padding: 0 0.3em;
+            background: var(--foreground);
+            color: var(--background);
+        }
+    }
+
+    .chips {
+        margin: 0;
+        padding: 0;
+    }
+}
+
+/* the two ways on */
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.75rem;
+}
+
+/* the donut's side, on a grid paper */
+.hero-visual {
+    display: grid;
+    place-items: center;
+    padding: 2.5rem;
+    border-left: var(--line);
+    background-image:
+        linear-gradient(color-mix(in srgb, var(--line-color) 25%, transparent) var(--line-width), transparent var(--line-width)),
+        linear-gradient(90deg, color-mix(in srgb, var(--line-color) 25%, transparent) var(--line-width), transparent var(--line-width));
+    background-size: 1.5rem 1.5rem;
+
+    .donut-card {
+        width: min(100%, 28rem);
+        height: auto;
+    }
+}
+
+/* the projects: one large, the rest around it */
+.work-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+/* one project */
+.work-card {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: var(--background);
+}
+
+/* the large one */
+.work-card-feature {
+    grid-column: span 4;
+    grid-row: span 2;
+
+    .work-picture {
+        flex: 1 1 16rem;
+    }
+
+    .work-name {
+        font-size: clamp(2rem, 4vw, 3.5rem);
+    }
+}
+
+/* the last one runs the full width, picture beside the words */
+.work-card-wide {
+    grid-column: 1 / -1;
+    flex-direction: row;
+
+    .work-picture {
+        width: 33%;
+        border-right: 0.125rem solid var(--foreground);
+        border-bottom: none;
+    }
+
+    .work-body {
+        flex: 1;
+        justify-content: center;
+    }
+}
+
+/* its picture */
+.work-picture {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-bottom: 0.125rem solid var(--foreground);
+
+    & img,
+    .work-terminal {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    & img {
+        object-fit: cover;
+        object-position: top;
+        filter: grayscale(1) contrast(1.15);
+    }
+}
+
+/* the homelab has no screenshot, so it gets a terminal */
+.work-terminal {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.375rem;
+    padding: 1.25rem;
+    background: var(--card-background);
+    font-weight: 700;
+}
+
+/* its words */
+.work-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding: 1rem 1.25rem 1.25rem;
+
+    .work-name {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        font: 900 1.5rem / 1.1 var(--font-display);
+        text-transform: uppercase;
+    }
+
+    .chips {
+        margin-top: 0.25rem;
+    }
+}
+
+/* about: the badge on the left, the story beside it */
+.about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+}
+
+/* the badge and the note under it */
+.about-grid .badge-desk {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding: 0;
+    background: none;
+    border: none;
+
+    .badge-strap {
+        display: none;
+    }
+
+    .profile-card.badge {
+        flex: none;
+        width: 100%;
+        height: 33rem;
+        max-height: none;
+    }
+
+    overflow: visible;
+}
+
+/* the story */
+.about-story {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    min-width: 0;
+
+    .about-lead {
+        margin: 0;
+        font: 900 clamp(2.25rem, 5vw, 4.5rem) / 1.02 var(--font-display);
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+
+        & mark {
+            padding: 0 0.15em;
+            background: var(--foreground);
+            color: var(--background);
+        }
+    }
+
+    .about-intro {
+        margin: 0;
+        max-width: 38rem;
+        font: 400 1.125rem / 1.6 var(--font-display);
+    }
+
+    .now-note {
+        width: min(100%, 26rem);
+        margin: 0;
+    }
+
+    .about-points {
+        margin: 0;
+    }
+
+    .skills {
+        padding: 0;
+        border: none;
+    }
+}
+
+/* contact: the mail window, then the address and status */
+.contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: stretch;
+
+    .mail-desk {
+        padding: 0;
+        background: none;
+        border: none;
+    }
+
+    .mail-window {
+        width: 100%;
+        max-width: none;
+    }
+
+    .contact-side {
+        display: flex;
+        flex-direction: column;
+        border: 0.125rem solid var(--foreground);
+        border-radius: 1rem;
+    }
+}
+
+/* the project pages' heading: solid, left, with the same hard shadow */
+.title {
+    padding: clamp(2rem, 6vw, 4rem) clamp(1rem, 4vw, 3.5rem);
+
+    & h1 {
+        margin: 0;
+        font: 900 clamp(2.75rem, 10vw, 6rem) / 0.9 var(--font-display);
+        letter-spacing: -0.035em;
+        overflow-wrap: anywhere;
+        text-shadow: 0.06em 0.06em 0 var(--line-color);
+    }
+}
+
+/* tablets: two cards a row, one column elsewhere */
+@media (max-width: 1100px) {
+    .work-card {
+        grid-column: span 3;
+    }
+
+    .work-card-feature,
+    .work-card-wide {
+        grid-column: 1 / -1;
+        grid-row: auto;
+    }
+
+    .hero-row,
+    .about-grid,
+    .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-visual {
+        border-left: none;
+        border-top: var(--line);
+    }
+
+    .about-grid .badge-desk {
+        max-width: 26rem;
+        width: 100%;
+        justify-self: center;
+    }
+}
+
+/* phones: one card a row */
+@media (max-width: 640px) {
+
+    .work-card,
+    .work-card-feature,
+    .work-card-wide {
+        grid-column: 1 / -1;
+        flex-direction: column;
+    }
+
+    .work-card-feature .work-picture {
+        flex: none;
+    }
+
+    .work-card-wide .work-picture {
+        width: 100%;
+        border-right: none;
+        border-bottom: 0.125rem solid var(--foreground);
+    }
+
+    .hero-row {
+        min-height: 0;
+    }
+}
+
+/* less motion: the cards and buttons stay put */
+@media (prefers-reduced-motion: reduce) {
+
+    .brut-button,
+    .work-card {
+        transition: none;
+    }
+}
+
+/* even headings, no lone last word in running text, and lines short enough to read */
+h1,
+h2,
+h3 {
+    text-wrap: balance;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+.project-more {
+    max-width: 65ch;
+}
+
+/* controls are not selected by a long press; their text elsewhere still is */
+button,
+.brut-button {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* a feature's marker: a small square, the features have no order */
+.feature-list li::before {
+    content: "";
+    flex: none;
+    width: 0.75rem;
+    aspect-ratio: 1;
+    background: var(--foreground);
+    box-shadow: 0.25rem 0.25rem 0 var(--line-color);
+}
+
+/* footer chips are at least 24px, the smallest comfortable target */
+.footer-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+}
+
+/* notched phones: nothing sits under the notch or the home bar */
+body {
+    padding-top: max(var(--page-gap), env(safe-area-inset-top));
+    padding-bottom: max(var(--page-gap), env(safe-area-inset-bottom));
+}
+
+/* the filter row has no number cell: the count takes the free width */
+.projects-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+}
+
+@media (max-width: 760px) {
+    .projects-head {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* copy buttons keep one width while their text changes, so nothing beside them moves */
+.pill[data-copy] {
+    justify-content: center;
+    min-width: 17ch;
+}
+
+/* the send button already presses into its own shadow */
+.compose-send:active {
+    translate: none;
 }

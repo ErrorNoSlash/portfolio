@@ -43,11 +43,11 @@ Plus a page with every project, a page per project, a 404 page and a page for vi
 
 | project          | page                                                          | on the page                                     |
 | ---------------- | ------------------------------------------------------------- | ----------------------------------------------- |
-| personal-website | [personal-website.html](pages/projects/personal-website.html) | a live, scaled-down preview that tours the site |
+| personal-website | [personal-website.html](pages/projects/personal-website.html) | a live, scaled-down preview that tours the site until you pick a screen |
 | SlashyOS         | [slashyos.html](pages/projects/slashyos.html)                 | the desktop screenshot, possessed by symbols    |
 | blog             | [blog.html](pages/projects/blog.html)                         | a markdown file turning into a page             |
 
-Every project page fits one screen: the story and numbered features on the left, a window with the project on the right, and the links as cards at the bottom.
+Every project page is at least one screen tall: the story and features on the left, a window with the project on the right, and the links as cards at the bottom.
 
 [pages/projects/](pages/projects/index.html) lists every project, also the ones without a page of their own (DS Network, homelab, the contact site and the docs): one row each with its type, stack and a small screenshot, and pills to show one kind (web, systeem, server).
 
@@ -62,18 +62,17 @@ Every project page fits one screen: the story and numbered features on the left,
 
 - **Brutalist sheet** — every part of the page is a bordered row, with a sticky nav on top
 - **Neo-brutalist touches** — cards with hard shadows, tilted stickers, graph paper and tape
-- **Huge titles** — letters spread across the row with two sliced echoes, any word length fits
+- **Solid titles** — big, left aligned, with a hard shadow
 - **Light and dark** — follows the system theme
 
 ### Moving around
 
 - **Nav that follows you** — the prompt types the command of the screen you are on, its pill lights up and a line fills while you scroll
-- **Soft snapping** — stop scrolling near the start of a screen and the page glides the rest of the way (never pulls you back, phones scroll freely)
-- **Everything animates in** — rows, tiles and links rise in one after the other, on every load
 - **Link rows** fill with a soft circle on hover
 - **Custom cursor** — a dot with a gliding ring that inverts on light and dark parts; over a link it becomes a filled disc
 - **Possessed pictures** — moving over the portrait or the SlashyOS screenshot turns them into flickering terminal symbols
 - **Curtain** wipes up between the pages, after a short terminal-style preloader (shown once per browser, return visits skip it)
+- **Less motion** — with reduced motion on, the donut, marquee, tour, curtain, symbols and tab typing hold still
 - **Tab title** types and deletes small commands, like a shell prompt
 
 ### Small details
@@ -81,7 +80,7 @@ Every project page fits one screen: the story and numbered features on the left,
 | where     | detail                                                                   |
 | --------- | ------------------------------------------------------------------------ |
 | landing   | the ASCII donut is drawn live in JavaScript and tilts towards your mouse |
-| projecten | a folder lifts, pulls its paper out and fills in its big number on hover |
+| projecten | seven cards in a grid; a card's shadow grows on hover and it sinks when pressed |
 | over      | the pass swings, a spotlight follows the pointer and the asterisk spins  |
 | contact   | the mail window builds the `$ mail -s "…"` command as you type           |
 | contact   | a `$ dias --status` window shows my local time in Belgium                |
@@ -140,9 +139,9 @@ Served with GitHub Pages on a subdomain:
 
 | to change           | edit                                                                                              |
 | ------------------- | ------------------------------------------------------------------------------------------------- |
-| a project           | its `<a class="project-card">` in the `#projecten` screen, its page in `pages/projects/`, and its row in `pages/projects/index.html` |
-| the landing intro   | the `.intro` block in the `#home` screen (the typed line is `data-text` on `#typed-line`)         |
-| the story / skills  | the `.about` block in the `#over` screen                                                          |
+| a project           | its `<a class="work-card">` in the `#projecten` screen, its page in `pages/projects/`, and its row in `pages/projects/index.html` |
+| the landing intro   | the `.hero-text` block in the `#home` screen         |
+| the story / skills  | the `.about-story` block in the `#over` screen                                                          |
 | the tab title       | the `tabCommands` list at the top of `scripts/tabTitle.js`                                        |
 | the donut           | the constants at the top of `scripts/asciiDonut.js`                                               |
 | the hover speed     | `--fill-time` at the top of `styles/style.css`                                                    |
@@ -186,10 +185,10 @@ The main colours, the same on every site (`:root` in `styles/style.css`, the lig
 ├── fonts/              # Outfit and Space Mono, served from this site (SIL OFL, licences next to them)
 ├── images/                  # the photos come in a few widths (-480, -960 ...), the browser picks the one it needs
 │   ├── pfp-*.webp           # profile picture
-│   ├── slashyos-*.webp      # screenshot on the SlashyOS page and its folder
-│   ├── slashyos-blur.jpg    # tiny blurred copy, behind the screenshot on its folder
-│   ├── blog-*.webp          # screenshot of the blog home page, on its folder
-│   ├── project-*.webp       # screenshots of the other sites, on the projects page
+│   ├── slashyos-*.webp      # screenshot on the SlashyOS page and its card
+│   ├── slashyos-blur.jpg    # tiny blurred copy, behind the screenshot
+│   ├── blog-*.webp          # screenshot of the blog home page, on its card
+│   ├── project-*.webp       # screenshots of the sites, on the cards and the projects page
 │   ├── favicon.svg          # tab icon (dot-matrix DS)
 │   ├── apple-touch-icon.png
 │   └── og-image.png         # link preview image (1200×630)
@@ -205,12 +204,8 @@ The main colours, the same on every site (`:root` in `styles/style.css`, the lig
     ├── cursor.js         # custom cursor
     ├── getYear.js        # dynamic footer year
     ├── tabTitle.js       # typing and deleting text in the browser tab
-    ├── title.js          # spreads the big title letters and times their rise
-    ├── reveal.js         # rows, tiles and links rise in when they come into view
     ├── marquee.js        # endless scrolling text
-    ├── typedIntro.js     # typed line on the landing
     ├── asciiDonut.js     # spinning ascii donut that follows the mouse
-    ├── scrollSnap.js     # soft snapping to the start of a screen
     ├── navOnScroll.js    # nav prompt, active pill and progress line
     ├── mailComposer.js   # mail window on the contact screen
     ├── localTime.js      # my local time in the status window

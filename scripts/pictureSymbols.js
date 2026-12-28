@@ -136,4 +136,6 @@ function addSymbolEffect(picture) {
 }
 
 /* every picture marked with data-symbols gets the effect */
-document.querySelectorAll("[data-symbols]").forEach(addSymbolEffect);
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll("[data-symbols]").forEach(addSymbolEffect);
+}

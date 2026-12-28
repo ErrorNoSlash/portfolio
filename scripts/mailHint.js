@@ -11,6 +11,7 @@ const mailHintText = {
 };
 let mailHint = null;
 let mailHintTimer = 0;
+let stopWatchingMail = function () { };
 
 // the card (card.js): close it, or go to the page with other ways to mail (the suggested answer)
 function showMailHint() {
@@ -23,7 +24,8 @@ function showMailHint() {
 
 // call after a mail link was opened (the shell and the mail window open mail themselves, so they call it too)
 function watchMailOpen() {
-    clearTimeout(mailHintTimer);
+    // a second click starts over: the listeners of the first one go
+    stopWatchingMail();
     hideCard(mailHint);
     function opened() {
         clearTimeout(mailHintTimer);
@@ -31,6 +33,7 @@ function watchMailOpen() {
         document.removeEventListener("visibilitychange", hidden);
     }
     function hidden() { if (document.hidden) opened(); }
+    stopWatchingMail = opened;
     window.addEventListener("blur", opened);
     document.addEventListener("visibilitychange", hidden);
     mailHintTimer = setTimeout(function () {

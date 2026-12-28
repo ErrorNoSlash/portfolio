@@ -2,7 +2,7 @@
 const pageTransition = document.querySelector("#page-transition");
 const htmlElement = document.documentElement;
 const storageKey = "pageTransition";
-const coverTime = 550;
+const coverTime = 400;
 const maximumWaitTime = 600;
 
 let isLeaving = false;
@@ -55,6 +55,8 @@ document.addEventListener("click", function (e) {
     const url = new URL(link.href);
     if (url.protocol !== location.protocol || url.origin !== location.origin) return;
     if (url.pathname === location.pathname) return;
+    // no curtain moves for less motion, so there is nothing to wait for
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     e.preventDefault();
     goToPage(url.href);
