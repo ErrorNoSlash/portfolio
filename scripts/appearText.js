@@ -1,11 +1,11 @@
-/*the last screen opens with rows of its own title that are wiped away*/
+/*the last screen opens with led rows of its own title that are wiped away*/
 const appearSection = document.querySelector("#contact");
 const appearTitle = appearSection.querySelector("h2");
-const appearDrift = 700;
+const appearWait = 750;
 const appearWipe = 520;
 const appearStep = 55;
 
-// the first row lies exactly on the title
+// the first row only hides what stands next to the title
 function buildAppearRows() {
     const box = appearSection.getBoundingClientRect();
     const title = appearTitle.getBoundingClientRect();
@@ -17,28 +17,22 @@ function buildAppearRows() {
     for (let index = 0; index * height < box.height - (title.top - box.top); index++) {
         const row = document.createElement("div");
         row.style.height = height + "px";
-        const line = document.createElement("span");
-        line.style.fontSize = getComputedStyle(appearTitle).fontSize;
-        line.textContent = (appearTitle.textContent + "\u00a0\u00a0").repeat(6);
-        row.append(line);
         cover.append(row);
     }
     appearSection.append(cover);
+    [...cover.children].slice(1).forEach(function (row, index) { makeTicker(row, appearTitle.textContent, index % 2 ? "right" : "left", height * (0.9 + index % 3 * 0.4)); });
     return cover;
 }
 
-// the rows drift apart and are wiped away in turn
+// the rows are wiped away in turn
 function playAppear(cover) {
     const rows = [...cover.children];
     rows.forEach(function (row, index) {
         const direction = index % 2 === 0 ? -1 : 1;
-        const distance = 40 + (index % 3) * 50;
-        row.firstChild.animate([{ transform: `translateX(${direction * -20 - 120}px)` }, { transform: `translateX(${direction * distance - 120}px)` }],
-            { duration: appearDrift + appearWipe, easing: "cubic-bezier(0.65, 0, 0.35, 1)", fill: "both" });
         row.animate([{ clipPath: "inset(0 0 0 0)" }, { clipPath: direction < 0 ? "inset(0 100% 0 0)" : "inset(0 0 0 100%)" }],
-            { duration: appearWipe, delay: appearDrift * 0.65 + index * appearStep, easing: "cubic-bezier(0.65, 0, 0.35, 1)", fill: "both" });
+            { duration: appearWipe, delay: appearWait + index * appearStep, easing: "cubic-bezier(0.65, 0, 0.35, 1)", fill: "both" });
     });
-    setTimeout(function () { cover.remove(); }, appearDrift * 0.65 + rows.length * appearStep + appearWipe);
+    setTimeout(function () { cover.remove(); }, appearWait + rows.length * appearStep + appearWipe);
 }
 
 // once per visit

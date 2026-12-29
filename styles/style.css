@@ -1220,6 +1220,7 @@ dd {
 /* one box in cells: my address, the details and the signature */
 .direct {
     container-type: inline-size;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     border: var(--thick);
@@ -1922,25 +1923,18 @@ dd {
     pointer-events: none;
 }
 
-.appear div {
+.appear > div {
+    position: relative;
     overflow: hidden;
     background: var(--background);
     margin-bottom: -1px;
 }
 
-.appear div:first-child span {
-    visibility: hidden;
-}
-
-.appear span {
-    display: block;
-    width: max-content;
-    font-weight: 900;
-    font-stretch: 125%;
-    line-height: 0.92;
-    letter-spacing: -0.035em;
-    white-space: nowrap;
+.led-track {
+    position: absolute;
+    inset: 0 auto 0 0;
     will-change: transform;
+    image-rendering: pixelated;
 }
 
 /* PROJECT PAGES */

@@ -88,7 +88,7 @@ Every project page has the same build: the story on top, a window with the proje
 | projecten | every project as a bar that grows near the mouse, a click opens it, the cursor turns into an arrow and a second click goes to its page; left alone it walks through them by itself |
 | over      | the story lights up word by word, the portrait is built from blocks and is liquid under the mouse |
 | projects  | pointing at a project shows its picture in a window that follows the mouse        |
-| contact   | rows of "Zeg hallo" wipe away; the mail window builds the `$ mail -s "…"` command as you type |
+| contact   | led rows of "Zeg hallo" scroll by and wipe away; the mail window builds the `$ mail -s "…"` command as you type |
 
 ### Extras
 
@@ -205,7 +205,8 @@ The main colours (`:root` in `styles/style.css`, the light theme under `:root[da
     ├── magneticCarousel.js # the growing projects on the home page
     ├── glitchCarousel.js   # the folding row of pictures on the projects page
     ├── imageReveal.js      # the picture that floats along on the projects page
-    ├── appearText.js       # the rows of "Zeg hallo"
+    ├── ledTicker.js        # a board of led squares with scrolling text
+    ├── appearText.js       # the led rows of "Zeg hallo"
     ├── radialReveal.js     # the circle in the buttons
     ├── directionHover.js   # the rolling text links
     ├── cursor.js           # custom cursor
@@ -237,7 +238,7 @@ The main colours (`:root` in `styles/style.css`, the light theme under `:root[da
 
 <br>
 
-Icons are from [Phosphor Icons](https://phosphoricons.com); the social icons on the home page are drawn once at the top of `index.html` and reused with `<use>`. Fonts: [Archivo](https://github.com/Omnibus-Type/Archivo) and [Sometype Mono](https://github.com/googlefonts/sometype-mono), both SIL Open Font License 1.1 (licences in `fonts/`). The particles, the radial reveal, the direction hover, the appearing text, the magnetic carousel, the image reveal, the input fields, the progress bar, the tiles of the preloader, the pixel reveal between the pages, the status dot picker, the arrow reveal button, the pixel distortion (originally DistortedPixels by akella, MIT), the glitch carousel and the signature are plain JavaScript versions of components by Originkit. The letters of the signature are from Mrs Saint Delafield (Sudtipos, SIL OFL 1.1), the original is based on Signature from Componentry by Harsh Jadhav (MIT).
+Icons are from [Phosphor Icons](https://phosphoricons.com); the social icons on the home page are drawn once at the top of `index.html` and reused with `<use>`. Fonts: [Archivo](https://github.com/Omnibus-Type/Archivo) and [Sometype Mono](https://github.com/googlefonts/sometype-mono), both SIL Open Font License 1.1 (licences in `fonts/`). The particles, the radial reveal, the direction hover, the appearing text, the magnetic carousel, the image reveal, the input fields, the progress bar, the tiles of the preloader, the pixel reveal between the pages, the status dot picker, the arrow reveal button, the pixel distortion (originally DistortedPixels by akella, MIT), the glitch carousel, the led ticker and the signature are plain JavaScript versions of components by Originkit. The letters of the signature are from Mrs Saint Delafield (Sudtipos, SIL OFL 1.1), the original is based on Signature from Componentry by Harsh Jadhav (MIT).
 
 </details>
 
