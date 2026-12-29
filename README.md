@@ -73,7 +73,7 @@ Every project page has the same build: the story on top, a window with the proje
 
 - **Preloader** — a grid of tiles that fill in one by one with a big percentage over it (once per browser)
 - **Page transition** — small squares climb up and cover the page with the ds logo in the middle, and dissolve upwards on the next one
-- **Scrolling** — the astronaut drifts apart, titles stretch from narrow to wide, the story lights up word by word, one section eats into the next
+- **Scrolling** — the astronaut drifts apart, titles stretch from narrow to wide, the story lights up word by word, one section eats into the next, and projecten and over slow down for a moment without holding you
 - **Buttons** — a circle opens where the mouse comes in and inverts the button; links that are only text roll in from the edge the mouse came over; in a list of links the fill slides along from one row to the next; arrows turn to the right
 - **Custom cursor** — an inverting dot that opens into a circle over links
 - **Liquid pictures** — the mouse drags through the pixels of the portrait and the SlashyOS screenshot, and they flow back

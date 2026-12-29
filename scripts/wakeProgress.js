@@ -86,22 +86,8 @@ function dragWake(e) {
     window.scrollTo({ top: at * wakeScrollable(), behavior: "instant" });
 }
 
-// glides to the nearest section
 function stopWake() {
-    if (!isWakeDragging) return;
     isWakeDragging = false;
-
-    wakePage.style.scrollSnapType = "";
-    if (getComputedStyle(wakePage).scrollSnapType === "none") return;
-    wakePage.style.scrollSnapType = "none";
-    const tops = [...document.querySelectorAll(".screen")].map(function (screen) {
-        return Math.min(screen.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(wakePage).scrollPaddingTop) || 0), wakeScrollable());
-    });
-    const nearest = tops.reduce(function (best, top) {
-        return Math.abs(top - window.scrollY) < Math.abs(best - window.scrollY) ? top : best;
-    });
-    window.scrollTo({ top: nearest, behavior: "smooth" });
-    setTimeout(function () { if (!isWakeDragging) wakePage.style.scrollSnapType = ""; }, 900);
 }
 
 wakeTrack.addEventListener("pointerdown", function (e) {
@@ -109,7 +95,6 @@ wakeTrack.addEventListener("pointerdown", function (e) {
     e.preventDefault();
     wakeTrack.setPointerCapture(e.pointerId);
     isWakeDragging = true;
-    wakePage.style.scrollSnapType = "none";
     dragWake(e);
 });
 wakeTrack.addEventListener("pointermove", function (e) { if (isWakeDragging) dragWake(e); });

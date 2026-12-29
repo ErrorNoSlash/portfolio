@@ -1872,14 +1872,35 @@ dd {
     min-height: 5rem;
 }
 
-@media (min-width: 961px) and (min-height: 700px) {
-    html:has(.full) {
-        scroll-snap-type: y proximity;
-    }
+/* projecten and over move at less than half speed for a moment, so you slow down without being held */
+@supports (animation-timeline: view()) {
+    @media (min-width: 961px) and (min-height: 700px) {
+        #projecten,
+        #over {
+            --slow: 14svh;
+            min-height: calc(var(--screen) + var(--slow));
+            view-timeline: --screen-view block;
+            view-timeline-inset: calc(var(--nav-height) + var(--frame)) var(--frame);
+        }
 
-    .hero,
-    .full {
-        scroll-snap-align: start;
+        #projecten::after,
+        #over::after {
+            content: "";
+            flex: none;
+            height: var(--slow);
+        }
+
+        :is(#projecten, #over) > :not(.block-edge) {
+            animation: slow-down linear both;
+            animation-timeline: --screen-view;
+            animation-range: exit-crossing 0% exit-crossing 24svh;
+        }
+    }
+}
+
+@keyframes slow-down {
+    to {
+        transform: translateY(var(--slow));
     }
 }
 
