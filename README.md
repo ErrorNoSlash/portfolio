@@ -85,7 +85,7 @@ Every project page has the same build: the story on top, a window with the proje
 | where     | detail                                                                              |
 | --------- | ----------------------------------------------------------------------------------- |
 | landing   | an astronaut of thousands of particles that make room for the mouse, a click throws them apart; the letters of the name get wider near the mouse |
-| projecten | every project as a bar that grows near the mouse, a click opens it, the cursor turns into an arrow and a second click goes to its page; left alone it walks through them by itself |
+| projecten | every project as a bar that grows near the mouse, a click opens it, the cursor turns into an arrow and a second click goes to its page |
 | over      | the story lights up word by word, the portrait is built from blocks and is liquid under the mouse |
 | projects  | pointing at a project shows its picture in a window that follows the mouse        |
 | contact   | led rows of "Zeg hallo" scroll by and wipe away; the mail window builds the `$ mail -s "…"` command as you type |

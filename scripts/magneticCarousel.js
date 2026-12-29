@@ -6,7 +6,6 @@ const magnetStack = document.querySelector("#magnet-stack");
 const magnetGap = 10;
 const magnetGrowth = 2.9;
 const magnetOpened = 6.5;
-const magnetTourTime = 2600;
 const magnetEase = 0.2;
 let openBar = null;
 
@@ -59,12 +58,18 @@ const magnetLoop = makeLoop(function (now, frames) {
     return isMoving;
 });
 
-// puts the name and the story under the bars
+// puts the name and the story under the bars, or a hint when no project is picked
 function nameProject(bar) {
+    bars.forEach(function (other) { other.button.classList.toggle("is-named", other === bar); });
+    if (!bar) {
+        magnetName.textContent = `${bars.length} projecten`;
+        magnetAbout.textContent = "Beweeg over een project om het te bekijken.";
+        magnetStack.textContent = "klik om het te openen";
+        return;
+    }
     magnetName.textContent = bar.row.querySelector(".work-name").textContent;
     magnetAbout.textContent = bar.row.querySelector(".work-about").textContent;
     magnetStack.textContent = bar.row.querySelector(".work-stack").textContent;
-    bars.forEach(function (other) { other.button.classList.toggle("is-named", other === bar); });
 }
 
 // how big every bar wants to be with the mouse at x
@@ -78,6 +83,13 @@ function pullBars(x) {
         if (bar.wanted > closest.wanted) closest = bar;
     });
     if (closest.wanted > 0) nameProject(closest);
+    magnetLoop.wake();
+}
+
+// all bars the same again
+function restBars() {
+    bars.forEach(function (bar) { bar.wanted = 0; });
+    nameProject(null);
     magnetLoop.wake();
 }
 
@@ -99,34 +111,30 @@ function openProject(bar) {
         other.button.classList.toggle("is-open", isOpen);
         other.button.setAttribute("aria-pressed", String(isOpen));
     });
-    if (bar) nameProject(bar);
+    nameProject(bar);
     magnetLoop.wake();
 }
 
 onMouse(magnet, "pointermove", function (e) {
-    stopTour();
     if (!openBar) pullBars(e.clientX - magnet.getBoundingClientRect().left);
 });
 
 magnet.addEventListener("pointerleave", function () {
-    if (openBar) return;
-    bars.forEach(function (bar) { bar.wanted = 0; });
-    magnetLoop.wake();
+    if (!openBar) restBars();
 });
 
 bars.forEach(function (bar) {
     // the first click opens the bar, the second one goes to the project
     bar.button.addEventListener("click", function (e) {
         e.stopPropagation();
-        stopTour();
         if (openBar === bar) bar.row.click();
         else openProject(bar);
     });
     bar.button.addEventListener("focus", function () {
         if (openBar || !bar.button.matches(":focus-visible")) return;
-        stopTour();
         pointAt(bar);
     });
+    bar.button.addEventListener("blur", function () { if (!openBar) restBars(); });
 });
 
 document.addEventListener("click", function (e) {
@@ -136,25 +144,5 @@ document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && openBar) openProject(null);
 });
 
-let tourTimer = null;
-let tourIndex = 0;
-let isTourOver = false;
-// the tour stops for good once someone picks a bar
-function stopTour() {
-    isTourOver = true;
-    clearInterval(tourTimer);
-}
-
-// the next project every few seconds
-watchView(magnet, function (isInView) {
-    clearInterval(tourTimer);
-    if (isTourOver || !isInView) return;
-    pointAt(bars[tourIndex]);
-    tourTimer = setInterval(function () {
-        tourIndex = (tourIndex + 1) % bars.length;
-        pointAt(bars[tourIndex]);
-    }, magnetTourTime);
-});
-
-nameProject(bars[0]);
+nameProject(null);
 new ResizeObserver(layoutMagnet).observe(magnet);
