@@ -14,13 +14,14 @@ function buildAppearRows() {
     cover.className = "appear";
     cover.setAttribute("aria-hidden", "true");
     cover.style.top = title.top - box.top + "px";
-    for (let index = 0; index * height < box.height - (title.top - box.top); index++) {
+    const rowHeight = Math.round(height * 0.55);
+    for (let top = title.top - box.top; top < Math.min(box.height, window.innerHeight * 1.1); top += cover.children.length > 1 ? rowHeight : height) {
         const row = document.createElement("div");
-        row.style.height = height + "px";
+        row.style.height = (cover.children.length ? rowHeight : height) + "px";
         cover.append(row);
     }
     appearSection.append(cover);
-    [...cover.children].slice(1).forEach(function (row, index) { makeTicker(row, appearTitle.textContent, index % 2 ? "right" : "left", height * (0.9 + index % 3 * 0.4)); });
+    [...cover.children].slice(1).forEach(function (row, index) { makeTicker(row, appearTitle.textContent, index % 2 ? "right" : "left", rowHeight * (2.6 + index % 3 * 0.9)); });
     return cover;
 }
 
@@ -42,10 +43,10 @@ if (!isInsidePreview) {
         const entry = entries[entries.length - 1];
         if (!entry.isIntersecting) return;
         cover = cover || buildAppearRows();
-        if (entry.intersectionRatio < 0.55) return;
+        if (entry.intersectionRect.height < Math.min(entry.boundingClientRect.height, window.innerHeight) * 0.55) return;
         appearObserver.disconnect();
         playAppear(cover);
-    }, { threshold: [0, 0.55, 0.7] });
+    }, { threshold: Array.from({ length: 21 }, function (nothing, index) { return index / 20; }) });
     document.fonts.ready.then(function () { appearObserver.observe(appearSection); });
     // someone with a keyboard does not have to wait
     appearSection.addEventListener("focusin", function () {

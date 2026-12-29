@@ -2913,7 +2913,7 @@ main:has(.is-alone) + .footer {
     }
 }
 
-/* TABLETS AND PHONES: projects are cards you swipe through */
+/* TABLETS AND PHONES: everything stands under each other */
 @media (max-width: 960px) {
     .project,
     .page-lead {
@@ -2948,28 +2948,26 @@ main:has(.is-alone) + .footer {
 
     .work {
         display: block;
-        margin-inline: calc(var(--gutter) * -1);
     }
 
     .work > .work-list {
-        display: flex;
-        gap: 1rem;
-        padding: 0 var(--gutter) 0.75rem;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
         border: 0;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        scroll-padding: 0 var(--gutter);
+    }
+
+    .work > .work-list .work-row:nth-child(n + 4) {
+        display: none;
     }
 
     .work > .work-list .work-row {
-        flex: 0 0 min(84%, 26rem);
         grid-template: auto auto 1fr auto / minmax(0, 1fr) auto;
         align-items: start;
         align-content: start;
         height: auto;
         padding: 0 0 0.5rem;
         border-bottom: 0;
-        scroll-snap-align: start;
     }
 
     .work-picture {
@@ -3031,33 +3029,35 @@ main:has(.is-alone) + .footer {
         display: flex;
         flex: none;
         flex-direction: column;
-        gap: 1.75rem;
+        gap: 2rem;
         margin-block: auto;
-        margin-inline: calc(var(--gutter) * -1);
-    }
-
-    .about-story {
-        padding: 0 var(--gutter);
-    }
-
-    .about-more,
-    .contact {
-        display: flex;
-        gap: 1rem;
-        padding: 0 var(--gutter) 0.75rem;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        scroll-padding: 0 var(--gutter);
     }
 
     .about-more {
-        gap: 1.5rem;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem 1.5rem;
     }
 
     .about-more > * {
-        flex: 0 0 min(72%, 18rem);
         margin: 0;
-        scroll-snap-align: start;
+    }
+
+    .about-photo,
+    .about-skills {
+        grid-area: auto / 1 / auto / -1;
+    }
+
+    .full {
+        min-height: 0;
+    }
+
+    .work > .work-list .work-name {
+        font-size: clamp(1.25rem, 3vw, 1.75rem);
+    }
+
+    .about-skills ul {
+        font-size: clamp(2rem, 9vw, 5rem);
     }
 
     .photo {
@@ -3071,14 +3071,12 @@ main:has(.is-alone) + .footer {
     }
 
     .contact {
-        margin-inline: calc(var(--gutter) * -1);
-        align-items: stretch;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.5rem;
     }
 
-    .contact > * {
-        flex: 0 0 min(90%, 32rem);
-        margin-bottom: 8px;
-        scroll-snap-align: start;
+    .contact > .mail {
+        margin-right: 8px;
     }
 
     .socials .icon-text {
@@ -3116,6 +3114,15 @@ main:has(.is-alone) + .footer {
 
 /* PHONES */
 @media (max-width: 760px) {
+    .work > .work-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+    }
+
+    .work > .work-list .work-name {
+        font-size: clamp(1.75rem, 8vw, 2.75rem);
+    }
+
     .nav-tabs a {
         display: none;
     }

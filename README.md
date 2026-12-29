@@ -65,7 +65,7 @@ Every project page has the same build: the story on top, a window with the proje
 ### Look
 
 - **Built from blocks** — the astronaut, the portrait, the edges between the sections and the page transition are all square blocks
-- **One screen per section** — landing, projecten, over, contact with the footer; on phones the parts that do not fit are cards you swipe through
+- **One screen per section** — landing, projecten, over, contact with the footer; on phones everything stands under each other, with three projects and a button to the rest
 - **Brutalist** — thick lines, hard shadows, old-school windows, pill buttons in the nav
 - **Dark and light** — dark is the default; each mode has two tones of its own, the sections take turns
 
