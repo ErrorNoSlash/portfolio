@@ -1,7 +1,7 @@
 /*the tiles that fill in while the page loads, once per browser*/
 const coverNumber = document.querySelector("#cover-number");
 const coverDigits = coverNumber.querySelector("span");
-const preloaderSeenKey = "preloaderSeen";
+const preloaderSeenKey = "tilesSeen";
 const loadTime = 2200;
 const maximumTime = 4000;
 const tilesShortSide = 7;
@@ -13,7 +13,6 @@ window.addEventListener("load", function () { isPageLoaded = true; });
 
 // never shows it again in this browser
 function rememberPreloader() {
-    window.name = preloaderSeenKey;
     try {
         sessionStorage.setItem(preloaderSeenKey, "true");
     } catch (error) { }
