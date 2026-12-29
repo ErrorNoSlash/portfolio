@@ -12,8 +12,8 @@ const pixelNoise = 0.2;
 const pixelSheet = document.createElement("canvas");
 const pixelContext = pixelSheet.getContext("2d");
 let pixelMoments = [];
+let pixelLogo = [];
 
-const logoRows = ["1111...1111", "11.11.11...", "11..1.1111.", "11..1..1111", "11..1....11", "1111..1111."];
 let coverLoop = null;
 let isLeaving = false;
 let tellPageShown = null;
@@ -37,26 +37,34 @@ function drawPixels(amount, isLeavingPage, ink, light) {
     if (pixelSheet.width !== columns || pixelSheet.height !== rows || !pixelMoments.length) {
         pixelSheet.width = columns;
         pixelSheet.height = rows;
+        pixelLogo = logoSquares(columns, rows);
         pixelMoments = Array.from({ length: columns * rows }, function (nothing, index) {
             const height = 1 - Math.floor(index / columns) / Math.max(rows - 1, 1);
             return height * (1 - pixelNoise) + Math.random() * pixelNoise;
         });
     }
-    const logo = logoPlace(columns, rows);
     const moment = easeInOut(amount);
     const picture = pixelContext.createImageData(columns, rows);
-    pixelMoments.forEach(function (own, index) {
-        const isPassed = moment >= 1 || own < moment;
-        if (isPassed !== isLeavingPage) return;
-        const column = Math.floor((index % columns - logo.left) / logo.size), row = Math.floor((Math.floor(index / columns) - logo.top) / logo.size);
-        picture.data.set(logoRows[row] && logoRows[row][column] === "1" ? light : ink, index * 4);
-    });
+    function isCovered(index) {
+        return (moment >= 1 || pixelMoments[index] < moment) === isLeavingPage;
+    }
+    for (let index = 0; index < pixelMoments.length; index++) {
+        if (isCovered(index)) picture.data.set(ink, index * 4);
+    }
     pixelContext.putImageData(picture, 0, 0);
 
     coverContext.globalAlpha = 1;
     coverContext.clearRect(0, 0, size.width, size.height);
     coverContext.imageSmoothingEnabled = false;
     coverContext.drawImage(pixelSheet, 0, 0, size.width, size.height);
+
+    const cellWidth = size.width / columns, cellHeight = size.height / rows;
+    coverContext.fillStyle = light;
+    pixelLogo.forEach(function (square) {
+        if (!isCovered(square.row * columns + square.column)) return;
+        const gap = (1 - square.side) / 2;
+        coverContext.fillRect((square.column + gap) * cellWidth, (square.row + gap) * cellHeight, square.side * cellWidth, square.side * cellHeight);
+    });
 }
 
 // a colour from the stylesheet as four numbers
@@ -103,7 +111,7 @@ function goToPage(url) {
 
     const nextUrl = new URL(url);
     nextUrl.searchParams.set("via", "curtain");
-    const ink = pixelColor("--cover"), light = pixelColor("--foreground");
+    const ink = pixelColor("--cover"), light = coverColor("--foreground");
     drawPixels(0, true, ink, light);
     pageTransition.classList.add("is-covering");
     playCover(coverTime, function (amount) { drawPixels(amount, true, ink, light); }, function () {
@@ -142,7 +150,7 @@ if (htmlElement.classList.contains("is-arriving")) {
     try {
         sessionStorage.removeItem(storageKey);
     } catch (error) { }
-    const ink = pixelColor("--cover"), light = pixelColor("--foreground");
+    const ink = pixelColor("--cover"), light = coverColor("--foreground");
     drawPixels(0, false, ink, light);
     let isOpened = false;
     const open = function () {

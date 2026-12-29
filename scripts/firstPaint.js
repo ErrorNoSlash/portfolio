@@ -26,20 +26,6 @@ if (document.documentElement.hasAttribute("data-cover")) {
     if (list.contains("is-loading") || list.contains("is-arriving")) list.add("is-covered");
 }
 
-// where the ds logo stands in the squares of the page transition
-function logoPlace(columns, rows) {
-    const size = Math.max(Math.floor(Math.min(columns * 0.42 / 11, rows * 0.4 / 6)), 1);
-    return { size: size, left: Math.round((columns - 11 * size) / 2), top: Math.round((rows - 6 * size) / 2) };
-}
-
-// the css draws the logo until pageTransition.js takes over
-if (document.documentElement.classList.contains("is-arriving")) {
-    const columns = Math.ceil(window.innerWidth / 16), rows = Math.ceil(window.innerHeight / 16);
-    const logo = logoPlace(columns, rows), style = document.documentElement.style;
-    style.setProperty("--logo-spot", `${logo.left / (columns - 11 * logo.size) * 100}% ${logo.top / (rows - 6 * logo.size) * 100}%`);
-    style.setProperty("--logo-size", `${11 * logo.size / columns * 100}% ${6 * logo.size / rows * 100}%`);
-}
-
 document.documentElement.classList.add("can-theme");
 try {
     if (localStorage.getItem("theme") === "light") {
@@ -48,6 +34,33 @@ try {
         if (bar) bar.content = "#fafafa";
     }
 } catch (error) { }
+
+// the squares of the ds logo in the page transition, smaller towards the bottom
+function logoSquares(columns, rows) {
+    const blocks = ["1111...1111", "11.11.11...", "11..1.1111.", "11..1..1111", "11..1....11", "1111..1111."];
+    const size = Math.max(Math.round(Math.min(columns * 0.25 / 11, rows * 0.26 / 6)), 1);
+    const left = Math.round((columns - 11 * size) / 2), top = Math.round((rows - 6 * size) / 2);
+    const squares = [];
+    for (let row = 0; row < 6 * size; row++) {
+        for (let column = 0; column < 11 * size; column++) {
+            if (blocks[Math.floor(row / size)][Math.floor(column / size)] !== "1") continue;
+            squares.push({ column: left + column, row: top + row, side: 0.94 - 0.5 * row / (6 * size - 1) });
+        }
+    }
+    return squares;
+}
+
+// the css shows the logo until pageTransition.js takes over
+if (document.documentElement.classList.contains("is-arriving")) {
+    const columns = Math.ceil(window.innerWidth / 16), rows = Math.ceil(window.innerHeight / 16);
+    const color = document.documentElement.dataset.theme === "light" ? "%230c0d0f" : "%23ececec";
+    const path = logoSquares(columns, rows).map(function (square) {
+        const gap = (1 - square.side) / 2;
+        return `M${(square.column + gap).toFixed(3)} ${(square.row + gap).toFixed(3)}h${square.side.toFixed(3)}v${square.side.toFixed(3)}h-${square.side.toFixed(3)}z`;
+    }).join("");
+    const picture = `%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${columns} ${rows}' preserveAspectRatio='none'%3E%3Cpath fill='${color}' d='${path}'/%3E%3C/svg%3E`;
+    document.documentElement.style.setProperty("--logo", `url("data:image/svg+xml,${picture}")`);
+}
 
 // iphones only show a pressed button when something listens for touches
 document.addEventListener("touchstart", function () { }, { passive: true });
