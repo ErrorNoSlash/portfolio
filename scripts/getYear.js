@@ -1,2 +1,2 @@
-/*fills in the year in the footer, so the copyright never goes out of date*/
+/*the year in the footer*/
 document.querySelector("#year").textContent = new Date().getFullYear();

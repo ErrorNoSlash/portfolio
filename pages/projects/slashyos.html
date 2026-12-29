@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="nl" data-cover>
 
 <head>
     <meta charset="UTF-8">
-    <!-- security: only load scripts, styles, fonts and pictures from this site and the few places named here,
-         always over https; links to other sites only tell them which site you came from -->
+    <!-- security: only load files from this site and the few places named here -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://stats.errornoslash.be; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://stats.errornoslash.be; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -15,7 +14,7 @@
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#040507">
 
-    <!-- Open Graph / Twitter (link preview) -->
+    <!-- link preview -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Dias Stas">
     <meta property="og:locale" content="nl_NL">
@@ -31,7 +30,7 @@
     <meta name="twitter:description" content="SlashyOS — mijn declaratieve NixOS-configuratie voor laptop en desktop.">
     <meta name="twitter:image" content="https://hello.errornoslash.be/images/og-image.png">
 
-    <!-- runs first, before the page is drawn: https, and whether to show the preloader or the curtain (firstPaint.js) -->
+    <!-- runs before the page is drawn -->
     <script src="../../scripts/firstPaint.js"></script>
 
     <link rel="icon" href="../../favicon.ico" sizes="48x48">
@@ -41,144 +40,174 @@
     <link rel="stylesheet" href="../../styles/normalize.css">
     <link rel="stylesheet" href="../../styles/style.css">
 
-    <!-- fonts: served from this site, the stylesheet says which is which -->
-    <link rel="preload" href="../../fonts/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="../../fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="../../fonts/outfit-900.woff2" as="font" type="font/woff2" crossorigin>
+    <!-- fonts -->
+    <link rel="preload" href="../../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../../fonts/sometype-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 
     <noscript>
         <meta http-equiv="refresh" content="0; url=../../noscript.html">
-        <style>.preloader { display: none; }</style>
     </noscript>
 
-    <!-- visitor counts (umami, no cookies), only on the real site, not when testing locally -->
+    <!-- visitor counts, only on the real site -->
     <script defer src="https://stats.errornoslash.be/script.js" data-website-id="be928998-99b4-4bfb-baf1-b84b52186ba8" data-domains="hello.errornoslash.be"></script>
 
     <!-- scripts -->
-    <script src="../../scripts/preloader.js" defer></script>
+    <script src="../../scripts/helpers.js" defer></script>
     <script src="../../scripts/pageTransition.js" defer></script>
-    <script src="../../scripts/cursor.js" defer></script>
+    <script src="../../scripts/preloader.js" defer></script>
     <script src="../../scripts/getYear.js" defer></script>
-    <script src="../../scripts/pictureSymbols.js" defer></script>
+    <script src="../../scripts/signature.js" defer></script>
+    <script src="../../scripts/blocks.js" defer></script>
+    <script src="../../scripts/navOnScroll.js" defer></script>
+    <script src="../../scripts/wakeProgress.js" defer></script>
+    <script src="../../scripts/scroll.js" defer></script>
+    <script src="../../scripts/radialReveal.js" defer></script>
+    <script src="../../scripts/directionHover.js" defer></script>
+    <script src="../../scripts/footerLinks.js" defer></script>
+    <script src="../../scripts/cursor.js" defer></script>
+    <script src="../../scripts/pixelDistortion.js" defer></script>
     <script src="../../scripts/popup.js" defer></script>
     <script src="../../scripts/card.js" defer></script>
+    <script src="../../scripts/mailHint.js" defer></script>
     <script src="../../scripts/theme.js" defer></script>
 </head>
 
 <body>
 
-    <!-- preloader: only the first time in this browser (preloader.js) -->
-    <div class="preloader" id="preloader" aria-hidden="true">
-        <div class="preloader-frame">
-            <div class="preloader-box">
-                <p class="preloader-text">dias@stas:~$ loading<span class="caret"></span></p>
-                <div class="preloader-bar"><span class="preloader-fill" id="preloader-fill"></span></div>
-                <p class="preloader-count"><span id="preloader-count">0</span>%</p>
-            </div>
-        </div>
-    </div>
+    <!-- icons (Phosphor, MIT) -->
+    <svg class="icon-sprite" hidden>
+        <symbol id="icon-blog" viewBox="0 0 256 256"><path d="M184,112a8,8,0,0,1-8,8H112a8,8,0,0,1,0-16h64A8,8,0,0,1,184,112Zm-8,24H112a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm48-88V208a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32H208A16,16,0,0,1,224,48ZM48,208H72V48H48Zm160,0V48H88V208H208Z"/></symbol>
+        <symbol id="icon-github" viewBox="0 0 256 256"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></symbol>
+        <symbol id="icon-gitlab" viewBox="0 0 256 256"><path d="M230.15,117.1,210.25,41a11.94,11.94,0,0,0-22.79-1.11L169.78,88H86.22L68.54,39.87A11.94,11.94,0,0,0,45.75,41L25.85,117.1a57.19,57.19,0,0,0,22,61l73.27,51.76a11.91,11.91,0,0,0,13.74,0l73.27-51.76A57.19,57.19,0,0,0,230.15,117.1ZM58,57.5,73.13,98.76A8,8,0,0,0,80.64,104h94.72a8,8,0,0,0,7.51-5.24L198,57.5l13.07,50L128,166.21,44.9,107.5ZM40.68,124.11,114.13,176,93.41,190.65,57.09,165A41.06,41.06,0,0,1,40.68,124.11Zm87.32,91-20.73-14.65L128,185.8l20.73,14.64ZM198.91,165l-36.32,25.66L141.87,176l73.45-51.9A41.06,41.06,0,0,1,198.91,165Z"/></symbol>
+        <symbol id="icon-mastodon" viewBox="0 0 256 256"><path d="M184,32H72A40,40,0,0,0,32,72V192a40,40,0,0,0,40,40h88a8,8,0,0,0,0-16H72a24,24,0,0,1-24-24v-8H184a40,40,0,0,0,40-40V72A40,40,0,0,0,184,32Zm24,112a24,24,0,0,1-24,24H48V72A24,24,0,0,1,72,48H184a24,24,0,0,1,24,24Zm-24-40v32a8,8,0,0,1-16,0V104a16,16,0,0,0-32,0v32a8,8,0,0,1-16,0V104a16,16,0,0,0-32,0v32a8,8,0,0,1-16,0V104a32,32,0,0,1,56-21.13A32,32,0,0,1,184,104Z"/></symbol>
+        <symbol id="icon-mail" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></symbol>
+        <symbol id="icon-arrow" viewBox="0 0 16 16"><path d="M3 2h11v11h-3V7.1L4.1 14 2 11.9 8.9 5H3z"/></symbol>
+    </svg>
 
-    <!-- curtain between the pages (pageTransition.js) -->
-    <div class="page-transition" id="page-transition" aria-hidden="true">
-        <span class="page-transition-logo">ds/</span>
-    </div>
+    <!-- the count of the preloader -->
+    <div class="cover-number" id="cover-number" aria-hidden="true"><span>0</span><i>%</i></div>
 
-    <!-- custom cursor, mouse only (cursor.js) -->
-    <div class="cursor-dot" data-cursor-dot></div>
-    <div class="cursor-outline" data-cursor-outline></div>
+    <!-- the cover between two pages -->
+    <canvas class="page-transition" id="page-transition" aria-hidden="true"></canvas>
 
-    <!-- shown on a phone held sideways (pure css) -->
-    <div class="rotate-notice">
-        <div class="rotate-notice-frame">
-            <div class="rotate-notice-icon" aria-hidden="true"><span></span></div>
-            <div class="rotate-notice-text">
-                <p class="rotate-notice-prompt">dias@stas:~$ rotate<span class="caret"></span></p>
-                <p class="rotate-notice-title">draai je telefoon rechtop</p>
-                <p class="rotate-notice-hint">[ deze site is gemaakt voor staand ]</p>
-            </div>
-        </div>
-    </div>
+    <!-- custom cursor, mouse only -->
+    <div class="cursor" data-cursor aria-hidden="true"></div>
 
-    <main class="sheet project-page">
+    <div class="sheet">
 
-        <!-- nav: logo, the prompt (types the command of the screen you are on) and the pills -->
-        <div class="row nav">
-            <a class="cell nav-logo" href="../../index.html" aria-label="ds/ (naar het begin)">ds/</a>
-            <div class="cell nav-prompt"><span class="nav-line"><span class="nav-user">dias@stas:</span>~$&nbsp;cat slashyos.md</span><span class="caret"></span></div>
-            <nav class="cell nav-tabs" aria-label="Secties">
-                <a class="pill" href="../../index.html#projecten">projecten?</a>
-                <a class="pill" href="../../index.html#over">over?</a>
-                <a class="pill" href="../../index.html#contact">contact?</a>
-                <a class="pill nav-menu" href="#menu" data-popup="menu">menu</a>
-                <span class="theme-divider" aria-hidden="true"></span>
+        <header class="nav">
+            <a class="nav-logo" href="../../index.html" aria-label="ds/ (naar het begin)">ds/</a>
+            <p class="nav-prompt" aria-hidden="true"><span class="nav-user">dias@stas:</span>~$ <span id="nav-command">cat slashyos.md</span><span class="caret"></span></p>
+            <nav class="nav-tabs" aria-label="Secties">
+                <a href="../../index.html#projecten">projecten?</a>
+                <a href="../../index.html#over">over?</a>
+                <a href="../../index.html#contact">contact?</a>
+                <a class="nav-menu" href="#menu" data-popup="menu">menu</a>
+            </nav>
+            <div class="nav-theme">
                 <button class="pill theme-toggle" type="button" aria-label="Lichte modus" data-title-light="Lichte modus" data-title-dark="Donkere modus" data-warn-head="Lichte modus?" data-warn-body="Deze site is gemaakt voor donker. Licht is vooral voor toegankelijkheid." data-warn-yes="Licht" data-warn-no="Donker blijven">
                     <svg class="theme-icon theme-icon-sun" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M184,128a56,56,0,1,1-56-56A56,56,0,0,1,184,128Z" opacity="0.2"/> <path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg>
                     <svg class="theme-icon theme-icon-moon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M210.69,158.18A88,88,0,1,1,97.82,45.31,96.08,96.08,0,0,0,192,160,96.78,96.78,0,0,0,210.69,158.18Z" opacity="0.2"/> <path d="M240,96a8,8,0,0,1-8,8H216v16a8,8,0,0,1-16,0V104H184a8,8,0,0,1,0-16h16V72a8,8,0,0,1,16,0V88h16A8,8,0,0,1,240,96ZM144,56h8v8a8,8,0,0,0,16,0V56h8a8,8,0,0,0,0-16h-8V32a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16Zm72.77,97a8,8,0,0,1,1.43,8A96,96,0,1,1,95.07,37.8a8,8,0,0,1,10.6,9.06A88.07,88.07,0,0,0,209.14,150.33,8,8,0,0,1,216.77,153Zm-19.39,14.88c-1.79.09-3.59.14-5.38.14A104.11,104.11,0,0,1,88,64c0-1.79,0-3.59.14-5.38A80,80,0,1,0,197.38,167.86Z"/></svg>
                 </button>
-            </nav>
-        </div>
-
-        <div class="row title compact">
-            <h1>SLASHYOS</h1>
-        </div>
-
-        <!-- the story and features on the left, a window with the project on graph paper on the right -->
-        <div class="row project-body project-slashyos">
-            <div class="project-story">
-                <div class="project-text">
-                    <p>Omdat alles in één flake staat, is de config van beide machines altijd hetzelfde en makkelijk terug te vinden in git.</p>
-                    <p class="project-more">Elke rebuild maakt een nieuwe generatie, dus als er iets stuk gaat kan ik gewoon terug naar de vorige.</p>
-                    <ul class="chips" aria-label="Stack"><li>nix</li><li>linux</li></ul>
-                </div>
-                <div class="project-features">
-                    <span class="caption project-features-head">ls ./features — 03</span>
-                    <ol class="feature-list">
-                        <li><span class="feature-text">multihost — laptop en desktop uit dezelfde flake</span></li>
-                        <li><span class="feature-text">modulaire opbouw, per host in of uit te schakelen</span></li>
-                        <li><span class="feature-text">rollbacks via NixOS-generaties</span></li>
-                    </ol>
-                </div>
             </div>
-            <div class="project-visual">
-                <div class="project-window">
-                    <div class="project-window-bar">
-                        <span class="caption">$ niri msg action screenshot</span>
-                    </div>
-                    <!-- the desktop, with the possessed symbols on top (pictureSymbols.js) -->
-                    <figure class="project-window-body project-screenshot" data-symbols>
-                        <img src="../../images/slashyos-1600.webp" srcset="../../images/slashyos-480.webp 480w, ../../images/slashyos-960.webp 960w, ../../images/slashyos-1600.webp 1600w" sizes="(max-width: 760px) 90vw, 41vw" alt="SlashyOS-desktop: niri op Wayland met kitty, fastfetch en btop, blauw kleurenschema" width="1600" height="1066" decoding="async">
-                        <img class="project-screenshot-colour" src="../../images/slashyos-1600.webp" srcset="../../images/slashyos-480.webp 480w, ../../images/slashyos-960.webp 960w, ../../images/slashyos-1600.webp 1600w" sizes="(max-width: 760px) 90vw, 41vw" alt="" width="1600" height="1066" decoding="async">
-                        <canvas class="symbol-grid" aria-hidden="true"></canvas>
+        </header>
+
+        <main>
+        <section class="screen page-head" data-command="cat slashyos.md" style="--title-size: 16vw">
+            <h1 data-build>SlashyOS</h1>
+            <div class="page-lead">
+                <p>Omdat alles in één flake staat, is de config van beide machines altijd hetzelfde en makkelijk terug te vinden in git.</p>
+                <div><p>Elke rebuild maakt een nieuwe generatie, dus als er iets stuk gaat kan ik gewoon terug naar de vorige.</p><p class="page-stack">nix, linux</p></div>
+            </div>
+        </section>
+
+        <section class="band invert" aria-label="Het project">
+            <canvas class="block-edge" aria-hidden="true"></canvas>
+            <div class="project">
+                <div class="window project-window rise">
+                    <div class="window-bar"><span>$ niri msg action screenshot</span></div>
+                    <!-- the desktop, liquid under the mouse -->
+                    <figure class="screenshot" data-distort="../../scripts/copies/slashyos.js" data-build>
+                        <img src="../../images/slashyos-1600.webp" srcset="../../images/slashyos-480.webp 480w, ../../images/slashyos-960.webp 960w, ../../images/slashyos-1600.webp 1600w" sizes="(max-width: 960px) 92vw, 55vw" alt="SlashyOS-desktop: niri op Wayland met kitty, fastfetch en btop" width="1600" height="1066" decoding="async">
                     </figure>
-                    <span class="sticker">/1 flake, 2 machines/</span>
+                </div>
+                <div>
+                    <h2 class="features-title">Features</h2>
+                    <ul class="features">
+                        <li class="rise">multihost — laptop en desktop uit dezelfde flake</li>
+                        <li class="rise">modulaire opbouw, per host in of uit te schakelen</li>
+                        <li class="rise">rollbacks via NixOS-generaties</li>
+                    </ul>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- the links: cards that press in, like the doors on the landing -->
-        <nav class="row doors project-doors" aria-label="Links">
+        <!-- the numbers, the steps and the details -->
+        <section class="band project-more" aria-label="Meer over het project">
+            <canvas class="block-edge" aria-hidden="true"></canvas>
+            <dl class="numbers">
+                <div class="rise"><dd>2</dd><dt>machines</dt></div>
+                <div class="rise"><dd>1</dd><dt>flake</dt></div>
+                <div class="rise"><dd>5</dd><dt>generaties om naar terug te gaan</dt></div>
+                <div class="rise"><dd>5</dd><dt>dev shells</dt></div>
+            </dl>
+            <h2>Eén wallpaper kleurt alles</h2>
+            <ol class="steps">
+                <li class="rise"><h3>Wallpaper</h3><p>Elke machine heeft een eigen wallpaper, als één regel in haar config.</p></li>
+                <li class="rise"><h3>Stylix</h3><p>Haalt daar een donker palet uit.</p></li>
+                <li class="rise"><h3>Rebuild</h3><p>Eén kort commando bouwt het systeem en zet het om.</p></li>
+                <li class="rise"><h3>Overal</h3><p>Het bootscherm, de login, de shell, de terminal en de apps passen bij elkaar.</p></li>
+            </ol>
+            <h2>Onder de motorkap</h2>
+            <div class="details">
+                <div class="rise"><h3>Machines</h3><p>Pallidus is mijn AMD-desktop, theseus mijn Framework-laptop. Wat ze delen staat één keer in een basisbundel. Per machine komen daar alleen de hardware, de bootloader en een paar waarden bij.</p></div>
+                <div class="rise"><h3>Desktop</h3><p>Niri schuift de vensters naast elkaar in plaats van ze te stapelen. Noctalia doet de balk, de launcher, de meldingen en het slotscherm.</p></div>
+                <div class="rise"><h3>Lockdown</h3><p>Eén toets zet de laptop dicht: scherm op slot, nieuwe usb-apparaten geweigerd, wifi en bluetooth uit, microfoon gedempt. Nog een keer, en alles staat weer zoals het was.</p></div>
+                <div class="rise"><h3>Dev shells</h3><p>Voor python, front-end, docs, zola en netwerken staat een omgeving klaar. Ze gaat vanzelf open in de map van het project.</p></div>
+                <div class="rise"><h3>Controle</h3><p>Bij elke push kijkt GitLab of de config van beide machines klopt, en of er geen dode code in zit.</p></div>
+            </div>
+        </section>
+
+        <nav class="band page-links is-joined" aria-label="Links">
             <a class="link-row" href="https://gitlab.com/nixos-projects/slashyos" target="_blank" rel="noopener">
-                <span><b class="link-name">Code</b><small class="link-url">gitlab.com/nixos-projects/slashyos</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                <span><b class="link-name">Code</b><small class="link-url">gitlab.com/nixos-projects/slashyos</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
             </a>
             <a class="link-row" href="https://docs.errornoslash.be/slashyos/" target="_blank" rel="noopener">
-                <span><b class="link-name">Docs</b><small class="link-url">docs.errornoslash.be/slashyos</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                <span><b class="link-name">Docs</b><small class="link-url">docs.errornoslash.be/slashyos</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
             </a>
-            <a class="link-row" href="../../index.html#projecten">
-                <span><b class="link-name">Terug</b><small class="link-url">~/projecten</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+            <a class="link-row" href="index.html">
+                <span><b class="link-name">Alle projecten</b><small class="link-url">~/projecten</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+            </a>
+            <a class="link-row" href="blog.html">
+                <span><b class="link-name">Volgende</b><small class="link-url">blog/</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
             </a>
         </nav>
+        </main>
 
-        <!-- the footer bar: the name, the year and small chips, centred on desktop, spread out on phones (like the blog and the minecraft site) -->
-        <footer class="row site-footer">
-            <div class="footer-pill">
-                <span><b>Dias Stas</b> <small>&copy;<span id="year"></span></small></span>
-                <span><a class="footer-chip" href="https://contact.errornoslash.be/">links</a> <a class="footer-chip footer-top" href="#">top</a></span>
+        <footer class="band footer invert">
+            <canvas class="block-edge" aria-hidden="true"></canvas>
+            <div class="footer-foot">
+                <!-- the signature, writes itself -->
+                <span class="footer-sign"><button class="signature" type="button" aria-label="Handtekening van Dias Stas, zet hem opnieuw"><svg viewBox="-22 -314 1385 369" aria-hidden="true"><defs><mask id="sign-0" maskUnits="userSpaceOnUse" x="-22" y="-314" width="1385" height="369"><g transform="translate(0 0)"><path d="M149-115l4 2 18 0 6 1 5 4 4 7 2 6 1 11-4 48 0 13 3 11 3 6 5 3 5 2 10-1 10-4 15-10 13-13 28-30 8-11 3-9 6-4 11-8 2-8 21-31 13-22 20-37 16-38 4-19 2-15-1-8-4-10-5-5-7-3-17 1-20 6-22 12-19 15-19 20-14 18-18 30-10 22-7 22-2 20 2 13 7 12 10 9 11 5 10 2 27-1 3 1" stroke-width="27" pathLength="1" style="--at:0.00s;--time:0.46s"/><path d="M304-90l1 1 8-1 10-4 17-9 50-28 11-5 12-3" stroke-width="18" pathLength="1" style="--at:0.46s;--time:0.07s"/><path d="M296-285l-6 0-7 3-16 11-24 23-20 23-21 28-47 68-4 6-2 8-5 4-8 11-7 6-3 8-23 34-19 27-23 27-11 11-15 10-8 3-9 1-6-1-2-5 4-16 8-11 10-14 26-27 39-33 22-14 6-2 4 2" stroke-width="24" pathLength="1" style="--at:0.53s;--time:0.34s"/></g><rect x="-22" y="-314" width="1385" height="369" style="--at:0.87s"/></mask><mask id="sign-1" maskUnits="userSpaceOnUse" x="-22" y="-314" width="1385" height="369"><g transform="translate(315 0)"><path d="M62-75l-22 28-12 20-5 20 2 2 3 1 12-2 13-7 32-23 41-31" stroke-width="28" pathLength="1" style="--at:0.87s;--time:0.11s"/><path d="M79-102l9-11" stroke-width="21" pathLength="1" style="--at:0.98s;--time:0.01s"/></g><rect x="-22" y="-314" width="1385" height="369" style="--at:0.98s"/></mask><mask id="sign-2" maskUnits="userSpaceOnUse" x="-22" y="-314" width="1385" height="369"><g transform="translate(390 0)"><path d="M59-21l11-14 8-7" stroke-width="19" pathLength="1" style="--at:0.98s;--time:0.02s"/><path d="M87-51l9-6 7-8 4-11 0-3-4-4-6-1-13 2-10 3-11 6-10 7-15 13-12 13-10 15-4 15 3 3 4 1 11-3 18-11 9-2 1 1 0 17 4 4 7-1 8-1 7-4 20-11 65-49" stroke-width="31" pathLength="1" style="--at:1.00s;--time:0.20s"/></g><rect x="-22" y="-314" width="1385" height="369" style="--at:1.20s"/></mask><mask id="sign-3" maskUnits="userSpaceOnUse" x="-22" y="-314" width="1385" height="369"><g transform="translate(510 0)"><path d="M8-9l1 4 4 4 4 2 5 1 7-1 4-2 11-12 5-29 2-17 13-25" stroke-width="19" pathLength="1" style="--at:1.20s;--time:0.07s"/><path d="M50-59l-4-1-7 2-8 7-2 4" stroke-width="17" pathLength="1" style="--at:1.27s;--time:0.01s"/><path d="M45-13l4 2 6-2 4-2 31-21 40-30" stroke-width="18" pathLength="1" style="--at:1.28s;--time:0.06s"/></g><rect x="-22" y="-314" width="1385" height="369" style="--at:1.34s"/></mask><mask id="sign-4" maskUnits="userSpaceOnUse" x="-22" y="-314" width="1385" height="369"><g transform="translate(670 0)"><path d="M16 7l26-6 24-8 40-17 26-12 3-3 5 0 49-28 5-8 7-2 10 0 7-2 6-8 60-38 14-4 22-26 13-4 40-31 34-30 11-11 14-16 7-12 3-8 2-10-2-6-4-2-12 1-10 3-9 5-11 7-16 15-18 22-18 28-19 31-2 6-3 11" stroke-width="24" pathLength="1" style="--at:1.34s;--time:0.40s"/><path d="M297-128l-2 11-14 25-2 9-9 6-3 9-12 20-14 17-11 12-8 7-9 6-14 4-12-1-10-3-10-5-10-8-13-14-3-6" stroke-width="21" pathLength="1" style="--at:1.74s;--time:0.13s"/><path d="M136-40l-2-5-17-22-3-11-1-1-10-3-12-1-25-4-24-6-18-8-10-8-2-5-1-6 3-7 3-3 6-2 9-1 10 1 9 2 15 7 16 12 16 18 4 10" stroke-width="24" pathLength="1" style="--at:1.87s;--time:0.15s"/><path d="M114-78l4-2 36 2 36 1 4 1" stroke-width="15" pathLength="1" style="--at:2.02s;--time:0.04s"/><path d="M219-79l4 2 38-2 6 0 3 2" stroke-width="15" pathLength="1" style="--at:2.06s;--time:0.03s"/><path d="M279-83l3 2 8 0 47-6 25-6 4-3" stroke-width="15" pathLength="1" style="--at:2.09s;--time:0.05s"/></g><rect x="-22" y="-314" width="1385" height="369" style="--at:2.14s"/></mask><mask id="sign-5" maskUnits="userSpaceOnUse" x="-22" y="-314" width="1385" height="369"><g transform="translate(1013 0)"><path d="M38-159l8-4 39-7 64-6 27-1 66 0 23 2" stroke-width="41" pathLength="1" style="--at:2.14s;--time:0.13s"/><path d="M129-174l-1 11-4 8-58 68-18 24-13 19-9 18-3 18 1 3 1 1 8 0 7-2 11-6 33-22 42-33" stroke-width="24" pathLength="1" style="--at:2.27s;--time:0.18s"/></g><rect x="-22" y="-314" width="1385" height="369" style="--at:2.45s"/></mask><mask id="sign-6" maskUnits="userSpaceOnUse" x="-22" y="-314" width="1385" height="369"><g transform="translate(1089 0)"><path d="M59-21l11-14 8-7" stroke-width="19" pathLength="1" style="--at:2.45s;--time:0.02s"/><path d="M87-51l9-6 7-8 4-11 0-3-4-4-6-1-13 2-10 3-11 6-10 7-15 13-12 13-10 15-4 15 3 3 4 1 11-3 18-11 9-2 1 1 0 17 4 4 7-1 8-1 7-4 20-11 65-49" stroke-width="31" pathLength="1" style="--at:2.46s;--time:0.20s"/></g><rect x="-22" y="-314" width="1385" height="369" style="--at:2.66s"/></mask><mask id="sign-7" maskUnits="userSpaceOnUse" x="-22" y="-314" width="1385" height="369"><g transform="translate(1209 0)"><path d="M8-9l1 4 4 4 4 2 5 1 7-1 4-2 11-12 5-29 2-17 13-25" stroke-width="19" pathLength="1" style="--at:2.66s;--time:0.07s"/><path d="M50-59l-4-1-7 2-8 7-2 4" stroke-width="17" pathLength="1" style="--at:2.73s;--time:0.01s"/><path d="M45-13l4 2 6-2 4-2 31-21 40-30" stroke-width="18" pathLength="1" style="--at:2.74s;--time:0.06s"/></g><rect x="-22" y="-314" width="1385" height="369" style="--at:2.80s"/></mask></defs><path d="M0 0m207-6l0 0q11 0 31-19q20-19 44-50l0 0q-12 2-23 2l0 0q-26 0-38-12q-13-12-13-34q0-23 15-53q15-30 36-57q22-26 51-44q28-19 53-19l0 0q27 0 27 29q0 29-23 76q-23 47-57 94l0 0q25-10 52-27q26-17 35-22q9-4 13-4q4 0 7 2q3 2 3 5l0 0q0 6-13 8q-13 3-49 23q-36 21-58 28l0 0q-28 38-55 62q-27 23-43 23l0 0q-24 0-24-33l0 0q0-9 2-27q2-17 2-22l0 0q0-31-18-31l0 0q-7 0-15 2l0 0q-23 34-37 54q-14 19-33 42l0 0q-37 43-67 43l0 0q-12 0-12-9l0 0q0-18 44-61q44-44 86-68l0 0q25-38 40-60q14-21 36-51q23-29 41-48l0 0q27-26 45-26l0 0q8 0 8 4l0 0q0 3-2 4l0 0q-6 3-9 5l0 0q-32 21-69 69l0 0q-24 32-64 91l0 0q8-2 15-2q8 0 14 3q5 3 8 9l0 0q4 10 4 24l0 0l-5 54q0 23 15 23zm72-80l0 0q6 0 12-1l0 0q35-47 60-97q25-49 25-74q0-25-21-25l0 0q-25 0-56 26q-30 26-50 62q-21 37-21 65l0 0q0 44 51 44zm-255 108l0 0q15 0 38-29q22-28 61-87l0 0q-35 21-71 58q-35 37-35 52l0 0q0 6 7 6z" mask="url(#sign-0)"/><path d="M315 0m88-121q4 0 6 3q2 2 2 6q0 5-6 12q-6 6-10 6q-5 0-7-2q-2-3-2-6q0-4 7-11q6-8 10-8zm24 61l9-7q3-2 5-2q2 0 2 3l0 0l0 1q1 0-22 17q-23 18-49 36q-26 17-33 17l0 0q-12 0-12-9l0 0q0-12 20-44q20-32 30-32l0 0q6 0 6 5q0 5-18 28q-18 23-18 33l0 0q0 6 4 6q4 0 21-11l0 0q30-20 55-41l0 0z" mask="url(#sign-1)"/><path d="M390 0m86-48l0 0q-2 0-2-2q0-2 2-4l0 0q14-11 14-20l0 0q0-5-10-6l0 0q-18 0-43 26q-25 26-25 38l0 0q0 5 5 5q5 0 13-7l0 0q8-5 28-24l0 0q5-5 10-5l0 0q5 0 5 5l0 0q0 2-1 4q-1 1-4 5q-4 3-6 7l0 0q-7 10-7 13l0 0q0 8 6 8l0 0q9 0 32-15q23-16 42-31l0 0l19-15q3-2 6-2q2 0 2 2l0 0l0 1q-31 26-65 49q-34 23-45 23l0 0q-13 0-13-14l0 0q0-3 1-6q2-3 2-4q0-1-1-1l0 0q-1 0-16 10q-14 11-24 11q-11 0-11-11q0-11 15-30q15-19 40-35q25-15 49-15l0 0q6 0 10 2q4 3 4 9q0 6-12 17q-12 12-20 12z" mask="url(#sign-2)"/><path d="M510 0m113-58l11-8q3-2 5-2q3 0 3 2l0 0l0 1q-31 26-65 49q-35 23-44 23q-9 0-15-4q-6-3-6-7q0-5 2-8q2-3 4-3q2 0 7 6q5 7 9 7l0 0q9 0 14-20q6-20 6-27q0-7-1-7q-1 0-2 0l0 0l-12 10l-1-6q25-20 29-27l0 0q2-7 7-7l0 0q2 0 2 2q0 2-2 9q-3 7-8 30q-4 23-4 27q0 3 2 3l0 0q28-17 59-43l0 0z" mask="url(#sign-3)"/><path d="M670 0m130-40l0 0q-10-12-25-35l0 0q-105-11-105-44l0 0q0-8 8-13q8-4 24-4l0 0q40 0 79 50l0 0q40 4 91 4l0 0l4 0q52-30 96-62l0 0q18-32 31-54q13-21 32-44l0 0q37-48 78-48l0 0q11 0 11 10l0 0q0 23-38 61q-39 37-102 81l0 0q-20 36-29 53l0 0q56-4 81-13l0 0l1 0q1 0 1 2q0 2-2 6l0 0q-30 9-87 14l0 0q-21 38-42 58q-20 21-40 21l0 0q-33 0-62-37l0 0q-57 29-101 44l0 0q-6 2-14 2q-8 0-8-6l0 0q0-3 3-5q3-3 9-3l0 0q32 0 106-38zm76-32l0 0q-30 18-60 33l0 0q27 33 49 33l0 0q17 0 33-18q16-17 36-50l0 0q-25 2-58 2zm226-208l0 0q-28 0-56 37l0 0q-23 31-50 82l0 0q50-37 80-68q31-30 31-47l0 0q0-4-5-4zm-413 159l0 0q0 23 77 33l0 0q-31-41-62-41l0 0q-15 0-15 8zm123 76l0 0q24-13 47-27l0 0l-1 0q-35 0-68-2l0 0q16 21 22 29zm149-78l0 0q-22 14-67 41l0 0q30 0 45-2l0 0q7-13 22-39z" mask="url(#sign-4)"/><path d="M1013 0m260-170l0 0l-57-2q-35 0-70 2l0 0l2 8q0 5-26 34q-26 29-52 63q-26 34-26 51l0 0q0 6 5 6q4 0 21-11l0 0q30-20 55-41l0 0l9-7q3-2 5-2q2 0 2 3l0 0l0 1q2 0-21 17q-23 18-50 36q-26 17-33 17l0 0q-11 0-11-10l0 0q0-15 17-42q17-27 37-51q20-24 38-45q19-21 20-26l0 0q-44 4-67 10l0 0l-8 1q-4 1-4 6l0 0q0 3-5 3q-6 0-14-3q-8-2-8-7q0-5 8-7l0 0q59-10 84-12q25-2 33-3q8-1 25-1q18 0 24 0l0 0q18-1 42-1q24 0 29 2q6 2 6 7l0 0q0 4-10 4z" mask="url(#sign-5)"/><path d="M1089 0m86-48l0 0q-2 0-2-2q0-2 2-4l0 0q14-11 14-20l0 0q0-5-10-6l0 0q-18 0-43 26q-25 26-25 38l0 0q0 5 5 5q5 0 13-7l0 0q8-5 28-24l0 0q5-5 10-5l0 0q5 0 5 5l0 0q0 2-1 4q-1 1-4 5q-4 3-6 7l0 0q-7 10-7 13l0 0q0 8 6 8l0 0q9 0 32-15q23-16 42-31l0 0l19-15q3-2 6-2q2 0 2 2l0 0l0 1q-31 26-65 49q-34 23-45 23l0 0q-13 0-13-14l0 0q0-3 1-6q2-3 2-4q0-1-1-1l0 0q-1 0-16 10q-14 11-24 11q-11 0-11-11q0-11 15-30q15-19 40-35q25-15 49-15l0 0q6 0 10 2q4 3 4 9q0 6-12 17q-12 12-20 12z" mask="url(#sign-6)"/><path d="M1209 0m113-58l11-8q3-2 5-2q3 0 3 2l0 0l0 1q-31 26-65 49q-35 23-44 23q-9 0-15-4q-6-3-6-7q0-5 2-8q2-3 4-3q2 0 7 6q5 7 9 7l0 0q9 0 14-20q6-20 6-27q0-7-1-7q-1 0-2 0l0 0l-12 10l-1-6q25-20 29-27l0 0q2-7 7-7l0 0q2 0 2 2q0 2-2 9q-3 7-8 30q-4 23-4 27q0 3 2 3l0 0q28-17 59-43l0 0z" mask="url(#sign-7)"/></svg></button><span>©<span id="year"></span></span></span>
+                <span>
+                    <span class="footer-links">
+                        <a class="footer-links-word" href="https://contact.errornoslash.be/">links</a>
+                        <!-- my socials, they slide out of "links" -->
+                        <span class="footer-links-icons">
+                            <a class="social" style="--i: 4" href="https://blog.errornoslash.be/" target="_blank" rel="noopener" aria-label="Blog"><svg aria-hidden="true"><use href="#icon-blog"/></svg></a>
+                            <a class="social" style="--i: 3" href="https://github.com/ErrorNoSlash" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#icon-github"/></svg></a>
+                            <a class="social" style="--i: 2" href="https://gitlab.com/ErrorN0Slash/" target="_blank" rel="noopener" aria-label="GitLab"><svg aria-hidden="true"><use href="#icon-gitlab"/></svg></a>
+                            <a class="social" style="--i: 1" href="https://mastodon.social/@slashy" target="_blank" rel="me noopener" aria-label="Mastodon"><svg aria-hidden="true"><use href="#icon-mastodon"/></svg></a>
+                            <a class="social" style="--i: 0" href="mailto:dias.stas@pm.me" aria-label="Mail"><svg aria-hidden="true"><use href="#icon-mail"/></svg></a>
+                        </span>
+                    </span>
+                    <a href="#">top</a>
+                </span>
             </div>
         </footer>
+    </div>
 
-    </main>
-
-    <!-- menu panel for phones (a popup, popup.js) -->
+    <!-- menu panel for phones -->
     <div class="veil" id="veil" inert>
         <section class="panel" id="panel-menu" data-hash data-phone-only role="dialog" aria-modal="true" aria-label="Menu">
             <div class="panel-head">
@@ -186,34 +215,34 @@
                 <button class="pill" type="button" data-close>sluit <span class="close-icon" aria-hidden="true"></span></button>
             </div>
             <nav class="panel-body" aria-label="Menu">
-                <a class="link-row" href="../../index.html#home">
-                    <span><b class="link-name">Home</b><small class="link-url">~</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                <a class="link-row" href="../../index.html">
+                    <span><b class="link-name">Home</b><small class="link-url">~</small></span><span class="link-go"><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></span>
                 </a>
                 <a class="link-row" href="../../index.html#projecten">
-                    <span><b class="link-name">Projecten</b><small class="link-url">~/projecten</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                    <span><b class="link-name">Projecten</b><small class="link-url">~/projecten</small></span><span class="link-go"><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></span>
                 </a>
                 <a class="link-row" href="../../index.html#over">
-                    <span><b class="link-name">Over</b><small class="link-url">~/over</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                    <span><b class="link-name">Over</b><small class="link-url">~/over</small></span><span class="link-go"><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></span>
                 </a>
                 <a class="link-row" href="../../index.html#contact">
-                    <span><b class="link-name">Contact</b><small class="link-url">dias.stas@pm.me</small></span><span class="link-go">GO <span class="go-arrow" aria-hidden="true">&nearr;</span></span>
+                    <span><b class="link-name">Contact</b><small class="link-url">dias.stas@pm.me</small></span><span class="link-go"><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></span>
                 </a>
             </nav>
-            <nav class="panel-icons" aria-label="Socials">
+            <nav class="panel-icons" aria-label="Socials in het menu">
                 <a class="icon-link" href="https://blog.errornoslash.be/" target="_blank" rel="noopener" aria-label="Blog" title="Blog">
-                    <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M184,112a8,8,0,0,1-8,8H112a8,8,0,0,1,0-16h64A8,8,0,0,1,184,112Zm-8,24H112a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm48-88V208a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32H208A16,16,0,0,1,224,48ZM48,208H72V48H48Zm160,0V48H88V208H208Z"/></svg><span class="icon-label">Blog</span>
+                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-blog"/></svg><span class="icon-label">Blog</span>
                 </a>
                 <a class="icon-link" href="https://github.com/ErrorNoSlash" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
-                    <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg><span class="icon-label">GitHub</span>
+                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-github"/></svg><span class="icon-label">GitHub</span>
                 </a>
                 <a class="icon-link" href="https://gitlab.com/ErrorN0Slash/" target="_blank" rel="noopener" aria-label="GitLab" title="GitLab">
-                    <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M230.15,117.1,210.25,41a11.94,11.94,0,0,0-22.79-1.11L169.78,88H86.22L68.54,39.87A11.94,11.94,0,0,0,45.75,41L25.85,117.1a57.19,57.19,0,0,0,22,61l73.27,51.76a11.91,11.91,0,0,0,13.74,0l73.27-51.76A57.19,57.19,0,0,0,230.15,117.1ZM58,57.5,73.13,98.76A8,8,0,0,0,80.64,104h94.72a8,8,0,0,0,7.51-5.24L198,57.5l13.07,50L128,166.21,44.9,107.5ZM40.68,124.11,114.13,176,93.41,190.65,57.09,165A41.06,41.06,0,0,1,40.68,124.11Zm87.32,91-20.73-14.65L128,185.8l20.73,14.64ZM198.91,165l-36.32,25.66L141.87,176l73.45-51.9A41.06,41.06,0,0,1,198.91,165Z"/></svg><span class="icon-label">GitLab</span>
+                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-gitlab"/></svg><span class="icon-label">GitLab</span>
                 </a>
                 <a class="icon-link" href="https://mastodon.social/@slashy" target="_blank" rel="me noopener" aria-label="Mastodon" title="Mastodon">
-                    <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M184,32H72A40,40,0,0,0,32,72V192a40,40,0,0,0,40,40h88a8,8,0,0,0,0-16H72a24,24,0,0,1-24-24v-8H184a40,40,0,0,0,40-40V72A40,40,0,0,0,184,32Zm24,112a24,24,0,0,1-24,24H48V72A24,24,0,0,1,72,48H184a24,24,0,0,1,24,24Zm-24-40v32a8,8,0,0,1-16,0V104a16,16,0,0,0-32,0v32a8,8,0,0,1-16,0V104a16,16,0,0,0-32,0v32a8,8,0,0,1-16,0V104a32,32,0,0,1,56-21.13A32,32,0,0,1,184,104Z"/></svg><span class="icon-label">Mastodon</span>
+                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-mastodon"/></svg><span class="icon-label">Mastodon</span>
                 </a>
                 <a class="icon-link" href="mailto:dias.stas@pm.me" aria-label="Mail" title="Mail">
-                    <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></svg><span class="icon-label">Mail</span>
+                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-mail"/></svg><span class="icon-label">Mail</span>
                 </a>
             </nav>
         </section>

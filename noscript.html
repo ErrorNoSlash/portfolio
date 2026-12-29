@@ -3,8 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <!-- security: only load scripts, styles, fonts and pictures from this site and the few places named here,
-         always over https; links to other sites only tell them which site you came from -->
+    <!-- security: only load files from this site and the few places named here -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://stats.errornoslash.be; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://stats.errornoslash.be; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -21,115 +20,85 @@
 
     <link rel="stylesheet" href="styles/normalize.css">
     <link rel="stylesheet" href="styles/style.css">
-    <link rel="stylesheet" href="styles/window.css">
 
-    <!-- fonts: served from this site, the stylesheet says which is which -->
-    <link rel="preload" href="fonts/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="fonts/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="fonts/outfit-900.woff2" as="font" type="font/woff2" crossorigin>
-
-    <!-- footer year: updates itself when JavaScript runs, otherwise the year written in the footer shows -->
-    <script src="scripts/getYear.js" defer></script>
+    <!-- fonts -->
+    <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/sometype-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 
 <body>
 
-    <div class="rotate-notice">
-        <div class="rotate-notice-frame">
-            <div class="rotate-notice-icon" aria-hidden="true"><span></span></div>
-            <div class="rotate-notice-text">
-                <p class="rotate-notice-prompt">dias@stas:~$ rotate<span class="caret"></span></p>
-                <p class="rotate-notice-title">draai je telefoon rechtop</p>
-                <p class="rotate-notice-hint">[ deze site is gemaakt voor staand ]</p>
-            </div>
-        </div>
-    </div>
+    <!-- icons (Phosphor, MIT) -->
+    <svg class="icon-sprite" hidden>
+        <symbol id="icon-blog" viewBox="0 0 256 256"><path d="M184,112a8,8,0,0,1-8,8H112a8,8,0,0,1,0-16h64A8,8,0,0,1,184,112Zm-8,24H112a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm48-88V208a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32H208A16,16,0,0,1,224,48ZM48,208H72V48H48Zm160,0V48H88V208H208Z"/></symbol>
+        <symbol id="icon-github" viewBox="0 0 256 256"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></symbol>
+        <symbol id="icon-gitlab" viewBox="0 0 256 256"><path d="M230.15,117.1,210.25,41a11.94,11.94,0,0,0-22.79-1.11L169.78,88H86.22L68.54,39.87A11.94,11.94,0,0,0,45.75,41L25.85,117.1a57.19,57.19,0,0,0,22,61l73.27,51.76a11.91,11.91,0,0,0,13.74,0l73.27-51.76A57.19,57.19,0,0,0,230.15,117.1ZM58,57.5,73.13,98.76A8,8,0,0,0,80.64,104h94.72a8,8,0,0,0,7.51-5.24L198,57.5l13.07,50L128,166.21,44.9,107.5ZM40.68,124.11,114.13,176,93.41,190.65,57.09,165A41.06,41.06,0,0,1,40.68,124.11Zm87.32,91-20.73-14.65L128,185.8l20.73,14.64ZM198.91,165l-36.32,25.66L141.87,176l73.45-51.9A41.06,41.06,0,0,1,198.91,165Z"/></symbol>
+        <symbol id="icon-mastodon" viewBox="0 0 256 256"><path d="M184,32H72A40,40,0,0,0,32,72V192a40,40,0,0,0,40,40h88a8,8,0,0,0,0-16H72a24,24,0,0,1-24-24v-8H184a40,40,0,0,0,40-40V72A40,40,0,0,0,184,32Zm24,112a24,24,0,0,1-24,24H48V72A24,24,0,0,1,72,48H184a24,24,0,0,1,24,24Zm-24-40v32a8,8,0,0,1-16,0V104a16,16,0,0,0-32,0v32a8,8,0,0,1-16,0V104a16,16,0,0,0-32,0v32a8,8,0,0,1-16,0V104a32,32,0,0,1,56-21.13A32,32,0,0,1,184,104Z"/></symbol>
+        <symbol id="icon-mail" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></symbol>
+        <symbol id="icon-arrow" viewBox="0 0 16 16"><path d="M3 2h11v11h-3V7.1L4.1 14 2 11.9 8.9 5H3z"/></symbol>
+    </svg>
 
-    <main class="window-page">
+    <div class="sheet">
 
-        <section class="window-window" aria-labelledby="window-title">
+        <header class="nav">
+            <a class="nav-logo" href="index.html" aria-label="ds/ (opnieuw laden)">ds/</a>
+            <p class="nav-prompt" aria-hidden="true"><span class="nav-user">dias@stas:</span>~$ <span id="nav-command">js --status</span><span class="caret"></span></p>
+        </header>
 
-            <header class="window-head">
-                <span class="window-prompt">dias@stas:~$ js --status<span class="caret"></span></span>
-                <span class="window-badge">uit</span>
-            </header>
-
-            <div class="window-body">
-                <svg class="window-logo" viewBox="0 0 77 42" aria-hidden="true">
-                <circle cx="3.5" cy="3.5" r="3.2"/>
-                <circle cx="10.5" cy="3.5" r="3.2"/>
-                <circle cx="17.5" cy="3.5" r="3.2"/>
-                <circle cx="24.5" cy="3.5" r="3.2"/>
-                <circle cx="52.5" cy="3.5" r="3.2"/>
-                <circle cx="59.5" cy="3.5" r="3.2"/>
-                <circle cx="66.5" cy="3.5" r="3.2"/>
-                <circle cx="73.5" cy="3.5" r="3.2"/>
-                <circle cx="3.5" cy="10.5" r="3.2"/>
-                <circle cx="10.5" cy="10.5" r="3.2"/>
-                <circle cx="24.5" cy="10.5" r="3.2"/>
-                <circle cx="31.5" cy="10.5" r="3.2"/>
-                <circle cx="45.5" cy="10.5" r="3.2"/>
-                <circle cx="52.5" cy="10.5" r="3.2"/>
-                <circle cx="3.5" cy="17.5" r="3.2"/>
-                <circle cx="10.5" cy="17.5" r="3.2"/>
-                <circle cx="31.5" cy="17.5" r="3.2"/>
-                <circle cx="45.5" cy="17.5" r="3.2"/>
-                <circle cx="52.5" cy="17.5" r="3.2"/>
-                <circle cx="59.5" cy="17.5" r="3.2"/>
-                <circle cx="66.5" cy="17.5" r="3.2"/>
-                <circle cx="3.5" cy="24.5" r="3.2"/>
-                <circle cx="10.5" cy="24.5" r="3.2"/>
-                <circle cx="31.5" cy="24.5" r="3.2"/>
-                <circle cx="52.5" cy="24.5" r="3.2"/>
-                <circle cx="59.5" cy="24.5" r="3.2"/>
-                <circle cx="66.5" cy="24.5" r="3.2"/>
-                <circle cx="73.5" cy="24.5" r="3.2"/>
-                <circle cx="3.5" cy="31.5" r="3.2"/>
-                <circle cx="10.5" cy="31.5" r="3.2"/>
-                <circle cx="31.5" cy="31.5" r="3.2"/>
-                <circle cx="66.5" cy="31.5" r="3.2"/>
-                <circle cx="73.5" cy="31.5" r="3.2"/>
-                <circle cx="3.5" cy="38.5" r="3.2"/>
-                <circle cx="10.5" cy="38.5" r="3.2"/>
-                <circle cx="17.5" cy="38.5" r="3.2"/>
-                <circle cx="24.5" cy="38.5" r="3.2"/>
-                <circle cx="45.5" cy="38.5" r="3.2"/>
-                <circle cx="52.5" cy="38.5" r="3.2"/>
-                <circle cx="59.5" cy="38.5" r="3.2"/>
-                <circle cx="66.5" cy="38.5" r="3.2"/>
-                </svg>
-
-                <h1 class="window-title" id="window-title">JavaScript staat <span class="window-off">uit</span></h1>
-
-                <div class="window-toggle">
-                    <span class="window-switch" aria-hidden="true"><span class="window-knob"></span></span>
-                    <span class="window-hint">[ zet het aan en herlaad ]</span>
+        <main>
+        <section class="screen page-head is-alone" style="--title-size: 13vw">
+            <h1>JS staat uit</h1>
+            <div class="page-lead">
+                <p>Deze site heeft JavaScript nodig voor het menu en alles wat beweegt. Zet het aan en laad opnieuw. De links hieronder werken nog.</p>
+                <div>
+                    <p class="page-log">$ js --status<br><b>error: javascript is uitgeschakeld in deze browser</b></p>
+                    <div class="hero-actions">
+                        <a class="button is-filled" href="index.html">laad opnieuw</a>
+                        <a class="button" href="mail.html">geen mail-app?</a>
+                    </div>
                 </div>
-
-                <div class="window-log">
-                    <p>$ js --status</p>
-                    <p class="window-error">error: javascript is uitgeschakeld in deze browser</p>
-                    <p>de preloader, de overgangen, de ascii-donut en het menu hebben het nodig. de links hieronder werken nog.</p>
-                </div>
-
-                <a class="window-reload" href="index.html">herlaad de site</a>
-
-                <p class="window-or">of ga meteen naar</p>
-                <nav class="window-links" aria-label="Links">
-                    <a class="window-chip" href="https://blog.errornoslash.be/" target="_blank" rel="noopener">Blog</a>
-                    <a class="window-chip" href="https://github.com/ErrorNoSlash" target="_blank" rel="noopener">GitHub</a>
-                    <a class="window-chip" href="https://gitlab.com/ErrorN0Slash/" target="_blank" rel="noopener">GitLab</a>
-                    <a class="window-chip" href="https://mastodon.social/@slashy" target="_blank" rel="me noopener">Mastodon</a>
-                    <a class="window-chip" href="mailto:dias.stas@pm.me">Mail</a>
-                    <a class="window-chip" href="mail.html">Geen mail-app?</a>
-                </nav>
             </div>
-
+            <nav class="socials" aria-label="Socials">
+                <a class="icon-link" href="https://blog.errornoslash.be/" target="_blank" rel="noopener" aria-label="Blog" title="Blog">
+                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-blog"/></svg><span class="icon-text"><span class="icon-label">Blog</span><small class="icon-handle">blog.errornoslash.be</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+                </a>
+                <a class="icon-link" href="https://github.com/ErrorNoSlash" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-github"/></svg><span class="icon-text"><span class="icon-label">GitHub</span><small class="icon-handle">ErrorNoSlash</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+                </a>
+                <a class="icon-link" href="https://gitlab.com/ErrorN0Slash/" target="_blank" rel="noopener" aria-label="GitLab" title="GitLab">
+                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-gitlab"/></svg><span class="icon-text"><span class="icon-label">GitLab</span><small class="icon-handle">ErrorN0Slash</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+                </a>
+                <a class="icon-link" href="https://mastodon.social/@slashy" target="_blank" rel="me noopener" aria-label="Mastodon" title="Mastodon">
+                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-mastodon"/></svg><span class="icon-text"><span class="icon-label">Mastodon</span><small class="icon-handle">@slashy</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+                </a>
+                <a class="icon-link" href="mailto:dias.stas@pm.me" aria-label="Mail" title="Mail">
+                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-mail"/></svg><span class="icon-text"><span class="icon-label">Mail</span><small class="icon-handle">dias.stas@pm.me</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+                </a>
+            </nav>
         </section>
+        </main>
 
-        <p class="window-footer">&copy;<span id="year">2026</span> - Dias Stas</p>
-
-    </main>
+        <footer class="band footer invert">
+            <div class="footer-foot">
+                <!-- the signature, writes itself -->
+                <span class="footer-sign"><span class="signature"><svg viewBox="-22 -314 1385 369" aria-hidden="true"><defs></defs><path d="M0 0m207-6l0 0q11 0 31-19q20-19 44-50l0 0q-12 2-23 2l0 0q-26 0-38-12q-13-12-13-34q0-23 15-53q15-30 36-57q22-26 51-44q28-19 53-19l0 0q27 0 27 29q0 29-23 76q-23 47-57 94l0 0q25-10 52-27q26-17 35-22q9-4 13-4q4 0 7 2q3 2 3 5l0 0q0 6-13 8q-13 3-49 23q-36 21-58 28l0 0q-28 38-55 62q-27 23-43 23l0 0q-24 0-24-33l0 0q0-9 2-27q2-17 2-22l0 0q0-31-18-31l0 0q-7 0-15 2l0 0q-23 34-37 54q-14 19-33 42l0 0q-37 43-67 43l0 0q-12 0-12-9l0 0q0-18 44-61q44-44 86-68l0 0q25-38 40-60q14-21 36-51q23-29 41-48l0 0q27-26 45-26l0 0q8 0 8 4l0 0q0 3-2 4l0 0q-6 3-9 5l0 0q-32 21-69 69l0 0q-24 32-64 91l0 0q8-2 15-2q8 0 14 3q5 3 8 9l0 0q4 10 4 24l0 0l-5 54q0 23 15 23zm72-80l0 0q6 0 12-1l0 0q35-47 60-97q25-49 25-74q0-25-21-25l0 0q-25 0-56 26q-30 26-50 62q-21 37-21 65l0 0q0 44 51 44zm-255 108l0 0q15 0 38-29q22-28 61-87l0 0q-35 21-71 58q-35 37-35 52l0 0q0 6 7 6z"/><path d="M315 0m88-121q4 0 6 3q2 2 2 6q0 5-6 12q-6 6-10 6q-5 0-7-2q-2-3-2-6q0-4 7-11q6-8 10-8zm24 61l9-7q3-2 5-2q2 0 2 3l0 0l0 1q1 0-22 17q-23 18-49 36q-26 17-33 17l0 0q-12 0-12-9l0 0q0-12 20-44q20-32 30-32l0 0q6 0 6 5q0 5-18 28q-18 23-18 33l0 0q0 6 4 6q4 0 21-11l0 0q30-20 55-41l0 0z"/><path d="M390 0m86-48l0 0q-2 0-2-2q0-2 2-4l0 0q14-11 14-20l0 0q0-5-10-6l0 0q-18 0-43 26q-25 26-25 38l0 0q0 5 5 5q5 0 13-7l0 0q8-5 28-24l0 0q5-5 10-5l0 0q5 0 5 5l0 0q0 2-1 4q-1 1-4 5q-4 3-6 7l0 0q-7 10-7 13l0 0q0 8 6 8l0 0q9 0 32-15q23-16 42-31l0 0l19-15q3-2 6-2q2 0 2 2l0 0l0 1q-31 26-65 49q-34 23-45 23l0 0q-13 0-13-14l0 0q0-3 1-6q2-3 2-4q0-1-1-1l0 0q-1 0-16 10q-14 11-24 11q-11 0-11-11q0-11 15-30q15-19 40-35q25-15 49-15l0 0q6 0 10 2q4 3 4 9q0 6-12 17q-12 12-20 12z"/><path d="M510 0m113-58l11-8q3-2 5-2q3 0 3 2l0 0l0 1q-31 26-65 49q-35 23-44 23q-9 0-15-4q-6-3-6-7q0-5 2-8q2-3 4-3q2 0 7 6q5 7 9 7l0 0q9 0 14-20q6-20 6-27q0-7-1-7q-1 0-2 0l0 0l-12 10l-1-6q25-20 29-27l0 0q2-7 7-7l0 0q2 0 2 2q0 2-2 9q-3 7-8 30q-4 23-4 27q0 3 2 3l0 0q28-17 59-43l0 0z"/><path d="M670 0m130-40l0 0q-10-12-25-35l0 0q-105-11-105-44l0 0q0-8 8-13q8-4 24-4l0 0q40 0 79 50l0 0q40 4 91 4l0 0l4 0q52-30 96-62l0 0q18-32 31-54q13-21 32-44l0 0q37-48 78-48l0 0q11 0 11 10l0 0q0 23-38 61q-39 37-102 81l0 0q-20 36-29 53l0 0q56-4 81-13l0 0l1 0q1 0 1 2q0 2-2 6l0 0q-30 9-87 14l0 0q-21 38-42 58q-20 21-40 21l0 0q-33 0-62-37l0 0q-57 29-101 44l0 0q-6 2-14 2q-8 0-8-6l0 0q0-3 3-5q3-3 9-3l0 0q32 0 106-38zm76-32l0 0q-30 18-60 33l0 0q27 33 49 33l0 0q17 0 33-18q16-17 36-50l0 0q-25 2-58 2zm226-208l0 0q-28 0-56 37l0 0q-23 31-50 82l0 0q50-37 80-68q31-30 31-47l0 0q0-4-5-4zm-413 159l0 0q0 23 77 33l0 0q-31-41-62-41l0 0q-15 0-15 8zm123 76l0 0q24-13 47-27l0 0l-1 0q-35 0-68-2l0 0q16 21 22 29zm149-78l0 0q-22 14-67 41l0 0q30 0 45-2l0 0q7-13 22-39z"/><path d="M1013 0m260-170l0 0l-57-2q-35 0-70 2l0 0l2 8q0 5-26 34q-26 29-52 63q-26 34-26 51l0 0q0 6 5 6q4 0 21-11l0 0q30-20 55-41l0 0l9-7q3-2 5-2q2 0 2 3l0 0l0 1q2 0-21 17q-23 18-50 36q-26 17-33 17l0 0q-11 0-11-10l0 0q0-15 17-42q17-27 37-51q20-24 38-45q19-21 20-26l0 0q-44 4-67 10l0 0l-8 1q-4 1-4 6l0 0q0 3-5 3q-6 0-14-3q-8-2-8-7q0-5 8-7l0 0q59-10 84-12q25-2 33-3q8-1 25-1q18 0 24 0l0 0q18-1 42-1q24 0 29 2q6 2 6 7l0 0q0 4-10 4z"/><path d="M1089 0m86-48l0 0q-2 0-2-2q0-2 2-4l0 0q14-11 14-20l0 0q0-5-10-6l0 0q-18 0-43 26q-25 26-25 38l0 0q0 5 5 5q5 0 13-7l0 0q8-5 28-24l0 0q5-5 10-5l0 0q5 0 5 5l0 0q0 2-1 4q-1 1-4 5q-4 3-6 7l0 0q-7 10-7 13l0 0q0 8 6 8l0 0q9 0 32-15q23-16 42-31l0 0l19-15q3-2 6-2q2 0 2 2l0 0l0 1q-31 26-65 49q-34 23-45 23l0 0q-13 0-13-14l0 0q0-3 1-6q2-3 2-4q0-1-1-1l0 0q-1 0-16 10q-14 11-24 11q-11 0-11-11q0-11 15-30q15-19 40-35q25-15 49-15l0 0q6 0 10 2q4 3 4 9q0 6-12 17q-12 12-20 12z"/><path d="M1209 0m113-58l11-8q3-2 5-2q3 0 3 2l0 0l0 1q-31 26-65 49q-35 23-44 23q-9 0-15-4q-6-3-6-7q0-5 2-8q2-3 4-3q2 0 7 6q5 7 9 7l0 0q9 0 14-20q6-20 6-27q0-7-1-7q-1 0-2 0l0 0l-12 10l-1-6q25-20 29-27l0 0q2-7 7-7l0 0q2 0 2 2q0 2-2 9q-3 7-8 30q-4 23-4 27q0 3 2 3l0 0q28-17 59-43l0 0z"/></svg></span><span>©<span id="year">2026</span></span></span>
+                <span>
+                    <span class="footer-links">
+                        <a class="footer-links-word" href="https://contact.errornoslash.be/">links</a>
+                        <!-- my socials, they slide out of "links" -->
+                        <span class="footer-links-icons">
+                            <a class="social" style="--i: 4" href="https://blog.errornoslash.be/" target="_blank" rel="noopener" aria-label="Blog"><svg aria-hidden="true"><use href="#icon-blog"/></svg></a>
+                            <a class="social" style="--i: 3" href="https://github.com/ErrorNoSlash" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#icon-github"/></svg></a>
+                            <a class="social" style="--i: 2" href="https://gitlab.com/ErrorN0Slash/" target="_blank" rel="noopener" aria-label="GitLab"><svg aria-hidden="true"><use href="#icon-gitlab"/></svg></a>
+                            <a class="social" style="--i: 1" href="https://mastodon.social/@slashy" target="_blank" rel="me noopener" aria-label="Mastodon"><svg aria-hidden="true"><use href="#icon-mastodon"/></svg></a>
+                            <a class="social" style="--i: 0" href="mailto:dias.stas@pm.me" aria-label="Mail"><svg aria-hidden="true"><use href="#icon-mail"/></svg></a>
+                        </span>
+                    </span>
+                    <a href="#">top</a>
+                </span>
+            </div>
+        </footer>
+    </div>
 
 </body>
 

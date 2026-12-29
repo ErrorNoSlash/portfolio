@@ -44,12 +44,16 @@ Plus a page with every project, a page per project, a 404 page and a page for vi
 | project          | page                                                          | on the page                                     |
 | ---------------- | ------------------------------------------------------------- | ----------------------------------------------- |
 | personal-website | [personal-website.html](pages/projects/personal-website.html) | a live, scaled-down preview that tours the site until you pick a screen |
-| SlashyOS         | [slashyos.html](pages/projects/slashyos.html)                 | the desktop screenshot, possessed by symbols    |
+| SlashyOS         | [slashyos.html](pages/projects/slashyos.html)                 | the desktop screenshot, liquid under the mouse  |
 | blog             | [blog.html](pages/projects/blog.html)                         | a markdown file turning into a page             |
+| DS Network       | [ds-network.html](pages/projects/ds-network.html)             | the join site, liquid under the mouse           |
+| homelab          | [homelab.html](pages/projects/homelab.html)                   | the server in ascii art, and what runs on it    |
+| contact          | [contact.html](pages/projects/contact.html)                   | the link page, liquid under the mouse           |
+| docs             | [docs.html](pages/projects/docs.html)                         | the documentation, liquid under the mouse       |
 
-Every project page is at least one screen tall: the story and features on the left, a window with the project on the right, and the links as cards at the bottom.
+Every project page has the same build: the story on top, a window with the project next to its features, the numbers, how it works in steps, the details, and the links with the next project at the end.
 
-[pages/projects/](pages/projects/index.html) lists every project, also the ones without a page of their own (DS Network, homelab, the contact site and the docs): one row each with its type, stack and a small screenshot, and pills to show one kind (web, systeem, server).
+[pages/projects/](pages/projects/index.html) lists every project: one row each with its type, stack and a small screenshot, and pills to show one kind (web, systeem, server).
 
 </details>
 
@@ -60,45 +64,37 @@ Every project page is at least one screen tall: the story and features on the le
 
 ### Look
 
-- **Brutalist sheet** — every part of the page is a bordered row, with a sticky nav on top
-- **Neo-brutalist touches** — cards with hard shadows, tilted stickers, graph paper and tape
-- **Solid titles** — big, left aligned, with a hard shadow
-- **Light and dark** — follows the system theme
+- **Built from blocks** — the astronaut, the portrait, the edges between the sections and the page transition are all square blocks
+- **One screen per section** — landing, projecten, over, contact with the footer; on phones the parts that do not fit are cards you swipe through
+- **Brutalist** — thick lines, hard shadows, old-school windows, pill buttons in the nav
+- **Dark and light** — dark is the default; each mode has two tones of its own, the sections take turns
 
 ### Moving around
 
+- **Preloader** — a grid of tiles that fill in one by one with a big percentage over it (once per browser)
+- **Page transition** — small squares climb up and cover the page with the ds logo in the middle, and dissolve upwards on the next one
+- **Scrolling** — the astronaut drifts apart, titles stretch from narrow to wide, the story lights up word by word, one section eats into the next
+- **Buttons** — a circle opens where the mouse comes in and inverts the button; links that are only text roll in from the edge the mouse came over; in a list of links the fill slides along from one row to the next; arrows turn to the right
+- **Custom cursor** — an inverting dot that opens into a circle over links
+- **Liquid pictures** — the mouse drags through the pixels of the portrait and the SlashyOS screenshot, and they flow back
 - **Nav that follows you** — the prompt types the command of the screen you are on, its pill lights up and a line fills while you scroll
-- **Link rows** fill with a soft circle on hover
-- **Custom cursor** — a dot with a gliding ring that inverts on light and dark parts; over a link it becomes a filled disc
-- **Possessed pictures** — moving over the portrait or the SlashyOS screenshot turns them into flickering terminal symbols
-- **Curtain** wipes up between the pages, after a short terminal-style preloader (shown once per browser, return visits skip it)
-- **Less motion** — with reduced motion on, the donut, marquee, tour, curtain, symbols and tab typing hold still
-- **Tab title** types and deletes small commands, like a shell prompt
+- **The same on Windows** — scrollbars, high contrast and "animation effects off" do not change the site, and very big screens scale up
 
 ### Small details
 
-| where     | detail                                                                   |
-| --------- | ------------------------------------------------------------------------ |
-| landing   | the ASCII donut is drawn live in JavaScript and tilts towards your mouse |
-| projecten | seven cards in a grid; a card's shadow grows on hover and it sinks when pressed |
-| over      | the pass swings, a spotlight follows the pointer and the asterisk spins  |
-| contact   | the mail window builds the `$ mail -s "…"` command as you type           |
-| contact   | a `$ dias --status` window shows my local time in Belgium                |
-| contact   | a button copies the mail address                                         |
-
-### Every screen
-
-- **Desktop** — tested on 4K, 1440p and 1080p at every Windows scale from 25% to 200%
-- **Phones** — tested from 320px (iPhone SE) to 430px (Pro Max), Android sizes and iPads
-- **Menu pill** on phones opens a terminal-style panel with every page and the socials
-- **Rotate notice** — a phone turned sideways gets a "draai je telefoon rechtop" screen
-- **Light on slow laptops** — the donut and marquees rest when you cannot see them
+| where     | detail                                                                              |
+| --------- | ----------------------------------------------------------------------------------- |
+| landing   | an astronaut of thousands of particles that make room for the mouse, a click throws them apart; the letters of the name get wider near the mouse |
+| projecten | every project as a bar that grows near the mouse, a click opens it, the cursor turns into an arrow and a second click goes to its page; left alone it walks through them by itself |
+| over      | the story lights up word by word, the portrait is built from blocks and is liquid under the mouse |
+| projects  | pointing at a project shows its picture in a window that follows the mouse        |
+| contact   | rows of "Zeg hallo" wipe away; the mail window builds the `$ mail -s "…"` command as you type |
 
 ### Extras
 
 - **Verified on Mastodon** — the Mastodon links carry `rel="me"`, so the profile shows this site with a check mark
-- **No JavaScript?** Visitors are sent to `noscript.html`, a single terminal window that keeps every link working
-- **404 page** — a missing address gets a terminal window with the path that was typed, `geen bestand of map` and every link
+- **No JavaScript?** Visitors are sent to `noscript.html`, a page in the same style that keeps the links working
+- **404 page** — a missing address gets a giant 404 with the path that was typed and the way back
 - **Link preview** — Open Graph and Twitter tags with a 1200×630 image
 - **Footer year** updates itself
 
@@ -139,22 +135,22 @@ Served with GitHub Pages on a subdomain:
 
 | to change           | edit                                                                                              |
 | ------------------- | ------------------------------------------------------------------------------------------------- |
-| a project           | its `<a class="work-card">` in the `#projecten` screen, its page in `pages/projects/`, and its row in `pages/projects/index.html` |
-| the landing intro   | the `.hero-text` block in the `#home` screen         |
-| the story / skills  | the `.about-story` block in the `#over` screen                                                          |
+| a project           | its `<a class="work-row">` in the `#projecten` screen, its page in `pages/projects/`, and its row in `pages/projects/index.html` |
+| the landing intro   | the `.hero-foot` block in the `#home` screen         |
+| the story / skills  | the `.about` block in the `#over` screen                                                          |
 | the tab title       | the `tabCommands` list at the top of `scripts/tabTitle.js`                                        |
-| the donut           | the constants at the top of `scripts/asciiDonut.js`                                               |
-| the hover speed     | `--fill-time` at the top of `styles/style.css`                                                    |
+| the astronaut       | the constants at the top of `scripts/heroParticles.js`, the picture is in `scripts/astronautPicture.js`    |
+| the hover speed     | the `450ms` of the circle and the `340ms` of the rows in `styles/style.css`                                       |
 | the profile picture | replace `images/pfp-480.webp` and `images/pfp-1020.webp` (the same picture, 480 and 1020 px wide) |
-| the link preview    | the Open Graph tags in every page, and `assets/og-image.svg` → `images/og-image.png`              |
+| the link preview    | the Open Graph tags in every page, and `images/og-image.png` (a screenshot of the landing)       |
 | colours and lines   | the CSS variables at the top of `styles/style.css`                                                |
 
-The main colours, the same on every site (`:root` in `styles/style.css`, the light theme under `:root[data-theme="light"]`):
+The main colours (`:root` in `styles/style.css`, the light theme under `:root[data-theme="light"]`):
 
 ```css
 :root {
-    --background: #040507;   /* light: #e4e4e4 */
-    --foreground: #ececec;   /* light: #1a1a1a */
+    --background: #040507;   /* second tone: #1c1c1c, light: #fafafa and #d6d6d6 */
+    --foreground: #ececec;   /* light: #0c0d0f */
     --line-color: #8a8a8a;   /* light: #6f6f6f */
 }
 ```
@@ -178,15 +174,14 @@ The main colours, the same on every site (`:root` in `styles/style.css`, the lig
 ├── sitemap.xml
 ├── favicon.ico         # tab icon (16, 32, 48)
 ├── assets/
-│   ├── og-image.svg    # source of the link preview image
+│   ├── og-image.svg    # the old link preview image
 │   ├── homelab-logo.*  # artwork, not used on the site yet
 │   ├── build.py        # this README's SVGs (python3 assets/build.py), its fonts in src/
 │   └── *.svg           # the banner, the cards and the buttons of this README
-├── fonts/              # Outfit and Space Mono, served from this site (SIL OFL, licences next to them)
+├── fonts/              # Archivo and Sometype Mono, served from this site (SIL OFL, licences next to them)
 ├── images/                  # the photos come in a few widths (-480, -960 ...), the browser picks the one it needs
 │   ├── pfp-*.webp           # profile picture
 │   ├── slashyos-*.webp      # screenshot on the SlashyOS page and its card
-│   ├── slashyos-blur.jpg    # tiny blurred copy, behind the screenshot
 │   ├── blog-*.webp          # screenshot of the blog home page, on its card
 │   ├── project-*.webp       # screenshots of the sites, on the cards and the projects page
 │   ├── favicon.svg          # tab icon (dot-matrix DS)
@@ -194,31 +189,45 @@ The main colours, the same on every site (`:root` in `styles/style.css`, the lig
 │   └── og-image.png         # link preview image (1200×630)
 ├── styles/
 │   ├── normalize.css
-│   ├── window.css      # the single window of noscript.html, 404.html and mail.html (same as the contact site)
-│   ├── mail.css        # the mail apps on mail.html
 │   └── style.css       # fonts, colours, layout, transitions
 └── scripts/
-    ├── firstPaint.js     # runs first: https, preloader or curtain, saved theme
-    ├── preloader.js      # preloader with progress bar
-    ├── pageTransition.js # curtain wipe between the pages
-    ├── cursor.js         # custom cursor
-    ├── getYear.js        # dynamic footer year
-    ├── tabTitle.js       # typing and deleting text in the browser tab
-    ├── marquee.js        # endless scrolling text
-    ├── asciiDonut.js     # spinning ascii donut that follows the mouse
-    ├── navOnScroll.js    # nav prompt, active pill and progress line
-    ├── mailComposer.js   # mail window on the contact screen
-    ├── localTime.js      # my local time in the status window
-    ├── popup.js          # opens and closes the menu panel on phones (the same file on all three sites)
-    ├── cardSpotlight.js  # spotlight on the pass
-    ├── pictureSymbols.js # possessed pictures (portrait, SlashyOS screenshot)
-    ├── sitePreview.js    # live preview on the personal-website page
-    ├── theme.js          # the light / dark toggle and its warning
-    ├── card.js           # the small cards: the light mode question and "nothing opened?" (shared)
-    ├── copy.js           # copy buttons, <button data-copy="..."> (shared)
-    ├── projectFilter.js  # the web / systeem / server pills on the projects page
-    ├── mailHint.js       # offers mail.html when a mail link opens nothing
-    └── notFound.js       # shows the missing address on 404.html
+    ├── helpers.js          # small tools the other scripts share: frame loop, easing, on screen or not
+    ├── footerLinks.js      # the socials that slide out of "links" in the footer
+    ├── firstPaint.js       # runs first: https, preloader or transition, saved theme
+    ├── pageTransition.js   # the squares that cover the page between two pages
+    ├── preloader.js        # the tiles and the loading count
+    ├── blocks.js           # things that appear block by block, the edges between the sections
+    ├── heroName.js         # the name that fills the landing and reacts to the mouse
+    ├── astronautPicture.js # the picture for the astronaut, as text
+    ├── heroParticles.js    # the astronaut in particles
+    ├── scroll.js           # everything that reacts to scrolling
+    ├── arrowReveal.js      # the badge that grows over the button to all projects
+    ├── magneticCarousel.js # the growing projects on the home page
+    ├── glitchCarousel.js   # the folding row of pictures on the projects page
+    ├── imageReveal.js      # the picture that floats along on the projects page
+    ├── appearText.js       # the rows of "Zeg hallo"
+    ├── radialReveal.js     # the circle in the buttons
+    ├── directionHover.js   # the rolling text links
+    ├── cursor.js           # custom cursor
+    ├── navOnScroll.js      # nav prompt and active pill
+    ├── wakeProgress.js     # progress bar in the nav, also to drag
+    ├── pixelDistortion.js  # the liquid pictures: portrait and slashyos screenshot
+    ├── copies/             # the liquid pictures as text, only for opening from a folder
+    ├── sitePreview.js      # live preview on the personal-website page
+    ├── projectFilter.js    # the web / systeem / server buttons on the projects page
+    ├── labelInput.js       # labels that lift into the line of the input fields
+    ├── statusPicker.js     # the dot on the portrait: what you want to talk about
+    ├── mailComposer.js     # mail window on the contact screen
+    ├── localTime.js        # my local time in the details
+    ├── tabTitle.js         # typing and deleting text in the browser tab
+    ├── theme.js            # the light / dark toggle and its question
+    ├── popup.js            # the menu panel on phones (shared)
+    ├── card.js             # the small cards (shared)
+    ├── copy.js             # copy buttons (shared)
+    ├── mailHint.js         # offers mail.html when a mail link opens nothing
+    ├── signature.js        # the signature in the footer that writes itself
+    ├── getYear.js          # footer year
+    └── notFound.js         # shows the missing address on 404.html
 ```
 
 </details>
@@ -228,7 +237,7 @@ The main colours, the same on every site (`:root` in `styles/style.css`, the lig
 
 <br>
 
-Icons are from [Phosphor Icons](https://phosphoricons.com); the social icons on the home page are drawn once at the top of `index.html` and reused with `<use>`. Fonts: [Outfit](https://github.com/Outfitio/Outfit-Fonts) and [Space Mono](https://github.com/googlefonts/spacemono), both SIL Open Font License 1.1 (licences in `fonts/`).
+Icons are from [Phosphor Icons](https://phosphoricons.com); the social icons on the home page are drawn once at the top of `index.html` and reused with `<use>`. Fonts: [Archivo](https://github.com/Omnibus-Type/Archivo) and [Sometype Mono](https://github.com/googlefonts/sometype-mono), both SIL Open Font License 1.1 (licences in `fonts/`). The particles, the radial reveal, the direction hover, the appearing text, the magnetic carousel, the image reveal, the input fields, the progress bar, the tiles of the preloader, the pixel reveal between the pages, the status dot picker, the arrow reveal button, the pixel distortion (originally DistortedPixels by akella, MIT), the glitch carousel and the signature are plain JavaScript versions of components by Originkit. The letters of the signature are from Mrs Saint Delafield (Sudtipos, SIL OFL 1.1), the original is based on Signature from Componentry by Harsh Jadhav (MIT).
 
 </details>
 
@@ -237,7 +246,7 @@ Icons are from [Phosphor Icons](https://phosphoricons.com); the social icons on 
 
 <br>
 
-No widgets, no third-party cards. Like the [mc-site](https://github.com/ErrorNoSlash/mc-site) and [docs](https://github.com/ErrorNoSlash/docs) READMEs, the banner and the terminal are hand-written SVGs, animated with SMIL and a little CSS, in a dark and a light version that follow your system theme, and a narrow version for phones. The site's fonts (Outfit and Space Mono) are embedded in each one, only the letters they need.
+No widgets, no third-party cards. Like the [mc-site](https://github.com/ErrorNoSlash/mc-site) and [docs](https://github.com/ErrorNoSlash/docs) READMEs, the banner and the terminal are hand-written SVGs, animated with SMIL and a little CSS, in a dark and a light version that follow your system theme, and a narrow version for phones. The fonts of the previous design (Outfit and Space Mono) are embedded in each one, only the letters they need.
 
 | piece | what moves |
 | --- | --- |

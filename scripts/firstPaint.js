@@ -1,10 +1,4 @@
-/*runs in <head> before the page is drawn, so it is a plain script and not deferred: a visit over plain
-  http is sent to https, and the page learns whether to show the preloader or the curtain.
-  ?via=curtain (added by pageTransition.js) means we came through the curtain: no preloader, and it leaves
-  the address bar again. back / forward and a return visit (localStorage) never show the preloader either.
-  storage is only a backup, some browsers keep it apart per file*/
-
-// the site only works over https; github pages does this too, this catches it if that is ever off
+/*runs before the page is drawn: https, preloader or transition, and the saved theme*/
 if (location.protocol === "http:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
     location.replace("https://" + location.host + location.pathname + location.search + location.hash);
 }
@@ -25,18 +19,35 @@ try {
     if (localStorage.getItem("preloaderSeen")) html.classList.add("has-loaded");
 } catch (error) { }
 
-// dark unless light was picked before (theme.js saves it); the toggle only shows when this ran
+// only the pages with a cover can show the preloader
+if (document.documentElement.hasAttribute("data-cover")) {
+    const list = document.documentElement.classList;
+    if (!list.contains("has-loaded") && !list.contains("is-arriving")) list.add("is-loading");
+    if (list.contains("is-loading") || list.contains("is-arriving")) list.add("is-covered");
+}
+
+// where the ds logo stands in the squares of the page transition
+function logoPlace(columns, rows) {
+    const size = Math.max(Math.floor(Math.min(columns * 0.42 / 11, rows * 0.4 / 6)), 1);
+    return { size: size, left: Math.round((columns - 11 * size) / 2), top: Math.round((rows - 6 * size) / 2) };
+}
+
+// the css draws the logo until pageTransition.js takes over
+if (document.documentElement.classList.contains("is-arriving")) {
+    const columns = Math.ceil(window.innerWidth / 16), rows = Math.ceil(window.innerHeight / 16);
+    const logo = logoPlace(columns, rows), style = document.documentElement.style;
+    style.setProperty("--logo-spot", `${logo.left / (columns - 11 * logo.size) * 100}% ${logo.top / (rows - 6 * logo.size) * 100}%`);
+    style.setProperty("--logo-size", `${11 * logo.size / columns * 100}% ${6 * logo.size / rows * 100}%`);
+}
+
 document.documentElement.classList.add("can-theme");
 try {
     if (localStorage.getItem("theme") === "light") {
         document.documentElement.dataset.theme = "light";
         const bar = document.querySelector('meta[name="theme-color"]');
-        if (bar) bar.content = "#e4e4e4";
+        if (bar) bar.content = "#fafafa";
     }
 } catch (error) { }
 
-// iphones only show :active styles once something listens for touches
-document.addEventListener("touchstart", function () { }, { passive: true });
-
-// iphones only show a pressed button (:active) when something listens for touches
+// iphones only show a pressed button when something listens for touches
 document.addEventListener("touchstart", function () { }, { passive: true });

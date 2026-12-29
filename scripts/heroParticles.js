@@ -1,0 +1,190 @@
+/*the astronaut on the landing page, made of thousands of blocks*/
+const particleCanvas = document.querySelector("#particles");
+const particleContext = particleCanvas.getContext("2d");
+const particleReach = 95;
+const particleForce = 9;
+const particleReturn = 0.93;
+const particleArriveTime = 1500;
+// the top of the moon and the flag in the picture, 0 to 1
+const pictureMoon = 0.592;
+const pictureFlag = { left: 0.338, right: 0.418, top: 0.418, bottom: 0.482 };
+
+let particleTotal = 0;
+let homeX, homeY, awayX, awayY, sizes, seeds, waves;
+let startX, startY;
+let particleWidth = 0, particleHeight = 0;
+let particleStart = 0;
+let particlesApart = isInsidePreview ? 0 : 1, particlesLeave = 0;
+let particleMouse = null, mouseGlideX = 0, mouseGlideY = 0, mouseSpeed = 0;
+let particlesAwake = 0;
+let isParticleSkipped = false;
+
+const astronaut = new Image();
+
+// makes a particle for every spot of the picture that is light enough
+function buildParticles() {
+    const width = particleCanvas.clientWidth, height = particleCanvas.clientHeight;
+    if (!astronaut.naturalWidth || !width || !height) return;
+    const isPhone = width <= 760;
+    const gap = Math.max(isPhone ? 4 : 6, Math.round(width / 250));
+    const side = Math.max(width, height * 0.95);
+    const left = width / 2 - side * 0.5;
+    const top = height * (isPhone ? 0.85 : 0.71) - side * pictureMoon;
+    const columns = Math.ceil(width / gap), rows = Math.ceil(height / gap);
+
+    const sample = document.createElement("canvas");
+    sample.width = columns;
+    sample.height = rows;
+    const context = sample.getContext("2d", { willReadFrequently: true });
+    context.imageSmoothingQuality = "high";
+    context.drawImage(astronaut, left / gap, top / gap, side / gap, side / gap);
+    let pixels;
+    try {
+        pixels = context.getImageData(0, 0, columns, rows).data;
+    } catch (error) {
+        return;
+    }
+
+    const found = [];
+    for (let row = 0; row < rows; row++) {
+        for (let column = 0; column < columns; column++) {
+            const index = (row * columns + column) * 4;
+            const light = clamp((pixels[index] - 46) / 125) * pixels[index + 3] / 255;
+            if (light < 0.06) continue;
+            const x = (column + 0.5) * gap, y = (row + 0.5) * gap;
+            const u = (x - left) / side, v = (y - top) / side;
+            const depth = Math.max(0, (v - pictureMoon - 0.01) * side / (height - (top + pictureMoon * side)));
+            const isGround = depth > 0;
+            const size = gap * (0.2 + 0.68 * light) * (isGround ? 0.78 - 0.42 * Math.min(depth, 1) : 1);
+            const isFlag = u > pictureFlag.left && u < pictureFlag.right && v > pictureFlag.top && v < pictureFlag.bottom;
+            found.push([x, y, Math.max(size, 1), isFlag ? (pictureFlag.right - u) / (pictureFlag.right - pictureFlag.left) : 0]);
+        }
+    }
+
+    particleTotal = found.length;
+    homeX = Float32Array.from(found, function (spot) { return spot[0]; });
+    homeY = Float32Array.from(found, function (spot) { return spot[1]; });
+    sizes = Float32Array.from(found, function (spot) { return spot[2]; });
+    waves = Float32Array.from(found, function (spot) { return spot[3]; });
+    seeds = Float32Array.from(found, Math.random);
+    awayX = new Float32Array(particleTotal);
+    awayY = new Float32Array(particleTotal);
+    startX = Float32Array.from(found, function () { return Math.random() * width; });
+    startY = Float32Array.from(found, function () { return Math.random() * height; });
+    particleWidth = width;
+    particleHeight = height;
+
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    particleCanvas.width = Math.round(width * ratio);
+    particleCanvas.height = Math.round(height * ratio);
+    particleContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+    particlesAwake = 1;
+    drawParticles(0, 1);
+}
+
+// one frame of all the particles
+function drawParticles(now, frames) {
+    particleContext.clearRect(0, 0, particleWidth, particleHeight);
+    particleContext.fillStyle = "#fff";
+    const reach = particleReach * Math.max(1, particleWidth / 1440);
+    const leave = particlesLeave * particlesLeave;
+    const back = Math.pow(particleReturn, frames);
+    const pull = glideStep(0.09, frames);
+    let furthest = 0;
+    for (let index = 0; index < particleTotal; index++) {
+        const seed = seeds[index];
+        let x = homeX[index], y = homeY[index];
+        if (waves[index]) y += Math.sin(now / 260 + waves[index] * 5) * 2.6 * waves[index];
+
+        if (particlesApart > 0) {
+            const own = clamp((1 - particlesApart) * 1.6 - seed * 0.6);
+            const far = Math.pow(1 - own, 3);
+            x += (startX[index] - x) * far;
+            y += (startY[index] - y) * far;
+        }
+
+        if (particleMouse) {
+            const dx = x - mouseGlideX, dy = y - mouseGlideY;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            if (distance > 0 && distance < reach) {
+                const push = (1 - distance / reach) * mouseSpeed * particleForce * 0.05 * (0.4 + seed) * frames;
+                const room = (reach - distance) * (0.5 + seed * 0.7);
+                awayX[index] += dx / distance * push + (dx / distance * room - awayX[index]) * pull;
+                awayY[index] += dy / distance * push + (dy / distance * room - awayY[index]) * pull;
+            }
+        }
+        x += awayX[index];
+        y += awayY[index];
+        awayX[index] *= back;
+        awayY[index] *= back;
+        furthest = Math.max(furthest, Math.abs(awayX[index]), Math.abs(awayY[index]));
+
+        if (leave > 0) {
+            if (seed < leave * 1.3 - 0.25) continue;
+            x += (seed - 0.5) * leave * particleWidth * 0.8;
+            y -= leave * particleHeight * (0.1 + ((seed * 7) % 1) * 0.6);
+        }
+        const size = sizes[index];
+        particleContext.fillRect(x - size / 2, y - size / 2, size, size);
+    }
+    particlesAwake = furthest > 0.2 ? 1 : 0;
+}
+
+// half as many frames while nothing happens
+const particleLoop = makeLoop(function (now, frames) {
+    if (htmlElement.classList.contains("theme-switching") || !particleTotal) return;
+    const isArriving = particlesApart > 0 && !htmlElement.classList.contains("is-covered");
+    if (isArriving) {
+        particleStart = particleStart || now;
+        particlesApart = clamp(1 - (now - particleStart) / particleArriveTime);
+    }
+    const isCalm = !isArriving && !particleMouse && !particlesAwake && particlesLeave === 0;
+    isParticleSkipped = isCalm && !isParticleSkipped;
+    if (isParticleSkipped) return;
+    if (particleMouse) {
+        mouseGlideX += (particleMouse.x - mouseGlideX) * glideStep(0.3, frames);
+        mouseGlideY += (particleMouse.y - mouseGlideY) * glideStep(0.3, frames);
+    }
+    mouseSpeed *= Math.pow(0.88, frames);
+    drawParticles(now, frames);
+});
+
+astronaut.addEventListener("load", function () {
+    new ResizeObserver(buildParticles).observe(particleCanvas);
+    if (isInsidePreview) return;
+    watchView(particleCanvas, function (isInView) {
+        if (isInView) particleLoop.wake();
+        else particleLoop.stop();
+    });
+});
+astronaut.src = particlePicture;
+
+const landing = document.querySelector("#home");
+onMouse(landing, "pointermove", function (e) {
+    const box = particleCanvas.getBoundingClientRect();
+    const x = e.clientX - box.left, y = e.clientY - box.top;
+    if (particleMouse) mouseSpeed = Math.min(Math.hypot(x - particleMouse.x, y - particleMouse.y), 60);
+    else {
+        mouseGlideX = x;
+        mouseGlideY = y;
+    }
+    particleMouse = { x: x, y: y };
+});
+landing.addEventListener("pointerleave", function () { particleMouse = null; });
+
+// a click throws the particles apart
+landing.addEventListener("click", function (e) {
+    if (e.target.closest("a")) return;
+    const box = particleCanvas.getBoundingClientRect();
+    const reach = Math.min(particleWidth, particleHeight) * 0.6;
+    for (let index = 0; index < particleTotal; index++) {
+        const dx = homeX[index] - (e.clientX - box.left), dy = homeY[index] - (e.clientY - box.top);
+        const distance = Math.hypot(dx, dy) || 1;
+        if (distance > reach) continue;
+        const push = (1 - distance / reach) * reach * (0.35 + seeds[index]);
+        awayX[index] += dx / distance * push;
+        awayY[index] += dy / distance * push;
+    }
+    particlesAwake = 1;
+});
+

@@ -1,6 +1,4 @@
-/*controls the nav while scrolling: the prompt types the command of the screen you are on,
-  its pill lights up and a line under the nav fills with how far you scrolled*/
-const navBar = document.querySelector(".nav");
+/*the nav types the command of the screen you are on*/
 const navCommand = document.querySelector("#nav-command");
 const screens = [...document.querySelectorAll(".screen")];
 const screenPills = [...document.querySelectorAll(".nav-tabs a[href^='#']:not(.nav-menu)")];
@@ -8,14 +6,11 @@ const commandTypeDelay = 35;
 
 let currentScreen = null;
 let commandTimer = null;
-let isNavTicking = false;
-
-// types the command letter by letter, like someone typing it in the shell
+// types letter by letter
 function typeCommand(command) {
     let length = 0;
     clearTimeout(commandTimer);
 
-    // one more letter of the command
     function typeNext() {
         navCommand.textContent = command.slice(0, length);
         if (length < command.length) {
@@ -27,38 +22,22 @@ function typeCommand(command) {
     typeNext();
 }
 
-// fills the progress line and, on a new screen, types its command and lights its pill
-function updateNav() {
-    isNavTicking = false;
-
-    // how far down the page you are, 0 to 1 (the last two pixels count as the end, browsers round)
-    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-    const scrolled = scrollable - window.scrollY <= 2 ? scrollable : window.scrollY;
-    navBar.style.setProperty("--progress", scrollable > 0 ? Math.min(scrolled / scrollable, 1) : 0);
-
-    // the screen you are on is the last one whose top passed the middle of the window
+// the last screen that passed the middle is the active one
+const navLoop = makeLoop(function () {
     let activeScreen = screens[0];
     screens.forEach(function (screen) {
         if (screen.getBoundingClientRect().top < window.innerHeight / 2) activeScreen = screen;
     });
 
-    if (activeScreen === currentScreen) return;
+    if (activeScreen === currentScreen) return false;
     currentScreen = activeScreen;
-
     typeCommand(activeScreen.dataset.command);
     screenPills.forEach(function (pill) {
         pill.classList.toggle("is-active", pill.hash === `#${activeScreen.id}`);
     });
-}
+    return false;
+});
 
-/* scroll and resize only update once per frame */
-function requestNavUpdate() {
-    if (isNavTicking) return;
-    isNavTicking = true;
-    requestAnimationFrame(updateNav);
-}
-
-/* update while scrolling and when the window changes size */
-window.addEventListener("scroll", requestNavUpdate, { passive: true });
-window.addEventListener("resize", requestNavUpdate);
-updateNav();
+window.addEventListener("scroll", navLoop.wake, { passive: true });
+window.addEventListener("resize", navLoop.wake);
+navLoop.wake();

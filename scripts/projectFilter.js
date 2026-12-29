@@ -1,5 +1,4 @@
-/*the projects page: the pills above the list show every project or one kind (web, systeem, server);
-  the line next to them says how many are shown*/
+/*the filter above the list of projects*/
 const filterButtons = [...document.querySelectorAll("[data-filter]")];
 const projectRows = [...document.querySelectorAll(".project-row")];
 const projectsFound = document.querySelector("#projects-found");

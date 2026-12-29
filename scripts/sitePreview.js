@@ -1,5 +1,4 @@
-/*controls the live preview on the personal-website page: the real home page in a small window, drawn at desktop size
-  and scaled down to fit. The pills jump it to a screen, and on its own it goes through the screens one by one*/
+/*the live preview of the home page on the website page*/
 const previewWindow = document.querySelector(".site-preview-window");
 const previewFrame = previewWindow.querySelector("iframe");
 const previewTabs = [...document.querySelectorAll(".site-preview-tabs [data-screen]")];
@@ -12,7 +11,7 @@ let previewTimer = null;
 let previewFadeTimer = null;
 let isPreviewLoaded = false;
 
-// the page is drawn 1440 pixels wide and scaled down, so it looks like it does on a laptop
+// shrinks a 1440 px page to the window
 function scalePreview() {
     const scale = previewWindow.clientWidth / previewPageWidth;
     previewFrame.style.width = `${previewPageWidth}px`;
@@ -20,7 +19,7 @@ function scalePreview() {
     previewFrame.style.transform = `scale(${scale})`;
 }
 
-// lights the pill of one screen
+// marks the tab of the screen you see
 function markPreviewTab(index) {
     previewScreenIndex = index;
     previewTabs.forEach(function (tab, tabIndex) {
@@ -28,19 +27,19 @@ function markPreviewTab(index) {
     });
 }
 
-// jumps the page inside straight to a screen, without its smooth scroll sliding two screens over each other
+// scrolls the page inside
 function jumpPreviewTo(screenId) {
     try {
         const screen = previewFrame.contentDocument.querySelector(`#${screenId}`);
-        previewFrame.contentWindow.scrollTo({ top: screen.offsetTop, behavior: "instant" });
+        const page = previewFrame.contentWindow;
+        const nav = parseFloat(page.getComputedStyle(page.document.documentElement).scrollPaddingTop);
+        page.scrollTo({ top: screen.getBoundingClientRect().top + page.scrollY - nav, behavior: "instant" });
     } catch (error) {
-        // the browser does not let us in (opened as a file): load the page again at that screen
         previewFrame.src = `../../index.html?via=curtain#${screenId}`;
     }
 }
 
-// shows one screen in the preview and lights its pill (only once the page inside has loaded):
-// the window fades out, jumps while it is dark and fades back in
+// fades to another screen
 function showPreviewScreen(index) {
     markPreviewTab(index);
     if (!isPreviewLoaded) return;
@@ -54,7 +53,7 @@ function showPreviewScreen(index) {
     }, previewFadeTime);
 }
 
-// on its own the preview goes on to the next screen every few seconds
+// the next screen every few seconds
 function startPreviewTour() {
     clearInterval(previewTimer);
     previewTimer = setInterval(function () {
@@ -62,7 +61,6 @@ function startPreviewTour() {
     }, previewStepTime);
 }
 
-/* a pill jumps to its screen, and the tour starts counting again from there */
 previewTabs.forEach(function (tab, index) {
     tab.addEventListener("click", function () {
         showPreviewScreen(index);
@@ -71,25 +69,21 @@ previewTabs.forEach(function (tab, index) {
     });
 });
 
-/* resting the mouse on the window holds the tour, so it can be read */
 ["pointerenter", "pointerleave"].forEach(function (type) {
-    previewWindow.closest(".project-window").addEventListener(type, function (e) {
-        if (e.pointerType !== "mouse") return;
+    onMouse(previewWindow.closest(".project-window"), type, function () {
         isPreviewHovered = type === "pointerenter";
         updatePreviewTour();
     });
 });
 
-/* scale again when the window changes size */
 new ResizeObserver(scalePreview).observe(previewWindow);
 
-// the tour only runs while the preview can be seen: not when it is scrolled away or the tab is hidden
-let isPreviewInView = true;
-// it stops for good once someone picks a screen, waits while the mouse is on it, and never starts for less motion
-let isTourStopped = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let isPreviewInView = false;
+let isTourStopped = false;
 let isPreviewHovered = false;
+// the tour only runs while you can see it
 function updatePreviewTour() {
-    const shouldRun = !isTourStopped && !isPreviewHovered && isPreviewLoaded && isPreviewInView && !document.hidden;
+    const shouldRun = !isTourStopped && !isPreviewHovered && isPreviewLoaded && isPreviewInView;
     if (shouldRun && previewTimer === null) startPreviewTour();
     if (!shouldRun && previewTimer !== null) {
         clearInterval(previewTimer);
@@ -97,13 +91,11 @@ function updatePreviewTour() {
     }
 }
 
-new IntersectionObserver(function (entries) {
-    isPreviewInView = entries[0].isIntersecting;
+watchView(previewWindow, function (isInView) {
+    isPreviewInView = isInView;
     updatePreviewTour();
-}).observe(previewWindow);
-document.addEventListener("visibilitychange", updatePreviewTour);
+});
 
-/* start at the landing, the tour waits until the page inside has loaded */
 markPreviewTab(0);
 previewFrame.addEventListener("load", function () {
     if (isPreviewLoaded) return;
