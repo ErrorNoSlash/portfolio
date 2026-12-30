@@ -9,8 +9,6 @@ const nameLetters = [];
 
 let nameRows = 1, nameWidth = 0, rowHeight = 0, nameFontSize = 0, capHeight = 0.7;
 let nameMouseX = null, nameMouseY = 0;
-let nameLeave = 0;
-let drawnLeave = 0;
 let isNameResting = false;
 
 nameWords.forEach(function (characters, word) {
@@ -80,7 +78,7 @@ function drawName() {
         letters.forEach(function (letter, index) {
             const width = room * shares[index] / total;
             const fit = fitLetter(letter, width);
-            const left = x + (letter.word === 1 ? space : 0) + (letter.word === 0 ? -1 : 1) * nameLeave * nameWidth * 0.55;
+            const left = x + (letter.word === 1 ? space : 0);
             letter.text.style.fontStretch = fit.stretch.toFixed(1) + "%";
             letter.text.setAttribute("transform", `translate(${left.toFixed(1)} ${letter.bottom.toFixed(1)}) scale(${fit.scale.toFixed(3)} 1)`);
             x += width;
@@ -92,7 +90,7 @@ function drawName() {
 const nameLoop = makeLoop(function (now, frames) {
     if (document.documentElement.classList.contains("theme-switching")) return;
     isNameResting = nameMouseX === null && !isNameResting;
-    if (isNameResting && nameLeave === drawnLeave) return;
+    if (isNameResting) return;
     const x = nameMouseX === null ? nameWidth * (0.5 + 0.46 * Math.sin(now / 1500)) : nameMouseX;
     const activeRow = nameRows === 1 || nameMouseX === null || nameMouseY < rowHeight ? 0 : 1;
     const count = nameRows === 1 ? 8 : 4;
@@ -106,8 +104,7 @@ const nameLoop = makeLoop(function (now, frames) {
         letter.size += step;
         biggestStep = Math.max(biggestStep, Math.abs(step));
     });
-    if (biggestStep > 0.0004 || nameLeave !== drawnLeave) drawName();
-    drawnLeave = nameLeave;
+    if (biggestStep > 0.0004) drawName();
 });
 
 document.fonts.load("900 200px Archivo").then(function () {

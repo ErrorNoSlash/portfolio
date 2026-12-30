@@ -14,7 +14,7 @@ let homeX, homeY, awayX, awayY, sizes, seeds, waves;
 let startX, startY;
 let particleWidth = 0, particleHeight = 0;
 let particleStart = 0;
-let particlesApart = isInsidePreview ? 0 : 1, particlesLeave = 0;
+let particlesApart = isInsidePreview ? 0 : 1;
 let particleMouse = null, mouseGlideX = 0, mouseGlideY = 0, mouseSpeed = 0;
 let particlesAwake = 0;
 let isParticleSkipped = false;
@@ -87,7 +87,6 @@ function drawParticles(now, frames) {
     particleContext.clearRect(0, 0, particleWidth, particleHeight);
     particleContext.fillStyle = "#fff";
     const reach = particleReach * Math.max(1, particleWidth / 1440);
-    const leave = particlesLeave * particlesLeave;
     const back = Math.pow(particleReturn, frames);
     const pull = glideStep(0.09, frames);
     let furthest = 0;
@@ -119,11 +118,6 @@ function drawParticles(now, frames) {
         awayY[index] *= back;
         furthest = Math.max(furthest, Math.abs(awayX[index]), Math.abs(awayY[index]));
 
-        if (leave > 0) {
-            if (seed < leave * 1.3 - 0.25) continue;
-            x += (seed - 0.5) * leave * particleWidth * 0.8;
-            y -= leave * particleHeight * (0.1 + ((seed * 7) % 1) * 0.6);
-        }
         const size = sizes[index];
         particleContext.fillRect(x - size / 2, y - size / 2, size, size);
     }
@@ -138,7 +132,7 @@ const particleLoop = makeLoop(function (now, frames) {
         particleStart = particleStart || now;
         particlesApart = clamp(1 - (now - particleStart) / particleArriveTime);
     }
-    const isCalm = !isArriving && !particleMouse && !particlesAwake && particlesLeave === 0;
+    const isCalm = !isArriving && !particleMouse && !particlesAwake;
     isParticleSkipped = isCalm && !isParticleSkipped;
     if (isParticleSkipped) return;
     if (particleMouse) {
@@ -187,4 +181,3 @@ landing.addEventListener("click", function (e) {
     }
     particlesAwake = 1;
 });
-

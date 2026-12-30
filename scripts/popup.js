@@ -1,4 +1,4 @@
-/*the menu panel on phones*/
+/*popups: one panel at a time over the page*/
 const veil = document.querySelector("#veil");
 let popupName = "";
 let popupOpener = null;
