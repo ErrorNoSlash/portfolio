@@ -67,7 +67,8 @@
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --nav-height: 4rem;
     --frame: clamp(0.625rem, 1.7vw, 1.5rem);
-    --screen: calc(100svh - var(--nav-height) - 2 * var(--frame));
+    --frame-bottom: var(--frame);
+    --screen: calc(100svh - var(--nav-height) - var(--frame) - var(--frame-bottom));
     --gutter: clamp(1rem, 2.4vw, 2.5rem);
     --font-text: "Archivo", "Arial", sans-serif;
     --font-mono: "Sometype Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -350,16 +351,16 @@ mark {
 
 /* SHEET: the frame around the whole site, its shadow covers what scrolls under it */
 .sheet {
-    padding: var(--frame);
+    padding: var(--frame) var(--frame) var(--frame-bottom);
 }
 
 .sheet::before {
     content: "";
     position: fixed;
-    inset: var(--frame);
+    inset: var(--frame) var(--frame) var(--frame-bottom);
     z-index: 1030;
     border: var(--line);
-    box-shadow: 0 0 0 calc(var(--frame) + 1px) var(--background);
+    box-shadow: 0 0 0 calc(var(--frame-bottom) + 1px) var(--background);
     pointer-events: none;
 }
 
@@ -1690,7 +1691,7 @@ dd {
     display: inline-block;
     margin-left: 1rem;
     padding: 0.6rem 0 0;
-    border-bottom: 2px solid;
+    border-bottom: 1px solid;
     font-weight: 700;
 }
 
@@ -2050,9 +2051,7 @@ dd {
 }
 
 .page-lead p a {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.15em;
+    border-bottom: 1px solid;
 }
 
 .page-stack {
@@ -3364,5 +3363,12 @@ main:has(.is-alone) + .footer {
 
     45%, 85% {
         transform: none;
+    }
+}
+
+/* PHONES: the box ends earlier, the arrows or the pill of the phone go under it */
+@media (max-width: 760px) {
+    :root {
+        --frame-bottom: max(1.75rem, env(safe-area-inset-bottom) + 0.5rem);
     }
 }
