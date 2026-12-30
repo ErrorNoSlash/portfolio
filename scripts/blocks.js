@@ -1,5 +1,5 @@
 /*the name and the portrait appear block by block, and sections crumble into each other*/
-const buildTime = 700;
+const buildTime = 450;
 const edgeCell = 16;
 const edgeRows = 8;
 
