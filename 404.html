@@ -41,12 +41,14 @@
     <script src="/scripts/blocks.js" defer></script>
     <script src="/scripts/navOnScroll.js" defer></script>
     <script src="/scripts/wakeProgress.js" defer></script>
+    <script src="/scripts/navFold.js" defer></script>
     <script src="/scripts/scroll.js" defer></script>
     <script src="/scripts/radialReveal.js" defer></script>
     <script src="/scripts/directionHover.js" defer></script>
     <script src="/scripts/footerLinks.js" defer></script>
     <script src="/scripts/cursor.js" defer></script>
     <script src="/scripts/popup.js" defer></script>
+    <script src="/scripts/popupMorph.js" defer></script>
     <script src="/scripts/card.js" defer></script>
     <script src="/scripts/mailHint.js" defer></script>
     <script src="/scripts/themeReveal.js" defer></script>
@@ -95,7 +97,7 @@
                 <a href="/index.html#projecten">projecten?</a>
                 <a href="/index.html#over">over?</a>
                 <a href="/index.html#contact">contact?</a>
-                <a class="nav-menu" href="#menu" data-popup="menu">menu</a>
+                <a class="nav-menu" href="#menu" data-popup="menu" aria-label="Menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14v2H1zM1 7h14v2H1zM1 11h14v2H1z"/></svg></a>
             </nav>
             <div class="nav-theme">
                 <button class="pill theme-toggle" type="button" aria-label="Lichte modus" data-title-light="Lichte modus" data-title-dark="Donkere modus" data-warn-head="Lichte modus?" data-warn-body="Deze site is gemaakt voor donker. Licht is vooral voor toegankelijkheid." data-warn-yes="Licht" data-warn-no="Donker blijven">
@@ -149,7 +151,7 @@
         <section class="panel" id="panel-menu" data-hash data-phone-only role="dialog" aria-modal="true" aria-label="Menu">
             <div class="panel-head">
                 <span>dias@stas:~$ ls</span>
-                <button class="pill" type="button" data-close>sluit <span class="close-icon" aria-hidden="true"></span></button>
+                <button class="pill" type="button" data-close>sluit</button>
             </div>
             <nav class="panel-body" aria-label="Menu">
                 <a class="link-row" href="/index.html">
@@ -167,19 +169,19 @@
             </nav>
             <nav class="panel-icons" aria-label="Socials in het menu">
                 <a class="icon-link" href="https://blog.errornoslash.be/" target="_blank" rel="noopener" aria-label="Blog" title="Blog">
-                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-blog"/></svg><span class="icon-label">Blog</span>
+                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-blog"/></svg>
                 </a>
                 <a class="icon-link" href="https://github.com/ErrorNoSlash" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
-                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-github"/></svg><span class="icon-label">GitHub</span>
+                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-github"/></svg>
                 </a>
                 <a class="icon-link" href="https://gitlab.com/ErrorN0Slash/" target="_blank" rel="noopener" aria-label="GitLab" title="GitLab">
-                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-gitlab"/></svg><span class="icon-label">GitLab</span>
+                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-gitlab"/></svg>
                 </a>
                 <a class="icon-link" href="https://mastodon.social/@slashy" target="_blank" rel="me noopener" aria-label="Mastodon" title="Mastodon">
-                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-mastodon"/></svg><span class="icon-label">Mastodon</span>
+                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-mastodon"/></svg>
                 </a>
                 <a class="icon-link" href="mailto:dias.stas@pm.me" aria-label="Mail" title="Mail">
-                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-mail"/></svg><span class="icon-label">Mail</span>
+                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-mail"/></svg>
                 </a>
             </nav>
         </section>

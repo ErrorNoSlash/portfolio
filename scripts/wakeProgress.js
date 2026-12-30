@@ -71,10 +71,15 @@ const wakeLoop = makeLoop(function () {
 // as many bars as fit
 function buildWake() {
     const count = Math.max(Math.floor((wakeTrack.offsetWidth + 4) / wakeStep), 2);
-    if (count !== wakeBars.length) {
-        wakeBars = Array.from({ length: count }, function () { return document.createElement("span"); });
-        wakeEnergy = wakeBars.map(function () { return 0; });
-        wakeTrack.replaceChildren(...wakeBars);
+    while (wakeBars.length < count) {
+        const bar = document.createElement("span");
+        wakeTrack.append(bar);
+        wakeBars.push(bar);
+        wakeEnergy.push(0);
+    }
+    while (wakeBars.length > count) {
+        wakeBars.pop().remove();
+        wakeEnergy.pop();
     }
     wakeLoop.wake();
 }

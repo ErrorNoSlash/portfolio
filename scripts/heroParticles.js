@@ -1,11 +1,13 @@
 /*the astronaut on the landing page, made of thousands of blocks*/
 const particleCanvas = document.querySelector("#particles");
 const particleContext = particleCanvas.getContext("2d");
+const heroFoot = document.querySelector(".hero-foot");
 const particleReach = 95;
 const particleForce = 9;
 const particleReturn = 0.93;
 const particleArriveTime = 1500;
-// the top of the moon and the flag in the picture, 0 to 1
+// the head, the top of the moon and the flag in the picture, 0 to 1
+const pictureHead = 0.362;
 const pictureMoon = 0.592;
 const pictureFlag = { left: 0.338, right: 0.418, top: 0.418, bottom: 0.482 };
 
@@ -14,7 +16,7 @@ let homeX, homeY, awayX, awayY, sizes, seeds, waves;
 let startX, startY;
 let particleWidth = 0, particleHeight = 0;
 let particleStart = 0;
-let particlesApart = isInsidePreview ? 0 : 1;
+let particlesApart = isInsidePreview ? 0 : 1, particlesLeave = 0;
 let particleMouse = null, mouseGlideX = 0, mouseGlideY = 0, mouseSpeed = 0;
 let particlesAwake = 0;
 let isParticleSkipped = false;
@@ -27,9 +29,15 @@ function buildParticles() {
     if (!astronaut.naturalWidth || !width || !height) return;
     const isPhone = width <= 760;
     const gap = Math.max(isPhone ? 4 : 6, Math.round(width / 250));
-    const side = Math.max(width, height * 0.95);
+    let side = Math.max(width, height * 0.95), moon = height * 0.71;
+    // on phones he stands under the buttons
+    if (isPhone) {
+        const under = heroFoot.offsetTop + heroFoot.offsetHeight + 14, tall = pictureMoon - pictureHead;
+        side = clamp((height * 0.86 - under) / tall, width, side);
+        moon = Math.max(height * 0.86, under + side * tall);
+    }
     const left = width / 2 - side * 0.5;
-    const top = height * (isPhone ? 0.85 : 0.71) - side * pictureMoon;
+    const top = moon - side * pictureMoon;
     const columns = Math.ceil(width / gap), rows = Math.ceil(height / gap);
 
     const sample = document.createElement("canvas");
@@ -87,6 +95,7 @@ function drawParticles(now, frames) {
     particleContext.clearRect(0, 0, particleWidth, particleHeight);
     particleContext.fillStyle = "#fff";
     const reach = particleReach * Math.max(1, particleWidth / 1440);
+    const leave = particlesLeave * particlesLeave;
     const back = Math.pow(particleReturn, frames);
     const pull = glideStep(0.09, frames);
     let furthest = 0;
@@ -118,13 +127,18 @@ function drawParticles(now, frames) {
         awayY[index] *= back;
         furthest = Math.max(furthest, Math.abs(awayX[index]), Math.abs(awayY[index]));
 
+        if (leave > 0) {
+            if (seed < leave * 1.3 - 0.25) continue;
+            x += (seed - 0.5) * leave * particleWidth * 0.8;
+            y -= leave * particleHeight * (0.1 + ((seed * 7) % 1) * 0.6);
+        }
         const size = sizes[index];
         particleContext.fillRect(x - size / 2, y - size / 2, size, size);
     }
     particlesAwake = furthest > 0.2 ? 1 : 0;
 }
 
-// half as many frames while nothing happens
+// half as many frames while nothing happens, never under 30 a second
 const particleLoop = makeLoop(function (now, frames) {
     if (htmlElement.classList.contains("theme-switching") || !particleTotal) return;
     const isArriving = particlesApart > 0 && !htmlElement.classList.contains("is-covered");
@@ -132,8 +146,8 @@ const particleLoop = makeLoop(function (now, frames) {
         particleStart = particleStart || now;
         particlesApart = clamp(1 - (now - particleStart) / particleArriveTime);
     }
-    const isCalm = !isArriving && !particleMouse && !particlesAwake;
-    isParticleSkipped = isCalm && !isParticleSkipped;
+    const isCalm = !isArriving && !particleMouse && !particlesAwake && particlesLeave === 0;
+    isParticleSkipped = isCalm && !isParticleSkipped && frames < 1.1;
     if (isParticleSkipped) return;
     if (particleMouse) {
         mouseGlideX += (particleMouse.x - mouseGlideX) * glideStep(0.3, frames);
@@ -144,7 +158,9 @@ const particleLoop = makeLoop(function (now, frames) {
 });
 
 astronaut.addEventListener("load", function () {
-    new ResizeObserver(buildParticles).observe(particleCanvas);
+    const sizeObserver = new ResizeObserver(buildParticles);
+    sizeObserver.observe(particleCanvas);
+    sizeObserver.observe(heroFoot);
     if (isInsidePreview) return;
     watchView(particleCanvas, function (isInView) {
         if (isInView) particleLoop.wake();
@@ -181,3 +197,4 @@ landing.addEventListener("click", function (e) {
     }
     particlesAwake = 1;
 });
+

@@ -63,7 +63,10 @@ function drawBlockEdge(edge) {
         context.fillStyle = isAbove ? edge.colorAfter : edge.colorBefore;
         for (let column = 0; column < columns; column++) {
             const isNew = row + (edge.seeds[column * edgeRows + row] - 0.5) * 5 > front;
-            if (isNew === isAbove) context.fillRect(column * edgeCell, row * edgeCell, edgeCell, edgeCell);
+            if (isNew !== isAbove) continue;
+            // one pixel over the border, so no line shows between the sections
+            const isBorder = row === edgeRows / 2 - 1;
+            context.fillRect(column * edgeCell, row * edgeCell, edgeCell, edgeCell + (isBorder ? 1 : 0));
         }
     }
 }

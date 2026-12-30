@@ -374,7 +374,6 @@ mark {
     display: grid;
     place-items: center;
     padding: 0 max(var(--gutter) - 0.25rem, 1rem);
-    border-right: var(--line);
     font-weight: 900;
     font-stretch: 125%;
     font-size: 1.375rem;
@@ -398,7 +397,6 @@ mark {
     align-items: center;
     gap: 0.75rem;
     padding: 0 1rem;
-    border-left: var(--line);
 
     &.is-still {
         visibility: hidden;
@@ -466,7 +464,6 @@ mark {
     align-items: center;
     gap: 0.4rem;
     padding: 0 0.7rem;
-    border-left: var(--line);
     font: 700 0.9375rem/1 var(--font-mono);
 }
 
@@ -517,6 +514,14 @@ mark {
 
 .nav-menu.nav-menu {
     display: none;
+    width: 2.5rem;
+    padding: 0;
+
+    & svg {
+        width: 1.125rem;
+        height: 1.125rem;
+        fill: currentColor;
+    }
 }
 
 @media (max-width: 1320px) {
@@ -1017,9 +1022,12 @@ mark {
     }
 }
 
+.about-skills {
+    border-top: var(--thick);
+}
+
 .about-facts {
     padding-top: 0.875rem;
-    border-top: var(--thick);
 
     & h3 {
         font: 800 1.0625rem/1.4 var(--font-text);
@@ -1075,7 +1083,6 @@ dl > div {
     grid-template-columns: 7rem 1fr;
     gap: 1rem;
     padding: 0.7rem 0;
-    border-top: var(--line);
 }
 
 dt {
@@ -1356,7 +1363,11 @@ dd {
     border-radius: var(--face);
     background: var(--background);
     box-shadow: 0 0 0 1px transparent;
-    transition: all 360ms var(--ease-out);
+    transition:
+        bottom 360ms var(--ease-out),
+        width 360ms var(--ease-out),
+        height 360ms var(--ease-out),
+        box-shadow 360ms var(--ease-out);
 }
 
 .is-open .status-pill {
@@ -1487,10 +1498,6 @@ dd {
         gap: 0.1rem;
         padding: clamp(0.3rem, 1.1svh, 1.25rem) clamp(1rem, 1.7vw, 2rem);
     }
-
-    & > div:nth-child(even) {
-        border-left: var(--line);
-    }
 }
 
 .status {
@@ -1528,18 +1535,13 @@ dd {
     gap: 0.875rem;
     min-height: 4.5rem;
     padding: 0.75rem 1rem;
-    border-left: var(--line);
-}
 
-.socials .icon-link:first-child {
-    border-left: 0;
-}
-
-.icon-link > svg:first-child {
-    width: 1.5rem;
-    height: 1.5rem;
-    fill: currentColor;
-    flex: none;
+    & > svg:first-child {
+        width: 1.5rem;
+        height: 1.5rem;
+        fill: currentColor;
+        flex: none;
+    }
 }
 
 .icon-text {
@@ -1643,7 +1645,6 @@ dd {
     height: auto;
     margin: 0;
     padding: clamp(0.5rem, 1.4svh, 1.75rem) clamp(1rem, 1.7vw, 2rem);
-    border-top: var(--line);
 
     & svg {
         height: clamp(3.25rem, min(21cqi, 13svh - 3rem), 12rem);
@@ -1692,12 +1693,27 @@ dd {
         display: inline-block;
         margin-left: 1rem;
         padding: 0.2rem 0 0;
-        border-bottom: 1px solid;
         font-weight: 700;
     }
 
     .roll {
         vertical-align: -0.38em;
+    }
+
+    /* a thin line grows under a footer link while you point at it */
+    & a:not(.social) {
+        background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+        transition: background-size 260ms var(--ease-out);
+
+        &:focus-visible {
+            background-size: 100% 1px;
+        }
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .footer-foot a:not(.social):hover {
+        background-size: 100% 1px;
     }
 }
 
@@ -1826,7 +1842,14 @@ dd {
 }
 
 #contact.full {
-    padding-bottom: 1rem;
+    /* the same space above and below the last line, like on the contact site */
+    --foot-gap: clamp(0.3rem, 1.2svh, 0.75rem);
+    padding-bottom: var(--foot-gap);
+}
+
+#contact .footer-foot {
+    align-items: baseline;
+    padding-top: var(--foot-gap);
 }
 
 @media (min-width: 961px) {
@@ -1956,7 +1979,7 @@ dd {
 .page-head {
     position: relative;
     padding: clamp(2.5rem, 5vw, 5rem) var(--gutter) clamp(7rem, 10vw, 10rem);
-    background: linear-gradient(90deg, var(--card-background) 1px, transparent 1px) -1px 0 / 25% 100% var(--background);
+    background: var(--background);
 
     & h1 {
         width: max-content;
@@ -2123,19 +2146,14 @@ main:has(.is-alone) + .footer {
 .numbers {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    border: var(--line);
 
     & > div {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: clamp(1.5rem, 3.5vw, 4rem);
-        padding: clamp(1rem, 1.7vw, 2rem);
+        gap: clamp(0.5rem, 1vw, 1rem);
+        padding: clamp(1rem, 1.7vw, 2rem) clamp(1rem, 1.7vw, 2rem) clamp(1rem, 1.7vw, 2rem) 0;
         border: 0;
-    }
-
-    & > div + div {
-        border-left: var(--line);
     }
 
     & dd {
@@ -2163,8 +2181,6 @@ main:has(.is-alone) + .footer {
 
     & li {
         position: relative;
-        padding-top: 1.25rem;
-        border-top: var(--thick);
         counter-increment: step;
     }
 
@@ -2197,16 +2213,14 @@ main:has(.is-alone) + .footer {
 }
 
 .details {
-    margin-top: clamp(1.75rem, 3vw, 3rem);
-    border-bottom: var(--line);
+    margin-top: clamp(1rem, 2vw, 2rem);
 
     & > div {
         display: grid;
         grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
         gap: 0.5rem clamp(2rem, 4vw, 4.5rem);
         align-items: baseline;
-        padding: clamp(1.25rem, 2vw, 2.25rem) 0;
-        border-top: var(--line);
+        padding: clamp(1rem, 1.6vw, 1.75rem) 0;
     }
 
     & h3 {
@@ -2257,11 +2271,9 @@ main:has(.is-alone) + .footer {
 
 .features {
     margin-top: 1.25rem;
-    border-bottom: var(--line);
 
     & li {
-        padding: 1rem 0;
-        border-top: var(--line);
+        padding: 0.6rem 0;
         font-size: clamp(1.125rem, 1.5vw, 1.5rem);
         font-weight: 700;
         line-height: 1.25;
@@ -2389,7 +2401,7 @@ main:has(.is-alone) + .footer {
     }
 
     .link-name {
-        font-size: clamp(min(2.25rem, 9.4vw), 6vw, 6.5rem);
+        font-size: clamp(min(2.25rem, 8vw), 6vw, 6.5rem);
         font-stretch: 100%;
         letter-spacing: -0.03em;
         line-height: 1;
@@ -2538,17 +2550,80 @@ main:has(.is-alone) + .footer {
     display: grid;
     align-items: start;
     padding: 0.75rem;
-    background: rgb(4 5 7 / 0.8);
-    opacity: 0;
     visibility: hidden;
-    transition:
-        opacity 180ms var(--ease-out),
-        visibility 180ms;
+    pointer-events: none;
+    transition: visibility 0s 320ms;
+
+    /* only the dark fades, the panel moves (popupMorph.js) */
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: rgb(4 5 7 / 0.8);
+        opacity: 0;
+        transition: opacity 300ms;
+    }
 
     &.is-open {
-        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition: none;
+
+        &::before {
+            opacity: 1;
+        }
+    }
+
+    &:has(.morph) {
         visibility: visible;
     }
+}
+
+/* the edge that grows with the panel, with what stood on the button */
+.morph {
+    position: fixed;
+    top: 0;
+    left: 0;
+    border: var(--thick);
+    background: color-mix(in srgb, var(--background) var(--cover, 0%), transparent);
+    pointer-events: none;
+}
+
+.morph-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    transform: translate(-50%, -50%);
+    opacity: var(--button, 0);
+    white-space: nowrap;
+
+    & svg {
+        fill: currentColor;
+    }
+}
+
+.morph-label {
+    position: fixed;
+    top: 0;
+    left: 0;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.panel.is-morphing {
+    overflow: hidden;
+    pointer-events: none;
+
+    .panel-head > :first-child {
+        visibility: hidden;
+    }
+}
+
+.is-away {
+    opacity: 0;
 }
 
 .popup-open {
@@ -2556,7 +2631,7 @@ main:has(.is-alone) + .footer {
 }
 
 .panel {
-    max-height: calc(100dvh - 1.5rem);
+    max-height: calc(100svh - 1.5rem);
     overflow: auto;
     border: var(--thick);
     background: var(--background);
@@ -2571,7 +2646,6 @@ main:has(.is-alone) + .footer {
     align-items: center;
     justify-content: space-between;
     padding: 0.75rem 1rem 1rem;
-    border-bottom: var(--line);
     font: 700 0.9375rem/1.5 var(--font-mono);
 }
 
@@ -2594,11 +2668,16 @@ main:has(.is-alone) + .footer {
 
 .panel-icons {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
 
     .icon-link {
-        min-height: 3.25rem;
-        border-left: 0;
+        justify-content: center;
+        min-height: 3.75rem;
+        padding: 0;
+
+        &:first-child {
+            border-left: 0;
+        }
     }
 }
 
@@ -2868,7 +2947,7 @@ main:has(.is-alone) + .footer {
     }
 
     #contact.full {
-        padding-block: 2.5rem 0.75rem;
+        padding-block: 2.5rem var(--foot-gap);
     }
 
     .field > span {
@@ -3160,6 +3239,86 @@ main:has(.is-alone) + .footer {
         display: grid;
     }
 
+    /* scrolling down folds the nav, only its progress bar stays (navFold.js) */
+    .nav {
+        --strip: 1.375rem;
+        --fold: 460ms cubic-bezier(0.65, 0, 0.2, 1);
+        border-bottom: 0;
+        clip-path: inset(0 0 0 0);
+        transition: clip-path var(--fold);
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: auto 0 0;
+            height: 1px;
+            background: var(--line-color);
+            transition: transform var(--fold);
+        }
+    }
+
+    .nav-logo,
+    .nav-tabs,
+    .nav-theme {
+        transition: transform var(--fold);
+    }
+
+    .nav-tabs {
+        margin-left: auto;
+        transition-delay: 60ms;
+    }
+
+    .nav-theme {
+        transition-delay: 120ms;
+    }
+
+    .nav-wake {
+        position: absolute;
+        top: 0;
+        left: var(--wake-left, 5rem);
+        right: var(--wake-right, 7rem);
+        height: 100%;
+        transition: left 300ms var(--ease-out), right 300ms var(--ease-out), height var(--fold);
+    }
+
+    .wake-track span {
+        transition: background-color 120ms, height var(--fold);
+    }
+
+    .wake-number {
+        transition: font-size var(--fold);
+    }
+
+    .nav.is-folded {
+        clip-path: inset(0 0 calc(100% - var(--strip)) 0);
+
+        &::after {
+            transform: translateY(calc(var(--strip) - var(--nav-height)));
+        }
+
+        .nav-logo,
+        .nav-tabs,
+        .nav-theme {
+            transform: translateY(-100%);
+        }
+
+        .nav-wake {
+            left: 0;
+            right: 0;
+            height: var(--strip);
+            pointer-events: none;
+            transition: left var(--fold) 200ms, right var(--fold) 200ms, height var(--fold);
+        }
+
+        .wake-track span {
+            height: 0.5rem;
+        }
+
+        .wake-number {
+            font-size: 0.75rem;
+        }
+    }
+
     .nav-tabs a,
     .theme-toggle {
         height: 2.5rem;
@@ -3213,7 +3372,7 @@ main:has(.is-alone) + .footer {
     }
 
     .hero-name {
-        height: min(62vw, 34svh);
+        height: min(48vw, 25svh);
     }
 
     .full .band-head {
@@ -3302,6 +3461,7 @@ main:has(.is-alone) + .footer {
 
     .footer {
         --sign: min(2.1rem, 8.2vw);
+        padding-bottom: 0.75rem;
     }
 
     .footer-foot > span {
@@ -3402,6 +3562,6 @@ main:has(.is-alone) + .footer {
 /* PHONES: the box ends earlier, the arrows or the pill of the phone go under it */
 @media (max-width: 760px) {
     :root {
-        --frame-bottom: max(1.75rem, env(safe-area-inset-bottom) + 0.5rem);
+        --frame-bottom: max(2.5rem, env(safe-area-inset-bottom) + 1.25rem);
     }
 }
