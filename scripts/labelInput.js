@@ -1,23 +1,21 @@
 /*cuts the labels of the fields into letters and measures them*/
-const labelFields = [...document.querySelectorAll(".label-field")];
-
-function measureLabels() {
-    labelFields.forEach(function (field) {
-        field.style.setProperty("--label-width", field.querySelector("label").offsetWidth + "px");
-    });
-}
-
-labelFields.forEach(function (field) {
-    const label = field.querySelector("label");
-    const letters = [...label.textContent].map(function (letter, index) {
+function setFieldLabel(label, text) {
+    label.replaceChildren(...[...text].map(function (letter, index) {
         const span = document.createElement("span");
         span.textContent = letter;
         span.style.setProperty("--i", index);
         return span;
+    }));
+}
+
+// a label in a closed popup has no width yet, so it is measured again when it gets one
+const labelSizes = new ResizeObserver(function (changes) {
+    changes.forEach(function (change) {
+        change.target.parentElement.style.setProperty("--label-width", change.target.offsetWidth + "px");
     });
-    label.replaceChildren(...letters);
 });
 
-measureLabels();
-document.fonts.ready.then(measureLabels);
-onNewWidth(measureLabels);
+document.querySelectorAll(".label-field label").forEach(function (label) {
+    setFieldLabel(label, label.textContent);
+    labelSizes.observe(label);
+});
