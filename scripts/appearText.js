@@ -3,24 +3,27 @@ const appearSection = document.querySelector("#contact");
 const appearTitle = appearSection.querySelector("h2");
 const appearWait = 750;
 const appearWipe = 520;
-const appearStep = 55;
+const appearStep = 45;
+const appearMost = 22; // rows at most, for the long section on phones
 
-// the first row only hides what stands next to the title
+// from the title to the bottom of the section
+function placeCover(cover) {
+    cover.style.top = appearTitle.getBoundingClientRect().top - appearSection.getBoundingClientRect().top + "px";
+}
+
+// the first row only hides what stands next to the title, the others share the rest
 function buildAppearRows() {
-    const box = appearSection.getBoundingClientRect();
-    const title = appearTitle.getBoundingClientRect();
     const height = Math.max(Math.round(appearTitle.offsetHeight * 1.12), 40);
+    const rowHeight = Math.max(height * 0.55, appearSection.offsetHeight / appearMost);
     const cover = document.createElement("div");
     cover.className = "appear";
     cover.setAttribute("aria-hidden", "true");
-    cover.style.top = title.top - box.top + "px";
-    const rowHeight = Math.round(height * 0.55);
-    for (let top = title.top - box.top; top < Math.min(box.height, window.innerHeight * 1.1); top += cover.children.length > 1 ? rowHeight : height) {
-        const row = document.createElement("div");
-        row.style.height = (cover.children.length ? rowHeight : height) + "px";
-        cover.append(row);
-    }
+    placeCover(cover);
     appearSection.append(cover);
+    const count = Math.max(Math.round((cover.offsetHeight - height) / rowHeight), 1);
+    for (let index = 0; index <= count; index++) cover.append(document.createElement("div"));
+    cover.firstChild.style.flex = "none";
+    cover.firstChild.style.height = height + "px";
     [...cover.children].slice(1).forEach(function (row, index) { makeTicker(row, appearTitle.textContent, index % 2 ? "right" : "left", rowHeight * (2.6 + index % 3 * 0.9)); });
     return cover;
 }
@@ -39,17 +42,24 @@ function playAppear(cover) {
 // once per visit
 if (!isInsidePreview) {
     let cover = null;
+    // built one screen early, so the section is never seen without it
+    const buildObserver = new IntersectionObserver(function (entries) {
+        if (!entries[entries.length - 1].isIntersecting) return;
+        buildObserver.disconnect();
+        cover = buildAppearRows();
+        new ResizeObserver(function () { placeCover(cover); }).observe(appearSection);
+        appearObserver.observe(appearSection);
+    }, { rootMargin: "100% 0px" });
     const appearObserver = new IntersectionObserver(function (entries) {
         const entry = entries[entries.length - 1];
-        if (!entry.isIntersecting) return;
-        cover = cover || buildAppearRows();
         if (entry.intersectionRect.height < Math.min(entry.boundingClientRect.height, window.innerHeight) * 0.55) return;
         appearObserver.disconnect();
         playAppear(cover);
     }, { threshold: Array.from({ length: 21 }, function (nothing, index) { return index / 20; }) });
-    document.fonts.ready.then(function () { appearObserver.observe(appearSection); });
+    document.fonts.ready.then(function () { buildObserver.observe(appearSection); });
     // someone with a keyboard does not have to wait
     appearSection.addEventListener("focusin", function () {
+        buildObserver.disconnect();
         appearObserver.disconnect();
         if (cover) cover.remove();
     });

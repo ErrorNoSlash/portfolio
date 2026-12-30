@@ -1505,7 +1505,7 @@ dd {
 }
 
 .footer {
-    padding: 6rem var(--gutter) 1rem;
+    padding: 6rem var(--gutter) 1.5rem;
 }
 
 .socials {
@@ -1911,19 +1911,22 @@ dd {
 
 #contact h2 {
     position: relative;
-    z-index: 2;
+    z-index: 6;
 }
 
 /* the title that fills the last screen before it opens */
 .appear {
     position: absolute;
     inset: 0;
-    z-index: 1;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
     pointer-events: none;
 }
 
 .appear > div {
+    flex: 1 1 0;
     position: relative;
     overflow: hidden;
     background: var(--background);
