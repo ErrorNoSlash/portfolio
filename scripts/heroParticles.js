@@ -20,8 +20,41 @@ let particlesApart = isInsidePreview ? 0 : 1, particlesLeave = 0;
 let particleMouse = null, mouseGlideX = 0, mouseGlideY = 0, mouseSpeed = 0;
 let particlesAwake = 0;
 let isParticleSkipped = false;
+let flagBox = null, flagParticles = [], isFlagOnly = false;
 
 const astronaut = new Image();
+
+// the box around the flag and every particle in it
+function measureFlag(gap) {
+    const flag = [...waves.keys()].filter(function (index) { return waves[index] > 0; });
+    const xs = flag.map(function (index) { return homeX[index]; }), ys = flag.map(function (index) { return homeY[index]; });
+    const left = Math.min(...xs) - gap / 2, top = Math.min(...ys) - gap / 2 - 3;
+    flagBox = flag.length ? { left: left, top: top, width: Math.max(...xs) + gap / 2 - left, height: Math.max(...ys) + gap / 2 + 3 - top } : null;
+    flagParticles = flagBox ? [...homeX.keys()].filter(function (index) {
+        return Math.abs(homeX[index] - left - flagBox.width / 2) < flagBox.width / 2 + gap && Math.abs(homeY[index] - top - flagBox.height / 2) < flagBox.height / 2 + gap;
+    }) : [];
+    isFlagOnly = false;
+}
+
+// one frame of the flag, the rest of the picture stays
+function drawFlag(now) {
+    if (!flagBox) return;
+    particleContext.save();
+    particleContext.beginPath();
+    particleContext.rect(flagBox.left, flagBox.top, flagBox.width, flagBox.height);
+    particleContext.clip();
+    particleContext.clearRect(flagBox.left, flagBox.top, flagBox.width, flagBox.height);
+    flagParticles.forEach(function (index) {
+        const size = sizes[index];
+        particleContext.fillRect(homeX[index] - size / 2, homeY[index] + waveOf(index, now) - size / 2, size, size);
+    });
+    particleContext.restore();
+}
+
+// how far the wind moves a particle of the flag
+function waveOf(index, now) {
+    return waves[index] ? Math.sin(now / 260 + waves[index] * 5) * 2.6 * waves[index] : 0;
+}
 
 // makes a particle for every spot of the picture that is light enough
 function buildParticles() {
@@ -81,6 +114,7 @@ function buildParticles() {
     startY = Float32Array.from(found, function () { return Math.random() * height; });
     particleWidth = width;
     particleHeight = height;
+    measureFlag(gap);
 
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
     particleCanvas.width = Math.round(width * ratio);
@@ -101,8 +135,7 @@ function drawParticles(now, frames) {
     let furthest = 0;
     for (let index = 0; index < particleTotal; index++) {
         const seed = seeds[index];
-        let x = homeX[index], y = homeY[index];
-        if (waves[index]) y += Math.sin(now / 260 + waves[index] * 5) * 2.6 * waves[index];
+        let x = homeX[index], y = homeY[index] + waveOf(index, now);
 
         if (particlesApart > 0) {
             const own = clamp((1 - particlesApart) * 1.6 - seed * 0.6);
@@ -149,6 +182,12 @@ const particleLoop = makeLoop(function (now, frames) {
     const isCalm = !isArriving && !particleMouse && !particlesAwake && particlesLeave === 0;
     isParticleSkipped = isCalm && !isParticleSkipped && frames < 1.1;
     if (isParticleSkipped) return;
+    if (isCalm && isFlagOnly) return drawFlag(now);
+    if (isCalm) {
+        awayX.fill(0);
+        awayY.fill(0);
+    }
+    isFlagOnly = isCalm;
     if (particleMouse) {
         mouseGlideX += (particleMouse.x - mouseGlideX) * glideStep(0.3, frames);
         mouseGlideY += (particleMouse.y - mouseGlideY) * glideStep(0.3, frames);

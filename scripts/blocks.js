@@ -85,5 +85,5 @@ function measureBlockEdges() {
 }
 
 measureBlockEdges();
-window.addEventListener("resize", measureBlockEdges);
+onNewWidth(measureBlockEdges);
 window.addEventListener("themechange", measureBlockEdges);

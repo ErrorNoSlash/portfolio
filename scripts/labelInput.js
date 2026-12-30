@@ -20,4 +20,4 @@ labelFields.forEach(function (field) {
 
 measureLabels();
 document.fonts.ready.then(measureLabels);
-window.addEventListener("resize", measureLabels);
+onNewWidth(measureLabels);

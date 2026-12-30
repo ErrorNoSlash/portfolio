@@ -1,4 +1,4 @@
-/*on phones the nav folds into its progress bar when you scroll down, and opens when you scroll up*/
+/*on phones the nav folds into its progress bar while you scroll down*/
 const foldNav = document.querySelector(".nav");
 const foldAfter = 24; // pixels down
 const openAfter = 12; // pixels up

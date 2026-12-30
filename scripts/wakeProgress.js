@@ -4,8 +4,8 @@ const wakeRise = 1.6;
 const wakeFall = 6.5;
 const wakePage = document.documentElement;
 
-let wakeBars = [];
-let wakeEnergy = [];
+const wakeBars = [];
+const wakeEnergy = [];
 let wakeAt = 0;
 let wakeSpeed = 0;
 let wakeTime = performance.now();

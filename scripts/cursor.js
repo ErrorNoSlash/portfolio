@@ -62,3 +62,17 @@ window.addEventListener("pointerup", function () {
 document.addEventListener("mouseout", function (e) {
     if (!e.relatedTarget) document.body.classList.add("cursor-away");
 });
+
+// a popover opens above everything, so the cursor has to go up there too
+function liftCursor() {
+    if (cursor.matches(":popover-open")) cursor.hidePopover();
+    cursor.showPopover();
+}
+
+if (cursor.showPopover && document.querySelector("[popover]")) {
+    cursor.popover = "manual";
+    liftCursor();
+    document.addEventListener("toggle", function (e) {
+        if (e.target !== cursor && e.newState === "open") liftCursor();
+    }, true);
+}

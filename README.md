@@ -19,7 +19,7 @@
 ## ✳︎ Screens
 
 <p align="center">
-  <a href="https://hello.errornoslash.be"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/page-landing-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/page-landing-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/page-landing-dark.svg"><img src="assets/page-landing-light.svg" alt="landing: big title, a typed intro and the ascii donut" width="50%"></picture></a><a href="https://hello.errornoslash.be/#projecten"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/page-projecten-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/page-projecten-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/page-projecten-dark.svg"><img src="assets/page-projecten-light.svg" alt="projecten: the projects as folders, a picture each" width="50%"></picture></a><br><a href="https://hello.errornoslash.be/#over"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/page-over-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/page-over-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/page-over-dark.svg"><img src="assets/page-over-light.svg" alt="over: the pass, the story, skills and now.txt" width="50%"></picture></a><a href="https://hello.errornoslash.be/#contact"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/page-contact-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/page-contact-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/page-contact-dark.svg"><img src="assets/page-contact-light.svg" alt="contact: zeg hallo: the mail window and a status" width="50%"></picture></a>
+  <a href="https://hello.errornoslash.be"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/page-landing-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/page-landing-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/page-landing-dark.svg"><img src="assets/page-landing-light.svg" alt="landing: my name and an astronaut made of blocks" width="50%"></picture></a><a href="https://hello.errornoslash.be/#projecten"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/page-projecten-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/page-projecten-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/page-projecten-dark.svg"><img src="assets/page-projecten-light.svg" alt="projecten: every project as a bar that opens" width="50%"></picture></a><br><a href="https://hello.errornoslash.be/#over"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/page-over-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/page-over-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/page-over-dark.svg"><img src="assets/page-over-light.svg" alt="over: the portrait, the story and skills" width="50%"></picture></a><a href="https://hello.errornoslash.be/#contact"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/page-contact-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/page-contact-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/page-contact-dark.svg"><img src="assets/page-contact-light.svg" alt="contact: zeg hallo: the mail window and a status" width="50%"></picture></a>
 </p>
 
 Plus a page with every project, a page per project, a 404 page and a page for visitors without JavaScript.
@@ -67,17 +67,19 @@ Every project page has the same build: the story on top, a window with the proje
 - **Built from blocks** — the astronaut, the portrait, the edges between the sections and the page transition are all square blocks
 - **One screen per section** — landing, projecten, over, contact with the footer; on phones everything stands under each other, with three projects and a button to the rest
 - **Brutalist** — thick lines, hard shadows, old-school windows, pill buttons in the nav
-- **Dark and light** — dark is the default; each mode has two tones of its own, the sections take turns
+- **Dark and light** — dark is the default; each mode has two tones of its own, the sections take turns; the icon turns from a sun into a moon
+- **Grey pictures** — in colour when you point at them, always in colour on phones
 
 ### Moving around
 
 - **Preloader** — a grid of tiles that fill in one by one with a big percentage over it (once per browser)
-- **Page transition** — small squares climb up and cover the page with the ds logo in the middle, and dissolve upwards on the next one
+- **Page transition** — small squares climb up and cover the page with the ds logo in the middle, and dissolve upwards on the next one, which already loads when you point at a link
 - **Scrolling** — the astronaut drifts apart, titles stretch from narrow to wide, the story lights up word by word, one section eats into the next, and projecten and over slow down for a moment without holding you
 - **Buttons** — a circle opens where the mouse comes in and inverts the button; links that are only text roll in from the edge the mouse came over; in a list of links the fill slides along from one row to the next; arrows turn to the right
 - **Custom cursor** — an inverting dot that opens into a circle over links
 - **Liquid pictures** — the mouse drags through the pixels of the portrait and the SlashyOS screenshot, and they flow back
-- **Nav that follows you** — the prompt types the command of the screen you are on, its pill lights up and a line fills while you scroll
+- **Nav that follows you** — the prompt types the command of the screen you are on, its pill lights up and bars fill while you scroll; on phones it folds into just those bars while you scroll down
+- **Phone menu** — grows out of its button and shrinks back into it
 - **The same on Windows** — scrollbars, high contrast and "animation effects off" do not change the site, and very big screens scale up
 
 ### Small details
@@ -95,7 +97,8 @@ Every project page has the same build: the story on top, a window with the proje
 - **Verified on Mastodon** — the Mastodon links carry `rel="me"`, so the profile shows this site with a check mark
 - **No JavaScript?** Visitors are sent to `noscript.html`, a page in the same style that keeps the links working
 - **404 page** — a missing address gets a giant 404 with the path that was typed and the way back
-- **Link preview** — Open Graph and Twitter tags with a 1200×630 image
+- **Link preview** — Open Graph and Twitter tags with a card of 1200×630, one for the site and one per project
+- **Light on the device** — everything rests off screen, the astronaut only redraws his flag while nothing else moves
 - **Footer year** updates itself
 
 </details>
@@ -142,7 +145,7 @@ Served with GitHub Pages on a subdomain:
 | the astronaut       | the constants at the top of `scripts/heroParticles.js`, the picture is in `scripts/astronautPicture.js`    |
 | the hover speed     | the `450ms` of the circle and the `340ms` of the rows in `styles/style.css`                                       |
 | the profile picture | replace `images/pfp-480.webp` and `images/pfp-1020.webp` (the same picture, 480 and 1020 px wide) |
-| the link preview    | the Open Graph tags in every page, and `images/og-image.png` (a screenshot of the landing)       |
+| the link preview    | the Open Graph tags in every page, and `images/og-image.png` and `images/cards/` (1200×630)       |
 | colours and lines   | the CSS variables at the top of `styles/style.css`                                                |
 
 The main colours (`:root` in `styles/style.css`, the light theme under `:root[data-theme="light"]`):
@@ -186,7 +189,8 @@ The main colours (`:root` in `styles/style.css`, the light theme under `:root[da
 │   ├── project-*.webp       # screenshots of the sites, on the cards and the projects page
 │   ├── favicon.svg          # tab icon (dot-matrix DS)
 │   ├── apple-touch-icon.png
-│   └── og-image.png         # link preview image (1200×630)
+│   ├── og-image.png         # link preview image (1200×630)
+│   └── cards/               # the same for every project
 ├── styles/
 │   ├── normalize.css
 │   └── style.css       # fonts, colours, layout, transitions
@@ -212,6 +216,7 @@ The main colours (`:root` in `styles/style.css`, the light theme under `:root[da
     ├── cursor.js           # custom cursor
     ├── navOnScroll.js      # nav prompt and active pill
     ├── wakeProgress.js     # progress bar in the nav, also to drag
+    ├── navFold.js          # folds the nav on phones while you scroll down
     ├── pixelDistortion.js  # the liquid pictures: portrait and slashyos screenshot
     ├── copies/             # the liquid pictures as text, only for opening from a folder
     ├── sitePreview.js      # live preview on the personal-website page
@@ -223,6 +228,8 @@ The main colours (`:root` in `styles/style.css`, the light theme under `:root[da
     ├── tabTitle.js         # typing and deleting text in the browser tab
     ├── theme.js            # the light / dark toggle and its question
     ├── popup.js            # the menu panel on phones (shared)
+    ├── popupMorph.js       # the panel grows out of its button (shared)
+    ├── themeReveal.js      # the circle of new colours (shared)
     ├── card.js             # the small cards (shared)
     ├── copy.js             # copy buttons (shared)
     ├── mailHint.js         # offers mail.html when a mail link opens nothing
