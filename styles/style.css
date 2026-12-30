@@ -2950,6 +2950,16 @@ main:has(.is-alone) + .footer {
         opacity: 1;
         transform: none;
     }
+
+    /* nothing to point with, so the pictures have their colours, the carousel shows them by itself */
+    .magnet-bar {
+        --grey: 0;
+    }
+
+    .screenshot :is(img, .distort-canvas),
+    .work-picture img {
+        filter: none;
+    }
 }
 
 @media (hover: hover) and (pointer: fine) {
