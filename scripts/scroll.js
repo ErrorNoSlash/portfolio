@@ -10,8 +10,17 @@ function onScrollThrough(element, from, to, update) {
     if (element) scrollEffects.push({ element: element, from: from, to: to, update: update, top: 0, last: -1 });
 }
 
+// the title gets narrower on its way out, the page under it may not jump up when it fits on one line
+function holdTitle() {
+    if (!pageTitle) return;
+    pageTitle.style.minHeight = "";
+    stretch(pageTitle, 125, 62, 0);
+    pageTitle.style.minHeight = pageTitle.offsetHeight + "px";
+}
+
 // where everything stands on the page
 function measureEffects() {
+    holdTitle();
     scrollEffects.forEach(function (effect) {
         const moved = effect.element.style.transform;
         effect.element.style.transform = "";

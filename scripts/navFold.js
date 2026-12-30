@@ -4,6 +4,7 @@ const foldAfter = 24; // pixels down
 const openAfter = 12; // pixels up
 let foldLastY = window.scrollY;
 let foldTurnY = window.scrollY;
+let foldLength = 0;
 
 // a small wave runs through the bars once they lie flat
 function waveBars() {
@@ -25,7 +26,11 @@ function measureFold() {
 
 const foldLoop = makeLoop(function () {
     // phones scroll a bit past the ends
-    const y = clamp(window.scrollY, 0, wakeScrollable());
+    const length = wakeScrollable();
+    const y = clamp(window.scrollY, 0, length);
+    // a page that got shorter at its end is not a scroll up
+    if (length < foldLength && y === length) foldLastY = foldTurnY = y;
+    foldLength = length;
     if ((y - foldLastY) * (foldLastY - foldTurnY) < 0) foldTurnY = foldLastY;
     foldLastY = y;
     if (y < foldNav.offsetHeight || foldTurnY - y > openAfter) setFolded(false);
