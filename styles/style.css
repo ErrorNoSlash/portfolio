@@ -2601,6 +2601,8 @@ main:has(.is-alone) + .footer {
     place-items: center;
     transform: translate(-50%, -50%);
     opacity: var(--button, 0);
+    /* a pressed button has the colour of the background */
+    color: var(--foreground) !important;
     white-space: nowrap;
 
     & svg {
