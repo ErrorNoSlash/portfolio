@@ -374,6 +374,7 @@ mark {
     display: grid;
     place-items: center;
     padding: 0 max(var(--gutter) - 0.25rem, 1rem);
+    border-right: var(--line);
     font-weight: 900;
     font-stretch: 125%;
     font-size: 1.375rem;
@@ -397,6 +398,7 @@ mark {
     align-items: center;
     gap: 0.75rem;
     padding: 0 1rem;
+    border-left: var(--line);
 
     &.is-still {
         visibility: hidden;
@@ -464,6 +466,7 @@ mark {
     align-items: center;
     gap: 0.4rem;
     padding: 0 0.7rem;
+    border-left: var(--line);
     font: 700 0.9375rem/1 var(--font-mono);
 }
 
