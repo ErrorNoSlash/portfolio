@@ -13,7 +13,7 @@ document.querySelectorAll(".nav-logo, .footer-foot a:not(.social)").forEach(func
     });
 });
 
-document.querySelectorAll(".link-row").forEach(function (row) {
+document.querySelectorAll(".link-row, .icon-link").forEach(function (row) {
     ["pointerenter", "pointerleave"].forEach(function (type) {
         row.addEventListener(type, function (e) {
             const box = row.getBoundingClientRect();

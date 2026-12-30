@@ -198,7 +198,7 @@ mark {
         box-shadow 140ms var(--ease-out);
 }
 
-:is(.button, .pill, .tab, .nav-tabs a, .theme-toggle, .icon-link, .mail-client)::after {
+:is(.button, .pill, .tab, .nav-tabs a, .theme-toggle, .mail-client)::after {
     content: "";
     position: absolute;
     inset: -1px;
@@ -225,22 +225,26 @@ mark {
     justify-content: space-between;
     padding: 0.875rem 1rem;
     border-bottom: var(--line);
+}
 
-    &::after {
-        content: "";
-        position: absolute;
-        inset: -1px 0;
-        -webkit-backdrop-filter: invert(1);
-        backdrop-filter: invert(1);
-        pointer-events: none;
-        transform: scaleY(0);
-        transform-origin: var(--edge, top);
-        transition: transform 340ms var(--fill-ease);
-    }
+:is(.link-row, .icon-link)::after {
+    content: "";
+    position: absolute;
+    inset: -1px 0;
+    -webkit-backdrop-filter: invert(1);
+    backdrop-filter: invert(1);
+    pointer-events: none;
+    transform: scaleY(0);
+    transform-origin: var(--edge, top);
+    transition: transform 340ms var(--fill-ease);
+}
+
+.icon-link::after {
+    inset: 0;
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .link-row:hover::after {
+    :is(.link-row, .icon-link):hover::after {
         transform: none;
     }
 }
