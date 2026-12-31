@@ -1,0 +1,309 @@
+/* THE END: the last screen shrinks into a frame, the night comes up around the footer (nightEnd.js) */
+#contact {
+    --shrink: 0;
+    --night: 0;
+    --side: calc(var(--shrink) * var(--gutter));
+    --over: calc(var(--shrink) * clamp(0.75rem, 2svh, 1.5rem));
+    --under: calc(var(--shrink) * 3rem);
+    min-height: var(--screen);
+    padding: 0;
+    background: var(--outside);
+
+    & > .block-edge {
+        z-index: 2;
+    }
+
+    & > .footer-foot {
+        --sign: 2.1rem;
+        --sign-text: 0.875rem;
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 3;
+        align-items: center;
+        height: 3rem;
+        padding: 0 var(--gutter);
+    }
+
+    /* only the lines of the letters */
+    & h2 {
+        color: transparent;
+        -webkit-text-stroke: clamp(1px, 0.13rem, 3px) var(--foreground);
+        font-size: min(13vw, 15.5svh);
+        line-height: 1;
+        white-space: nowrap;
+    }
+
+    & .band-head {
+        display: block;
+        margin: 0;
+        text-align: center;
+
+        & p {
+            max-width: none;
+            margin-top: clamp(0.5rem, 1.6svh, 1.25rem);
+            font-size: clamp(0.875rem, 1.5svh, 1.375rem);
+            font-weight: 400;
+            text-wrap: balance;
+        }
+
+        @media (max-height: 640px) {
+            & p {
+                display: none;
+            }
+        }
+    }
+}
+
+.night-scene.full {
+    position: relative;
+    z-index: 1;
+    min-height: var(--screen);
+    padding: clamp(1.75rem, 3.6svh, 3.5rem) calc(var(--gutter) * 2);
+    background: var(--background);
+    clip-path: inset(var(--over) var(--side) var(--under));
+
+    /* everything stands in front of the night */
+    & > :not(.footer-night) {
+        z-index: 1;
+    }
+
+    & > .footer-night {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: var(--night);
+        image-rendering: pixelated;
+    }
+}
+
+.night-frame {
+    position: absolute;
+    inset: var(--over) var(--side) var(--under);
+    z-index: 1;
+    border: var(--thick);
+    opacity: min(1, var(--shrink) * 8);
+    pointer-events: none;
+}
+
+/* MOON: a door to the galaxy, the thin ring in the middle opens a mail */
+.moon {
+    position: absolute;
+    top: var(--moon-y, 50%);
+    left: var(--moon-x, 50%);
+    display: grid;
+    place-items: center;
+    width: var(--moon-size, 16rem);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    opacity: var(--night);
+
+    & > * {
+        grid-area: 1 / 1;
+        border-radius: 50%;
+    }
+}
+
+.moon-door {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    outline-offset: 0.4rem;
+
+    @media (hover: hover) {
+        &:is(:hover, :focus-visible) {
+            & .moon-orbit {
+                scale: 1.045;
+            }
+
+            & :is(.moon-line, .moon-star, .moon-dot, text) {
+                opacity: 1;
+            }
+
+            & .moon-line {
+                stroke-width: 2px;
+            }
+
+            & .moon-under {
+                stroke-dashoffset: 0;
+            }
+        }
+    }
+
+    &:active .moon-orbit {
+        scale: 0.98;
+    }
+}
+
+/* a small moon goes around the ring, from star to star */
+.moon-orbit {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: currentColor;
+    transition: scale 600ms var(--ease-out);
+
+    & :is(.moon-line, .moon-star, .moon-dot, text) {
+        opacity: 0.75;
+        transition:
+            opacity 300ms ease,
+            fill 250ms ease,
+            stroke 250ms ease;
+    }
+
+    /* the line under the words, it follows the orbit */
+    & .moon-under {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.4px;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        transition: stroke-dashoffset 450ms var(--ease-out);
+    }
+
+    & text {
+        font: 700 10px/1 var(--font-mono);
+        letter-spacing: 0.06em;
+        text-anchor: middle;
+        stroke: var(--background);
+        stroke-width: 4px;
+        paint-order: stroke;
+
+        @media (max-height: 760px) {
+            font-size: 12px;
+        }
+    }
+
+    & .moon-line {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1px;
+        stroke-dasharray: 1 5;
+        stroke-linecap: round;
+    }
+
+    & .moon-dot {
+        transform-origin: 100px 100px;
+        animation: moon-round 16s linear infinite;
+    }
+}
+
+/* a finger can not point first, so there the line is always there */
+@media (hover: none), (max-width: 760px) {
+    .moon-orbit {
+        & text {
+            opacity: 1;
+        }
+
+        & .moon-under {
+            stroke-dashoffset: 0;
+        }
+    }
+}
+
+@keyframes moon-round {
+    0% {
+        rotate: -133deg;
+        opacity: 0;
+    }
+
+    6%,
+    94% {
+        opacity: 1;
+    }
+
+    100% {
+        rotate: 133deg;
+        opacity: 0;
+    }
+}
+
+.moon-ring {
+    display: grid;
+    place-items: center;
+    width: max(4.25rem, 34%);
+    aspect-ratio: 1;
+    border: 1px solid color-mix(in srgb, var(--foreground) 35%, transparent);
+    transition:
+        border-color 300ms ease,
+        scale 450ms var(--ease-out);
+
+    & svg {
+        width: max(1.75rem, 27%);
+        height: max(1.75rem, 27%);
+        fill: currentColor;
+        opacity: 0.7;
+        transition: opacity 300ms ease;
+    }
+
+    @media (hover: hover) {
+        &:is(:hover, :focus-visible) {
+            border-color: var(--foreground);
+            scale: 1.12;
+
+            & svg {
+                opacity: 1;
+            }
+        }
+    }
+
+    &:active {
+        scale: 1.04;
+    }
+}
+
+/* MY CLOCK: stands in the reflection of the moon */
+#contact .my-time {
+    position: absolute;
+    top: var(--water-top, 75%);
+    right: 0;
+    bottom: 3.5rem;
+    left: 0;
+    align-items: center;
+    gap: calc(var(--moon-size, 16rem) * 0.045);
+    text-align: center;
+    opacity: var(--night);
+    pointer-events: none;
+
+    /* only the lines, like the title */
+    & b {
+        pointer-events: auto;
+        font-size: calc(var(--moon-size, 16rem) * 0.175);
+        font-stretch: 125%;
+        letter-spacing: -0.03em;
+        color: transparent;
+        -webkit-text-stroke: clamp(1px, 0.09rem, 2px) var(--foreground);
+    }
+
+    & p {
+        font-size: clamp(0.75rem, calc(var(--moon-size, 16rem) * 0.045), 1.25rem);
+        line-height: 1.35;
+    }
+
+    /* the reflection is too small there for a second line */
+    @media (max-height: 760px) {
+        & #local-ahead {
+            display: none;
+        }
+    }
+}
+
+/* the names of the links stand over the night here */
+#contact .social::after {
+    padding: 0.2rem 0.5rem;
+    background: var(--foreground);
+    color: var(--background);
+}
+
+@media (max-width: 340px) {
+    #contact .footer-sign > span {
+        display: none;
+    }
+}

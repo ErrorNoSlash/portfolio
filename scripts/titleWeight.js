@@ -1,0 +1,106 @@
+/*the letters of a big title get thin one by one, every letter keeps its place*/
+const thinWeight = 400;
+const thinStep = 30;
+const thinTime = 700;
+
+function makeThinTitle(title) {
+    let text = title.textContent;
+    let letters = [], timer = null;
+
+    // where every letter stands, before anything changes
+    function letterWidths() {
+        const range = document.createRange(), em = parseFloat(getComputedStyle(title).fontSize);
+        return [...text].map(function (letter, index) {
+            range.setStart(title.firstChild, index);
+            range.setEnd(title.firstChild, index + 1);
+            return range.getBoundingClientRect().width / em;
+        });
+    }
+
+    // how much wider a thin letter has to be to fill the place of a thick one
+    function thinScale(letter) {
+        const probe = document.createElement("span");
+        probe.className = "letter-probe";
+        probe.textContent = letter;
+        title.append(probe);
+        const thick = probe.getBoundingClientRect().width;
+        probe.style.fontWeight = thinWeight;
+        const thin = probe.getBoundingClientRect().width;
+        probe.remove();
+        return thick / thin;
+    }
+
+    function split() {
+        const widths = letterWidths(), scales = [...text].map(thinScale), pieces = document.createDocumentFragment();
+        let word = null;
+        [...text].forEach(function (letter, index) {
+            if (letter === " ") {
+                word = null;
+                return pieces.append(" ");
+            }
+            if (!word) {
+                word = document.createElement("span");
+                word.className = "title-word";
+                pieces.append(word);
+            }
+            const place = document.createElement("span"), ink = document.createElement("span");
+            place.className = "title-letter";
+            place.style.width = widths[index].toFixed(4) + "em";
+            ink.textContent = letter;
+            ink.style.setProperty("--fit", scales[index].toFixed(4));
+            place.append(ink);
+            word.append(place);
+            letters.push(ink);
+        });
+        title.setAttribute("aria-label", text);
+        title.replaceChildren(pieces);
+    }
+
+    // back to plain text
+    function join() {
+        clearTimeout(timer);
+        if (!letters.length) return;
+        letters = [];
+        title.classList.remove("is-thin");
+        title.removeAttribute("aria-label");
+        title.textContent = text;
+    }
+
+    // in a random order under the mouse, from left to right as a wave
+    function thin(isWave) {
+        if (title.querySelector(".build-cover")) return;
+        clearTimeout(timer);
+        if (!letters.length) split();
+        const order = letters.map(function (letter, index) { return [isWave ? index : Math.random(), index]; }).sort(function (a, b) { return a[0] - b[0]; });
+        order.forEach(function (pair, turn) { letters[pair[1]].style.transitionDelay = turn * (isWave ? thinStep * 1.8 : thinStep) + "ms"; });
+        title.getBoundingClientRect();
+        title.classList.add("is-thin");
+    }
+
+    function thick() {
+        title.classList.remove("is-thin");
+        clearTimeout(timer);
+        timer = setTimeout(join, thinTime + text.length * thinStep * 1.8 + 50);
+    }
+
+    onMouse(title, "pointerenter", function () { thin(false); });
+    onMouse(title, "pointerleave", thick);
+    onNewWidth(join);
+    return {
+        join: join,
+        // other words, for a clock
+        write: function (words) {
+            join();
+            title.textContent = text = words;
+        },
+        wave: function () {
+            thin(true);
+            setTimeout(function () { if (!title.matches(":hover")) thick(); }, thinTime * 0.75);
+        }
+    };
+}
+
+// scrolling changes the width of these titles
+document.querySelectorAll(".page-head h1, .band-head h2:not(#contact h2)").forEach(function (title) {
+    window.addEventListener("scroll", makeThinTitle(title).join, { passive: true });
+});

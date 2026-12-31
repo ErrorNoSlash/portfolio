@@ -108,8 +108,8 @@ wakeTrack.addEventListener("pointercancel", stopWake);
 
 wakeTrack.addEventListener("keydown", function (e) {
     const steps = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 };
-    if (e.key === "Home") window.scrollTo({ top: 0 });
-    else if (e.key === "End") window.scrollTo({ top: wakeScrollable() });
+    if (e.key === "Home") pageScroll.scrollTo(0);
+    else if (e.key === "End") pageScroll.scrollTo(wakeScrollable());
     else if (steps[e.key]) window.scrollBy({ top: steps[e.key] * (window.innerHeight - document.querySelector(".nav").offsetHeight) });
     else return;
     e.preventDefault();

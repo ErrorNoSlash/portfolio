@@ -56,6 +56,8 @@
 
     <!-- scripts -->
     <script src="../../scripts/helpers.js" defer></script>
+    <script src="../../scripts/lenis.min.js" defer></script>
+    <script src="../../scripts/smoothScroll.js" defer></script>
     <script src="../../scripts/pageTransition.js" defer></script>
     <script src="../../scripts/preloader.js" defer></script>
     <script src="../../scripts/getYear.js" defer></script>
@@ -65,10 +67,14 @@
     <script src="../../scripts/wakeProgress.js" defer></script>
     <script src="../../scripts/navFold.js" defer></script>
     <script src="../../scripts/scroll.js" defer></script>
+    <script src="../../scripts/titleWeight.js" defer></script>
+    <script src="../../scripts/pixelScene.js" defer></script>
+    <script src="../../scripts/projectScroll.js" defer></script>
     <script src="../../scripts/radialReveal.js" defer></script>
     <script src="../../scripts/directionHover.js" defer></script>
     <script src="../../scripts/footerLinks.js" defer></script>
     <script src="../../scripts/cursor.js" defer></script>
+    <script src="../../scripts/glProgram.js" defer></script>
     <script src="../../scripts/pixelDistortion.js" defer></script>
     <script src="../../scripts/popup.js" defer></script>
     <script src="../../scripts/popupMorph.js" defer></script>
@@ -131,12 +137,29 @@
         </header>
 
         <main>
-        <section class="screen page-head" data-command="cat docs.md" style="--title-size: 24vw">
+        <section class="screen page-head is-hero" data-command="cat docs.md" style="--title-size: 29.1vw">
             <h1 data-build>Docs</h1>
-            <div class="page-lead">
-                <p>Mijn documentatie: elk project uitgeschreven, in plaats van weggestopt in een README.</p>
-                <div><p>Elk project heeft er een eigen pagina. De README in de repo blijft kort en verwijst ernaar. In de stijl van mijn andere sites.</p><p class="page-stack">zensical, markdown, css</p></div>
+            <div class="page-scene">
+                <div class="page-lead">
+                    <p>Mijn documentatie: elk project uitgeschreven, in plaats van weggestopt in een README.</p>
+                    <p class="page-stack">zensical, markdown, css</p>
+                </div>
+                <!-- a small drawing as pixels, clearer under the mouse (pixelScene.js) -->
+                <figure class="pixel-scene">
+                    <img src="data:image/webp;base64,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" alt="Een open boek" width="360" height="203">
+                </figure>
             </div>
+            <!-- back, and everything of this project -->
+            <nav class="page-go" aria-label="Links van dit project">
+                <a class="button is-back" href="index.html"><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg> terug</a>
+                <a class="button is-filled" href="https://docs.errornoslash.be" target="_blank" rel="noopener">live <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                <a class="button" href="https://github.com/ErrorNoSlash/docs" target="_blank" rel="noopener">code <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            </nav>
+        </section>
+
+        <!-- the story, lights up while you scroll (projectScroll.js) -->
+        <section class="story is-short" aria-label="Het verhaal">
+            <p>Elk project heeft er een eigen pagina. De README in de repo blijft kort en verwijst ernaar. In de stijl van mijn andere sites.</p>
         </section>
 
         <section class="band invert" aria-label="Het project">
@@ -152,11 +175,11 @@
                 <div>
                     <h2 class="features-title">Features</h2>
                     <ul class="features">
-                        <li class="rise">websites, systemen en servers elk in een eigen deel</li>
-                        <li class="rise">zoeken door alles</li>
-                        <li class="rise">licht en donker</li>
-                        <li class="rise">spiekbriefjes voor spelers en admins</li>
-                        <li class="rise">de broncode staat open</li>
+                        <li>websites, systemen en servers elk in een eigen deel</li>
+                        <li>zoeken door alles</li>
+                        <li>licht en donker</li>
+                        <li>spiekbriefjes voor spelers en admins</li>
+                        <li>de broncode staat open</li>
                     </ul>
                 </div>
             </div>
@@ -171,34 +194,33 @@
                 <div class="rise"><dd>2</dd><dt>spiekbriefjes</dt></div>
                 <div class="rise"><dd>1</dd><dt>repo</dt></div>
             </dl>
-            <h2>Van tekst naar pagina</h2>
-            <ol class="steps">
-                <li class="rise"><h3>Markdown</h3><p>Elke pagina is een gewoon tekstbestand in de repo.</p></li>
-                <li class="rise"><h3>Zensical</h3><p>Maakt er een site van, met een menu en een inhoudsopgave.</p></li>
-                <li class="rise"><h3>Actions</h3><p>GitHub bouwt bij elke wijziging opnieuw.</p></li>
-                <li class="rise"><h3>Live</h3><p>De site staat op GitHub Pages.</p></li>
-            </ol>
+            <!-- the number on the left counts along with the steps -->
+            <div class="steps-band">
+                <div class="steps-side"><h2>Van tekst naar pagina</h2></div>
+                <ol class="steps">
+                    <li><h3>Markdown</h3><p>Elke pagina is een gewoon tekstbestand in de repo.</p></li>
+                    <li><h3>Zensical</h3><p>Maakt er een site van, met een menu en een inhoudsopgave.</p></li>
+                    <li><h3>Actions</h3><p>GitHub bouwt bij elke wijziging opnieuw.</p></li>
+                    <li><h3>Live</h3><p>De site staat op GitHub Pages.</p></li>
+                </ol>
+            </div>
             <h2>Onder de motorkap</h2>
             <div class="details">
-                <div class="rise"><h3>Waarom</h3><p>Een README is snel te lang. Hier is plaats voor de keuzes achter een project, niet alleen voor hoe je het start.</p></div>
-                <div class="rise"><h3>Opbouw</h3><p>Een pagina legt uit hoe iets in elkaar zit, hoe ik het gebruik en hoe ik het aanpas. Zo weet ik het later zelf ook nog.</p></div>
-                <div class="rise"><h3>Spiekbriefjes</h3><p>DS Network heeft er twee: één met wat spelers moeten weten, en één voor wie helpt met beheren.</p></div>
+                <div><h3>Waarom</h3><p>Een README is snel te lang. Hier is plaats voor de keuzes achter een project, niet alleen voor hoe je het start.</p></div>
+                <div><h3>Opbouw</h3><p>Een pagina legt uit hoe iets in elkaar zit, hoe ik het gebruik en hoe ik het aanpas. Zo weet ik het later zelf ook nog.</p></div>
+                <div><h3>Spiekbriefjes</h3><p>DS Network heeft er twee: één met wat spelers moeten weten, en één voor wie helpt met beheren.</p></div>
             </div>
         </section>
 
         <nav class="band page-links is-joined" aria-label="Links">
-            <a class="link-row" href="https://docs.errornoslash.be" target="_blank" rel="noopener">
-                <span><b class="link-name">Live</b><small class="link-url">docs.errornoslash.be</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+            <a class="link-row is-next" href="personal-website.html">
+                <span><small class="link-url">volgende</small><b class="link-name">Website</b></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
             </a>
-            <a class="link-row" href="https://github.com/ErrorNoSlash/docs" target="_blank" rel="noopener">
-                <span><b class="link-name">Code</b><small class="link-url">github.com/ErrorNoSlash/docs</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
-            <a class="link-row" href="index.html">
-                <span><b class="link-name">Alle projecten</b><small class="link-url">~/projecten</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
-            <a class="link-row" href="personal-website.html">
-                <span><b class="link-name">Volgende</b><small class="link-url">website/</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
+            <div class="page-go">
+                <a class="button is-back" href="index.html"><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg> terug</a>
+                <a class="button is-filled" href="https://docs.errornoslash.be" target="_blank" rel="noopener">live <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                <a class="button" href="https://github.com/ErrorNoSlash/docs" target="_blank" rel="noopener">code <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            </div>
         </nav>
         </main>
 

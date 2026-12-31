@@ -56,6 +56,8 @@
 
     <!-- scripts -->
     <script src="../../scripts/helpers.js" defer></script>
+    <script src="../../scripts/lenis.min.js" defer></script>
+    <script src="../../scripts/smoothScroll.js" defer></script>
     <script src="../../scripts/pageTransition.js" defer></script>
     <script src="../../scripts/preloader.js" defer></script>
     <script src="../../scripts/getYear.js" defer></script>
@@ -65,10 +67,14 @@
     <script src="../../scripts/wakeProgress.js" defer></script>
     <script src="../../scripts/navFold.js" defer></script>
     <script src="../../scripts/scroll.js" defer></script>
+    <script src="../../scripts/titleWeight.js" defer></script>
+    <script src="../../scripts/pixelScene.js" defer></script>
+    <script src="../../scripts/projectScroll.js" defer></script>
     <script src="../../scripts/radialReveal.js" defer></script>
     <script src="../../scripts/directionHover.js" defer></script>
     <script src="../../scripts/footerLinks.js" defer></script>
     <script src="../../scripts/cursor.js" defer></script>
+    <script src="../../scripts/glProgram.js" defer></script>
     <script src="../../scripts/pixelDistortion.js" defer></script>
     <script src="../../scripts/popup.js" defer></script>
     <script src="../../scripts/popupMorph.js" defer></script>
@@ -131,12 +137,30 @@
         </header>
 
         <main>
-        <section class="screen page-head" data-command="cat ds-network.md" style="--title-size: 13.2vw">
+        <section class="screen page-head is-hero" data-command="cat ds-network.md" style="--title-size: 12.4vw">
             <h1 data-build>DS Network</h1>
-            <div class="page-lead">
-                <p>Een kleine Minecraft-server voor vrienden. Java en Bedrock spelen samen, op hetzelfde adres.</p>
-                <div><p>Een proxy brengt iedereen naar de wereld die hij kiest, een whitelist houdt vreemden buiten. De site, de api en de whitelist-plugin zijn van mezelf, de rest draait in Docker op mijn homelab.</p><p class="page-stack">html, css, js, node, java, docker</p></div>
+            <div class="page-scene">
+                <div class="page-lead">
+                    <p>Een kleine Minecraft-server voor vrienden. Java en Bedrock spelen samen, op hetzelfde adres.</p>
+                    <p class="page-stack">html, css, js, node, java, docker</p>
+                </div>
+                <!-- a small drawing as pixels, clearer under the mouse (pixelScene.js) -->
+                <figure class="pixel-scene">
+                    <img src="data:image/webp;base64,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" alt="Een weide van blokken bij zonsondergang" width="360" height="203">
+                </figure>
             </div>
+            <!-- back, and everything of this project -->
+            <nav class="page-go" aria-label="Links van dit project">
+                <a class="button is-back" href="index.html"><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg> terug</a>
+                <a class="button is-filled" href="https://join.errornoslash.be" target="_blank" rel="noopener">live <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                <a class="button" href="https://github.com/ErrorNoSlash/mc-site" target="_blank" rel="noopener">code <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                <a class="button" href="https://docs.errornoslash.be/ds-network/" target="_blank" rel="noopener">docs <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            </nav>
+        </section>
+
+        <!-- the story, lights up while you scroll (projectScroll.js) -->
+        <section class="story" aria-label="Het verhaal">
+            <p>Een proxy brengt iedereen naar de wereld die hij kiest, een whitelist houdt vreemden buiten. De site, de api en de whitelist-plugin zijn van mezelf, de rest draait in Docker op mijn homelab.</p>
         </section>
 
         <section class="band invert" aria-label="Het project">
@@ -152,11 +176,11 @@
                 <div>
                     <h2 class="features-title">Features</h2>
                     <ul class="features">
-                        <li class="rise">java en bedrock op één adres</li>
-                        <li class="rise">live status van elke wereld op de site</li>
-                        <li class="rise">aanvragen goedkeuren vanaf mijn telefoon</li>
-                        <li class="rise">praten met wie dichtbij staat, op survival</li>
-                        <li class="rise">vier ranks die in elke wereld gelden</li>
+                        <li>java en bedrock op één adres</li>
+                        <li>live status van elke wereld op de site</li>
+                        <li>aanvragen goedkeuren vanaf mijn telefoon</li>
+                        <li>praten met wie dichtbij staat, op survival</li>
+                        <li>vier ranks die in elke wereld gelden</li>
                     </ul>
                 </div>
             </div>
@@ -171,38 +195,35 @@
                 <div class="rise"><dd>4</dd><dt>ranks</dt></div>
                 <div class="rise"><dd>0</dd><dt>dependencies in de api</dt></div>
             </dl>
-            <h2>Zo kom je erop</h2>
-            <ol class="steps">
-                <li class="rise"><h3>Aanvragen</h3><p>Je vult op de site je editie, je naam en wie je bent in.</p></li>
-                <li class="rise"><h3>Controle</h3><p>De api kijkt of de naam klopt. Een Java-naam gaat langs Mojang.</p></li>
-                <li class="rise"><h3>Melding</h3><p>Ik krijg een bericht op mijn telefoon, met een knop voor ja en een voor nee.</p></li>
-                <li class="rise"><h3>Spelen</h3><p>De plugin ziet de nieuwe whitelist binnen enkele seconden. Bij je volgende poging ben je binnen.</p></li>
-            </ol>
+            <!-- the number on the left counts along with the steps -->
+            <div class="steps-band">
+                <div class="steps-side"><h2>Zo kom je erop</h2></div>
+                <ol class="steps">
+                    <li><h3>Aanvragen</h3><p>Je vult op de site je editie, je naam en wie je bent in.</p></li>
+                    <li><h3>Controle</h3><p>De api kijkt of de naam klopt. Een Java-naam gaat langs Mojang.</p></li>
+                    <li><h3>Melding</h3><p>Ik krijg een bericht op mijn telefoon, met een knop voor ja en een voor nee.</p></li>
+                    <li><h3>Spelen</h3><p>De plugin ziet de nieuwe whitelist binnen enkele seconden. Bij je volgende poging ben je binnen.</p></li>
+                </ol>
+            </div>
             <h2>Onder de motorkap</h2>
             <div class="details">
-                <div class="rise"><h3>Proxy</h3><p>Velocity is de voordeur. Geyser en Floodgate laten Bedrock-spelers binnen zonder Java-account, en ViaVersion doet hetzelfde voor nieuwere versies van het spel.</p></div>
-                <div class="rise"><h3>Plugin</h3><p>De whitelist zit in de proxy, dus één lijst geldt voor het hele netwerk. Wie eraf gaat, wordt meteen losgekoppeld.</p></div>
-                <div class="rise"><h3>Veiligheid</h3><p>De api kan in haar container niets wegschrijven buiten wat nodig is. De knoppen in de melding werken één keer, en een verborgen veld vangt bots.</p></div>
-                <div class="rise"><h3>Beheer</h3><p>Kleine scripts starten de servers, maken back-ups en zetten een oude wereld in het archief. Op de site staat dan ook dat ze gearchiveerd is.</p></div>
+                <div><h3>Proxy</h3><p>Velocity is de voordeur. Geyser en Floodgate laten Bedrock-spelers binnen zonder Java-account, en ViaVersion doet hetzelfde voor nieuwere versies van het spel.</p></div>
+                <div><h3>Plugin</h3><p>De whitelist zit in de proxy, dus één lijst geldt voor het hele netwerk. Wie eraf gaat, wordt meteen losgekoppeld.</p></div>
+                <div><h3>Veiligheid</h3><p>De api kan in haar container niets wegschrijven buiten wat nodig is. De knoppen in de melding werken één keer, en een verborgen veld vangt bots.</p></div>
+                <div><h3>Beheer</h3><p>Kleine scripts starten de servers, maken back-ups en zetten een oude wereld in het archief. Op de site staat dan ook dat ze gearchiveerd is.</p></div>
             </div>
         </section>
 
         <nav class="band page-links is-joined" aria-label="Links">
-            <a class="link-row" href="https://join.errornoslash.be" target="_blank" rel="noopener">
-                <span><b class="link-name">Live</b><small class="link-url">join.errornoslash.be</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+            <a class="link-row is-next" href="homelab.html">
+                <span><small class="link-url">volgende</small><b class="link-name">Homelab</b></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
             </a>
-            <a class="link-row" href="https://github.com/ErrorNoSlash/mc-site" target="_blank" rel="noopener">
-                <span><b class="link-name">Code</b><small class="link-url">github.com/ErrorNoSlash/mc-site</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
-            <a class="link-row" href="https://docs.errornoslash.be/ds-network/" target="_blank" rel="noopener">
-                <span><b class="link-name">Docs</b><small class="link-url">docs.errornoslash.be/ds-network</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
-            <a class="link-row" href="index.html">
-                <span><b class="link-name">Alle projecten</b><small class="link-url">~/projecten</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
-            <a class="link-row" href="homelab.html">
-                <span><b class="link-name">Volgende</b><small class="link-url">homelab/</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
+            <div class="page-go">
+                <a class="button is-back" href="index.html"><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg> terug</a>
+                <a class="button is-filled" href="https://join.errornoslash.be" target="_blank" rel="noopener">live <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                <a class="button" href="https://github.com/ErrorNoSlash/mc-site" target="_blank" rel="noopener">code <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                <a class="button" href="https://docs.errornoslash.be/ds-network/" target="_blank" rel="noopener">docs <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            </div>
         </nav>
         </main>
 

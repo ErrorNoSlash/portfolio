@@ -1,4 +1,4 @@
-/*the name from edge to edge, letters get wider near the mouse*/
+/*the name from edge to edge, letters get wider under the mouse and move a tiny bit without it*/
 const nameArt = document.querySelector("#name-art");
 const nameWords = ["DIAS", "STAS"];
 const nameWidths = [62, 94, 125];
@@ -88,7 +88,7 @@ function drawName() {
     }
 }
 
-// a slow wave without a mouse, at half the frames but never under 30 a second
+// a small slow wave without a mouse, at half the frames but never under 30 a second
 const nameLoop = makeLoop(function (now, frames) {
     if (document.documentElement.classList.contains("theme-switching")) return;
     isNameResting = nameMouseX === null && !isNameResting && frames < 1.1;
@@ -102,7 +102,8 @@ const nameLoop = makeLoop(function (now, frames) {
         const rest = (letter.place + 0.5) / count * nameWidth;
         const point = letter.row === activeRow ? x : nameWidth - x;
         const distance = (point - rest) / (nameWidth / count);
-        const step = (Math.exp(-distance * distance) - letter.size) * glide;
+        const near = Math.exp(-distance * distance);
+        const step = ((nameMouseX === null ? 0.32 + near * 0.14 : near) - letter.size) * glide;
         letter.size += step;
         biggestStep = Math.max(biggestStep, Math.abs(step));
     });
@@ -121,10 +122,10 @@ document.fonts.load("900 200px Archivo").then(function () {
     });
 });
 
-const heroSection = document.querySelector("#home");
-onMouse(heroSection, "pointermove", function (e) {
+const nameTitle = nameArt.parentElement;
+onMouse(nameTitle, "pointermove", function (e) {
     const box = nameArt.getBoundingClientRect();
     nameMouseX = e.clientX - box.left;
     nameMouseY = e.clientY - box.top;
 });
-heroSection.addEventListener("pointerleave", function () { nameMouseX = null; });
+nameTitle.addEventListener("pointerleave", function () { nameMouseX = null; });

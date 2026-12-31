@@ -86,10 +86,12 @@ Every project page has the same build: the story on top, a window with the proje
 
 | where     | detail                                                                              |
 | --------- | ----------------------------------------------------------------------------------- |
-| landing   | an astronaut of thousands of particles that make room for the mouse, a click throws them apart; the letters of the name get wider near the mouse |
+| landing   | an astronaut of thousands of particles that make room for the mouse, a click throws them apart; the letters of the name get wider under the mouse; two words melt into the next one |
 | projecten | every project as a bar that grows near the mouse, a click opens it, the cursor turns into an arrow and a second click goes to its page |
 | over      | the story lights up word by word, the portrait is built from blocks and is liquid under the mouse |
+| a project | the story lights up word by word in big letters, a giant number counts along with the steps |
 | projects  | pointing at a project shows its picture in a window that follows the mouse        |
+| the end   | the contact screen is grey first, then shrinks into a frame by itself while an eclipse over the sea comes up; the black sun is a door to a galaxy with the mail form |
 | contact   | led rows of "Zeg hallo" scroll by and wipe away; the mail window builds the `$ mail -s "…"` command as you type |
 
 ### Extras
@@ -139,7 +141,7 @@ Served with GitHub Pages on a subdomain:
 | to change           | edit                                                                                              |
 | ------------------- | ------------------------------------------------------------------------------------------------- |
 | a project           | its `<a class="work-row">` in the `#projecten` screen, its page in `pages/projects/`, and its row in `pages/projects/index.html` |
-| the landing intro   | the `.hero-foot` block in the `#home` screen         |
+| the landing intro   | the `.hero-foot` block in the `#home` screen, the words that change are in `data-words` |
 | the story / skills  | the `.about` block in the `#over` screen                                                          |
 | the tab title       | the `tabCommands` list at the top of `scripts/tabTitle.js`                                        |
 | the astronaut       | the constants at the top of `scripts/heroParticles.js`, the picture is in `scripts/astronautPicture.js`    |
@@ -193,15 +195,26 @@ The main colours (`:root` in `styles/style.css`, the light theme under `:root[da
 │   └── cards/               # the same for every project
 ├── styles/
 │   ├── normalize.css
-│   └── style.css       # fonts, colours, layout, transitions
+│   ├── style.css       # fonts, colours, layout, transitions
+│   ├── contact.css     # the last screen: the sea, the moon and the clock
+│   └── galaxy.css      # star pictures, star buttons and the galaxy
 └── scripts/
     ├── helpers.js          # small tools the other scripts share: frame loop, easing, on screen or not
+    ├── lenis.min.js        # smooth scrolling, by Lenis (MIT, shared)
+    ├── smoothScroll.js     # its settings (shared)
     ├── footerLinks.js      # the socials that slide out of "links" in the footer
     ├── firstPaint.js       # runs first: https, preloader or transition, saved theme
     ├── pageTransition.js   # the squares that cover the page between two pages
     ├── preloader.js        # the tiles and the loading count
     ├── blocks.js           # things that appear block by block, the edges between the sections
     ├── heroName.js         # the name that fills the landing and reacts to the mouse
+    ├── morphText.js        # the words on the landing that melt into the next one
+    ├── pixelScene.js       # the drawing in pixels on top of a project page
+    ├── projectScroll.js    # a project page while you scroll: the words that light up, the number of the steps
+    ├── titleWeight.js      # the letters of a big title that get thin under the mouse
+    ├── pixelNight.js       # the eclipse over the sea at the end of the main page
+    ├── nightEnd.js         # the contact screen that shrinks into a frame by itself
+    ├── magnetButton.js     # the main buttons lean to the mouse
     ├── astronautPicture.js # the picture for the astronaut, as text
     ├── heroParticles.js    # the astronaut in particles
     ├── scroll.js           # everything that reacts to scrolling
@@ -222,9 +235,14 @@ The main colours (`:root` in `styles/style.css`, the light theme under `:root[da
     ├── sitePreview.js      # live preview on the personal-website page
     ├── projectFilter.js    # the web / systeem / server buttons on the projects page
     ├── labelInput.js       # labels that lift into the line of the input fields
-    ├── statusPicker.js     # the dot on the portrait: what you want to talk about
+    ├── flyThrough.js       # flies through a round door into a layer behind it, and back
+    ├── galaxy.js           # the galaxy of loose stars, only the drawing
+    ├── galaxyDoor.js       # the black sun opens the galaxy with the mail form
+    ├── glProgram.js        # builds a webgl program from two shaders
+    ├── constellation.js    # the star pictures in the galaxy: twins, crab, great bear and goat
+    ├── statusPicker.js     # the dot on the portrait: saves my contact, opens the mail app or copies the mail
     ├── mailComposer.js     # mail window on the contact screen
-    ├── localTime.js        # my local time in the details
+    ├── localTime.js        # my local time, the hours of the day as squares
     ├── tabTitle.js         # typing and deleting text in the browser tab
     ├── theme.js            # the light / dark toggle and its question
     ├── popup.js            # the menu panel on phones (shared)
@@ -245,7 +263,7 @@ The main colours (`:root` in `styles/style.css`, the light theme under `:root[da
 
 <br>
 
-Icons are from [Phosphor Icons](https://phosphoricons.com); the social icons on the home page are drawn once at the top of `index.html` and reused with `<use>`. Fonts: [Archivo](https://github.com/Omnibus-Type/Archivo) and [Sometype Mono](https://github.com/googlefonts/sometype-mono), both SIL Open Font License 1.1 (licences in `fonts/`). The particles, the radial reveal, the direction hover, the appearing text, the magnetic carousel, the image reveal, the input fields, the progress bar, the tiles of the preloader, the pixel reveal between the pages, the status dot picker, the arrow reveal button, the pixel distortion (originally DistortedPixels by akella, MIT), the glitch carousel, the led ticker and the signature are plain JavaScript versions of components by Originkit. The letters of the signature are from Mrs Saint Delafield (Sudtipos, SIL OFL 1.1), the original is based on Signature from Componentry by Harsh Jadhav (MIT).
+Icons are from [Phosphor Icons](https://phosphoricons.com); the social icons on the home page are drawn once at the top of `index.html` and reused with `<use>`. Fonts: [Archivo](https://github.com/Omnibus-Type/Archivo) and [Sometype Mono](https://github.com/googlefonts/sometype-mono), both SIL Open Font License 1.1 (licences in `fonts/`). The particles, the radial reveal, the direction hover, the appearing text, the magnetic carousel, the image reveal, the input fields, the progress bar, the tiles of the preloader, the pixel reveal between the pages, the status dot picker, the arrow reveal button, the pixel distortion (originally DistortedPixels by akella, MIT), the glitch carousel, the led ticker, the signature, the melting words, the thin letters and the words that light up, the pixel night, the galaxy and the magnetic buttons are plain JavaScript versions of components by Originkit. The letters of the signature are from Mrs Saint Delafield (Sudtipos, SIL OFL 1.1), the original is based on Signature from Componentry by Harsh Jadhav (MIT).
 
 </details>
 

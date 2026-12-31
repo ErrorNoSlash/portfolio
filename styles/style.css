@@ -24,6 +24,7 @@
 /* COLORS: dark by default, .invert is the second tone for every other section */
 :root {
     --background: #040507;
+    --outside: #040507;
     --foreground: #ececec;
     --surface: #1c1c1c;
     --line-color: #8a8a8a;
@@ -49,6 +50,7 @@
 /* the light theme, only when picked with the toggle */
 :root[data-theme="light"] {
     --background: #fafafa;
+    --outside: #fafafa;
     --foreground: #0c0d0f;
     --surface: #ffffff;
     --line-color: #6f6f6f;
@@ -627,6 +629,19 @@ mark {
     gap: 1.5rem;
 }
 
+/* the name is the top of an arch, these are its two sides */
+.hero-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(1.25rem, 3.4svh, 2.5rem);
+
+    & + & {
+        align-items: flex-end;
+        text-align: right;
+    }
+}
+
 .hero-intro {
     max-width: min(30vw, 42rem);
     font-size: clamp(1.625rem, min(2.75vw, 4.8svh), 3.75rem);
@@ -635,18 +650,53 @@ mark {
     letter-spacing: -0.03em;
 }
 
+/* the buttons of the 404 page and noscript.html */
 .hero-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
 }
 
-.hero-foot {
-    .hero-actions {
-        padding: 0 6px 6px 0;
-    }
+/* the word that changes, on its own line (morphText.js) */
+[data-words] {
+    display: table;
+    margin-top: 0.12em;
+    white-space: nowrap;
 
+    .hero-side + .hero-side & {
+        margin-left: auto;
+    }
+}
+
+.morph-stage {
+    position: relative;
+    display: inline-block;
+    vertical-align: bottom;
+
+    &.is-melting {
+        filter: url("#morph-melt");
+    }
+}
+
+.morph-word {
+    display: inline-block;
+
+    &.is-old {
+        position: absolute;
+        inset: 0 auto auto 0;
+    }
+}
+
+.morph-filter {
+    position: absolute;
+    width: 0;
+    height: 0;
+}
+
+.hero-foot {
     .button {
+        min-width: 12.5em;
+        margin: 0 6px 6px 0;
         min-height: clamp(3.25rem, 6.6svh, 4.25rem);
         padding: 0.75rem clamp(1.4rem, 2vw, 2.25rem);
         font-size: clamp(1.0625rem, 1.3vw, 1.375rem);
@@ -1016,12 +1066,20 @@ mark {
     }
 }
 
-.screenshot .distort-canvas {
+/* the pictures of a project get their colours under the mouse, and always have them on a touchscreen */
+.screenshot :is(img, .distort-canvas) {
     filter: grayscale(1);
+    transition: filter 420ms var(--ease-out);
 }
 
-.is-colored.is-colored :is(img, .distort-canvas) {
-    filter: none;
+.project-window:hover .screenshot :is(img, .distort-canvas) {
+    filter: grayscale(0);
+}
+
+@media (hover: none) {
+    .screenshot :is(img, .distort-canvas) {
+        filter: none;
+    }
 }
 
 .about-photo figcaption {
@@ -1132,22 +1190,6 @@ dd {
     align-items: start;
 }
 
-.field {
-    display: grid;
-    grid-template-columns: 7rem 1fr;
-    align-items: baseline;
-    border-bottom: var(--line);
-    padding: 0 1rem;
-
-    & > span {
-        font: 400 0.9375rem/3.25rem var(--font-mono);
-    }
-
-    & b {
-        font-weight: 700;
-    }
-}
-
 /* the label lifts into the top line when you type */
 .label-field {
     --field-height: 3.25rem;
@@ -1208,22 +1250,6 @@ dd {
     }
 }
 
-.label-gap {
-    position: absolute;
-    top: -1px;
-    left: calc(var(--label-left) - 4px);
-    width: calc(var(--label-width, 0px) * var(--label-scale) + 12px);
-    height: 4px;
-    background: var(--surface);
-    transform: scaleX(0);
-    transition: transform 260ms cubic-bezier(0.3, 0.7, 0.3, 1) 40ms;
-}
-
-.label-field :is(input, textarea):is(:focus, :not(:placeholder-shown)) ~ .label-gap {
-    transform: scaleX(1);
-    transition-delay: 0s;
-}
-
 .label-field :is(input, textarea):is(:focus, :not(:placeholder-shown)) ~ label {
     color: var(--foreground);
     transform: translateY(calc(var(--field-height) / -2 + 1px)) scale(var(--label-scale));
@@ -1239,23 +1265,7 @@ dd {
     }
 }
 
-.mail-foot {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 1.1rem 1.25rem 1.35rem 1rem;
-
-    & code {
-        flex: 1 1 16rem;
-        min-width: 0;
-        overflow-wrap: anywhere;
-        font: 400 0.9375rem/1.5 var(--font-mono);
-    }
-}
-
-/* one box in cells: my address, the details and the signature */
+/* one box in cells: my time, the details and the signature */
 .direct {
     container-type: inline-size;
     isolation: isolate;
@@ -1325,238 +1335,33 @@ dd {
     }
 }
 
-.direct .status {
+/* MY TIME: the clock and one quiet line beside it */
+.my-time {
     display: flex;
-    flex: 1.4 1 auto;
-    flex-direction: column;
-    padding: 0;
-    border-top: 0;
-}
-
-.status h3 {
-    font: 800 clamp(1.0625rem, min(3.6cqi, 2.6svh), 1.875rem)/1.2 var(--font-text);
-    letter-spacing: -0.015em;
-}
-
-.status-head {
-    display: flex;
-    align-items: center;
-    gap: 1.1em;
-    padding: clamp(0.35rem, 1.2svh, 1.25rem) clamp(1rem, 1.7vw, 2rem);
-
-    & h3 {
-        transition:
-        opacity 200ms ease,
-            transform 300ms var(--ease-out);
-    }
-}
-
-.status-picker.is-open + h3 {
-    opacity: 0;
-    transform: translateX(1rem);
-}
-
-/* the dot on the portrait that opens into three subjects */
-.status-picker {
-    --face: clamp(2.5rem, 5.4svh, 4.75rem);
-    --dot: calc(var(--face) * 0.46);
-    --button: calc(var(--face) * 0.86);
-    --pad: calc(var(--face) * 0.09);
-    --step: calc(var(--button) + var(--pad));
-    position: relative;
-    z-index: 3;
-    flex: none;
-    width: var(--face);
-    height: var(--face);
-    cursor: pointer;
-
-    & img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        border: 1px solid var(--foreground);
-        border-radius: 50%;
-        object-fit: cover;
-        transition: transform 440ms var(--ease-out);
-    }
-
-    &.is-open img {
-        transform: scale(1.08);
-    }
-}
-
-.status-pill {
-    position: absolute;
-    left: calc(var(--face) * 0.66);
-    bottom: calc(var(--face) * -0.1);
-    width: var(--dot);
-    height: var(--dot);
-    border-radius: var(--face);
-    background: var(--background);
-    box-shadow: 0 0 0 1px transparent;
-    transition:
-        bottom 360ms var(--ease-out),
-        width 360ms var(--ease-out),
-        height 360ms var(--ease-out),
-        box-shadow 360ms var(--ease-out);
-}
-
-.is-open .status-pill {
-    bottom: calc((var(--face) - var(--button)) / 2 - var(--pad));
-    width: calc(var(--step) * 3 + var(--pad));
-    height: calc(var(--button) + var(--pad) * 2);
-    box-shadow: 0 0 0 1px var(--foreground);
-    transition-duration: 440ms;
-}
-
-.status-pill button {
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    display: grid;
-    place-items: center;
-    width: calc(100% - 4px);
-    height: calc(100% - 4px);
-    padding: 0;
-    border: 1px solid transparent;
-    border-radius: 50%;
-    overflow: hidden;
-    background: none;
-    color: var(--foreground);
-    opacity: 0;
-    visibility: hidden;
-    filter: blur(4px);
-    transition:
-        top 360ms var(--ease-out),
-        left 360ms var(--ease-out),
-        width 360ms var(--ease-out),
-        height 360ms var(--ease-out),
-        opacity 360ms var(--ease-out),
-        visibility 360ms,
-        filter 360ms var(--ease-out),
-        border-color 360ms var(--ease-out),
-        background-color 160ms ease,
-        color 160ms ease;
-
-    &[aria-checked="true"] {
-        z-index: 1;
-        border-color: var(--foreground);
-        background: var(--foreground);
-        color: var(--background);
-        opacity: 1;
-        visibility: visible;
-        filter: none;
-    }
-}
-
-.is-open .status-pill button {
-    top: var(--pad);
-    left: calc(var(--pad) + var(--step) * var(--i));
-    width: var(--button);
-    height: var(--button);
-    opacity: 1;
-    visibility: visible;
-    filter: none;
-    transition-duration: 440ms, 440ms, 440ms, 440ms, 440ms, 440ms, 440ms, 440ms, 160ms, 160ms;
-    transition-delay: calc(var(--i) * 40ms), calc(var(--i) * 40ms), calc(var(--i) * 40ms), calc(var(--i) * 40ms), calc(var(--i) * 40ms), calc(var(--i) * 40ms), calc(var(--i) * 40ms), calc(var(--i) * 40ms), 0s, 0s;
-
-    &:is(:hover, :focus-visible):not([aria-checked="true"]) {
-        border-color: var(--foreground);
-    }
-}
-
-.status-pill {
-    & button:focus-visible {
-        outline-offset: 1px;
-    }
-
-    & svg {
-        width: 62%;
-        height: 62%;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 2.4;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-    }
-
-    & button::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(115deg, transparent 32%, var(--background) 50%, transparent 68%);
-        transform: translateX(-110%);
-    }
-}
-
-.is-picked .status-pill button[aria-checked="true"]::after {
-    animation: status-shine 420ms 260ms ease both;
-}
-
-@keyframes status-shine {
-    to {
-        transform: translateX(110%);
-    }
-}
-
-.status-tip {
-    position: absolute;
-    bottom: calc(100% + 0.7rem);
-    left: calc(var(--face) * 0.66 + var(--pad) + var(--button) / 2 + var(--step) * var(--tip, 0));
-    padding: 0.45rem 0.8rem;
-    border-radius: 2rem;
-    background: var(--foreground);
-    color: var(--background);
-    box-shadow: 0 0 0 2px var(--background);
-    font: 700 0.9375rem/1.2 var(--font-mono);
-    white-space: nowrap;
-    pointer-events: none;
-    opacity: 0;
-    transform: translate(-50%, 0.4rem);
-    transition:
-        opacity 200ms ease,
-        transform 280ms var(--ease-out),
-        left 280ms var(--ease-out);
-}
-
-.has-tip.is-open .status-tip {
-    opacity: 1;
-    transform: translate(-50%, 0);
-}
-
-.status dl {
-    display: grid;
     flex: 1;
-    grid-template-columns: 1fr 1fr;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(0.5rem, 2svh, 1.5rem);
 
-    & > div {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 0.1rem;
-        padding: clamp(0.3rem, 1.1svh, 1.25rem) clamp(1rem, 1.7vw, 2rem);
-    }
-}
-
-.status {
-    & dd {
-        font-size: clamp(1.0625rem, min(3.7cqi, 2.5svh), 1.875rem);
-        line-height: 1.2;
-        letter-spacing: -0.015em;
+    & b {
+        font: 900 clamp(3.5rem, min(33cqi, 14svh), 16rem)/0.8 var(--font-text);
+        font-stretch: 90%;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.05em;
     }
 
-    & dt {
-        line-height: 1.4;
+    & p {
+        font: 400 0.9375rem/1.5 var(--font-mono);
+    }
+
+    & p span {
+        display: block;
     }
 }
 
 /* FOOTER */
-.contact-end {
-    padding-top: clamp(1.1rem, 2.4svh, 2.25rem);
-}
-
 .footer {
-    padding: 6rem var(--gutter) 1.5rem;
+    padding: 5rem var(--gutter) 1.5rem;
     --sign: 3.25rem;
     --sign-text: 0.875rem;
 }
@@ -1698,7 +1503,7 @@ dd {
     }
 }
 
-.contact-end .footer-foot > span:nth-child(2) {
+#contact .footer-foot > span:nth-child(2) {
     text-align: center;
 }
 
@@ -1879,69 +1684,31 @@ dd {
     }
 }
 
-#contact.full {
-    /* the same space above and below the last line, like on the contact site */
-    --foot-gap: clamp(0.3rem, 1.2svh, 0.75rem);
-    padding-bottom: var(--foot-gap);
-}
-
-#contact .footer-foot {
-    align-items: baseline;
-    padding-top: var(--foot-gap);
-}
-
+/* on big screens only the icons, with a line under the one you point at */
 @media (min-width: 961px) {
-    #contact.full {
-        display: grid;
-        grid-template: auto minmax(0, 1fr) auto / minmax(0, 7fr) minmax(0, 5fr);
-        column-gap: clamp(2.5rem, 5vw, 5.5rem);
+    .footer-links-icons {
+        border: 0;
     }
 
-    #contact .contact {
-        display: contents;
-    }
+    .footer-links-icons .social {
+        &:is(:hover, :focus-visible) {
+            background: none;
+            color: inherit;
+        }
 
-    #contact .direct {
-        grid-area: 1 / 2 / 3 / 3;
-    }
+        &::before {
+            content: "";
+            position: absolute;
+            inset: auto 0.6rem 0.3rem;
+            width: auto;
+            height: 2px;
+            background: currentColor;
+            scale: 0 1;
+            transition: scale 300ms var(--ease-out);
+        }
 
-    #contact .contact-end {
-        grid-column: 1 / -1;
-    }
-}
-
-#contact .band-head {
-    margin-bottom: clamp(0.5rem, 1.6svh, 1.5rem);
-}
-
-#contact h2 {
-    font-size: min(15.2vw, 19.5svh);
-    line-height: 1;
-    white-space: nowrap;
-}
-
-@media (min-width: 961px) {
-    #contact h2 {
-        font-size: min(9.2vw, 19svh);
-    }
-}
-
-#contact .contact {
-    flex: 1;
-    align-items: stretch;
-}
-
-.mail {
-    display: flex;
-    flex-direction: column;
-
-    .is-message {
-        display: flex;
-        flex: 1;
-
-        & textarea {
-            height: auto;
-            min-height: 5rem;
+        &:is(:hover, :focus-visible)::before {
+            scale: 1 1;
         }
     }
 }
@@ -2029,6 +1796,34 @@ dd {
     &.has-glitch {
         padding-top: clamp(1.5rem, 3vw, 3rem);
     }
+}
+
+/* the letters of a title that get thin, each in its own place (titleWeight.js) */
+.title-word {
+    white-space: nowrap;
+}
+
+.title-letter {
+    display: inline-block;
+    white-space: pre;
+
+    & span {
+        display: inline-block;
+        transform-origin: 0 50%;
+        transition:
+            font-weight 700ms var(--spring, cubic-bezier(0.3, 1.35, 0.5, 1)),
+            transform 700ms var(--spring, cubic-bezier(0.3, 1.35, 0.5, 1));
+    }
+
+    .is-thin & span {
+        font-weight: 400;
+        transform: scaleX(var(--fit));
+    }
+}
+
+.letter-probe {
+    position: absolute;
+    visibility: hidden;
 }
 
 .has-glitch h1 {
@@ -2174,104 +1969,264 @@ main:has(.is-alone) + .footer {
     }
 }
 
-/* the numbers, the steps and the details */
-.project-more h2 {
-    margin-top: clamp(3.5rem, 7vw, 7.5rem);
-    font-size: clamp(2rem, 4.6vw, 5.5rem);
-    line-height: 1.02;
+/* the first screen of a project: the title, what it is next to a drawing, and all its links */
+.page-head.is-hero {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+    gap: clamp(1.25rem, 3.2svh, 2.75rem);
+    min-height: var(--screen);
+    padding-block: clamp(4.25rem, 7.5svh, 5.75rem) clamp(1.5rem, 4svh, 3rem);
+
+    & h1 {
+        font-size: clamp(2rem, min(var(--title-size, 15vw) * var(--title-room, 1), 33svh), 34rem);
+        line-height: 0.92;
+        padding-bottom: var(--title-drop, 0);
+        white-space: nowrap;
+    }
 }
 
+.page-scene {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(1.5rem, 3vw, 4rem);
+    min-height: clamp(11rem, 26svh, 20rem);
+
+    .page-lead {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1rem;
+        margin: 0;
+
+        & > p:first-child {
+            font-size: clamp(1.375rem, min(2.6vw, 3.6svh), 4rem);
+            line-height: 1.12;
+        }
+    }
+
+    .page-stack {
+        margin: 0;
+        padding-top: 0.9rem;
+        border-top: var(--line);
+        font: 400 clamp(0.9375rem, 1.1vw, 1.25rem)/1.5 var(--font-mono);
+        letter-spacing: 0;
+    }
+}
+
+/* the drawing (pixelScene.js), without javascript the picture itself */
+.pixel-scene {
+    position: relative;
+    overflow: hidden;
+    border: var(--thick);
+    background: var(--background);
+    color: var(--foreground);
+
+    & :is(img, canvas) {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        image-rendering: pixelated;
+    }
+}
+
+/* back and the links of a project, one row as wide as the page, on top and at the end */
+.page-go {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(0.875rem, 1.4vw, 1.75rem);
+    margin-right: 6px;
+
+    & .button {
+        flex: 1 1 0;
+        min-width: 7.5em;
+        min-height: clamp(3.75rem, 9svh, 7rem);
+        padding: 0.75rem 1em;
+        box-shadow: 6px 6px 0 var(--foreground);
+        font-size: clamp(1.25rem, 1.9vw, 2.125rem);
+
+        &.is-filled {
+            box-shadow: 6px 6px 0 var(--line-color);
+        }
+    }
+
+    .button .arrow {
+        width: 0.75em;
+        height: 0.75em;
+    }
+
+    .is-back .arrow {
+        rotate: -135deg;
+    }
+}
+
+.page-links .page-go {
+    margin-top: clamp(1.75rem, 3vw, 3.5rem);
+}
+
+/* the story of a project in big letters, it stays while its words light up (projectScroll.js) */
+.story {
+    position: relative;
+    height: 190svh;
+    padding: 0 var(--gutter);
+    background: var(--background);
+
+    & p {
+        position: sticky;
+        top: 0;
+        display: flow-root;
+        align-content: center;
+        min-height: 100svh;
+        padding-top: 4rem;
+        max-width: 24em;
+        font-size: clamp(1.625rem, min(4.7vw, 8svh), 7rem);
+        font-weight: 800;
+        line-height: 1.12;
+        letter-spacing: -0.035em;
+        text-wrap: pretty;
+    }
+
+    &.is-short p {
+        max-width: 18em;
+        font-size: clamp(2rem, min(6vw, 10svh), 9rem);
+    }
+
+    &.is-long p {
+        max-width: 28em;
+        font-size: clamp(1.4375rem, min(3.5vw, 6svh), 5rem);
+    }
+}
+
+/* the numbers in one light block */
 .numbers {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding: clamp(1.25rem, 2.4vw, 3rem);
+    background: var(--foreground);
+    color: var(--background);
 
     & > div {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: clamp(0.5rem, 1vw, 1rem);
-        padding: clamp(1rem, 1.7vw, 2rem) clamp(1rem, 1.7vw, 2rem) clamp(1rem, 1.7vw, 2rem) 0;
-        border: 0;
+        gap: clamp(1.5rem, 4vw, 5rem);
     }
 
     & dd {
-        font-size: clamp(2.5rem, 7.4vw, 9rem);
+        font-size: clamp(3rem, 8.4vw, 11rem);
         font-weight: 900;
         font-stretch: 88%;
-        line-height: 0.85;
+        line-height: 0.8;
         letter-spacing: -0.05em;
     }
 
     & dt {
-        font: 400 0.9375rem/1.45 var(--font-mono);
+        font: 700 clamp(0.875rem, 1vw, 1.125rem)/1.4 var(--font-mono);
+    }
+}
+
+.project-more h2 {
+    font-size: clamp(2rem, 4.2vw, 5rem);
+    line-height: 1.02;
+}
+
+/* the steps scroll past, their number stays and rolls along */
+.steps-band {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 6rem);
+    margin-top: clamp(5rem, 9vw, 10rem);
+}
+
+.steps-side {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-self: start;
+    box-sizing: border-box;
+    height: 100svh;
+    padding: 7rem 0 3rem;
+}
+
+.step-count {
+    height: 0.8em;
+    overflow: hidden;
+    font: 900 min(25vw, 48svh)/0.8 var(--font-text);
+    font-stretch: 100%;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.06em;
+
+    & > div {
+        transform: translateY(calc(var(--step, 0) * -1em));
+        transition: transform 620ms var(--ease-out);
+    }
+
+    & span {
+        display: block;
+        height: 1em;
     }
 }
 
 .steps {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(1.25rem, 2.4vw, 3rem);
-    margin-top: clamp(1.75rem, 3vw, 3rem);
-    margin-bottom: 0;
-    padding: 0;
+    padding: 28svh 0 30svh;
     list-style: none;
-    counter-reset: step;
 
     & li {
-        position: relative;
-        counter-increment: step;
+        min-height: 52svh;
     }
 
     & h3 {
-        font-size: clamp(1.375rem, 1.9vw, 2.25rem);
-        font-family: var(--font-text);
-        font-weight: 900;
-        line-height: 1.15;
-        letter-spacing: -0.02em;
+        font: 900 clamp(2rem, 4vw, 5rem)/1 var(--font-text);
+        font-stretch: 110%;
+        letter-spacing: -0.04em;
     }
 
-    & h3::before {
-        content: "0" counter(step);
-        display: block;
-        margin-bottom: clamp(1rem, 2.4vw, 2.5rem);
-        font: 400 0.9375rem/1 var(--font-mono);
-        letter-spacing: 0;
+    & p {
+        max-width: 26em;
+        margin-top: 1rem;
+        font-size: clamp(1.25rem, 1.8vw, 2.125rem);
+        font-weight: 600;
+        line-height: 1.32;
+        letter-spacing: -0.015em;
     }
-}
-
-.steps p,
-.details p {
-    font-size: clamp(1.0625rem, 1.2vw, 1.375rem);
-    line-height: 1.5;
-}
-
-.steps p {
-    margin-top: 0.5rem;
-    color: var(--muted);
 }
 
 .details {
-    margin-top: clamp(1rem, 2vw, 2rem);
-
-    & > div {
-        display: grid;
-        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-        gap: 0.5rem clamp(2rem, 4vw, 4.5rem);
-        align-items: baseline;
-        padding: clamp(1rem, 1.6vw, 1.75rem) 0;
-    }
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2.5rem, 4.5vw, 5.5rem) clamp(2rem, 5vw, 6rem);
+    margin-top: clamp(2rem, 4vw, 4.5rem);
 
     & h3 {
-        font-family: var(--font-text);
-        font-size: clamp(1.5rem, 2.6vw, 3.25rem);
-        font-weight: 900;
-        font-stretch: 88%;
-        line-height: 1.1;
+        font: 900 clamp(1.5rem, 2.2vw, 2.75rem)/1.1 var(--font-text);
+        font-stretch: 100%;
         letter-spacing: -0.03em;
     }
 
     & p {
-        max-width: 38em;
+        max-width: 32em;
+        margin-top: 0.75rem;
+        font-size: clamp(1.0625rem, 1.3vw, 1.5rem);
+        line-height: 1.5;
+    }
+}
+
+/* the next project, the way out of the page */
+.is-next {
+    & .link-url {
+        display: block;
+        margin-bottom: 0.75rem;
+    }
+
+    & .link-name.link-name {
+        font-size: clamp(2.25rem, 10vw, 13rem);
+        line-height: 0.95;
     }
 }
 
@@ -2311,10 +2266,11 @@ main:has(.is-alone) + .footer {
     margin-top: 1.25rem;
 
     & li {
-        padding: 0.6rem 0;
-        font-size: clamp(1.125rem, 1.5vw, 1.5rem);
-        font-weight: 700;
-        line-height: 1.25;
+        padding: 0.7rem 0;
+        font-size: clamp(1.25rem, 2.1vw, 2.5rem);
+        font-weight: 800;
+        line-height: 1.14;
+        letter-spacing: -0.025em;
     }
 }
 
@@ -2325,7 +2281,6 @@ main:has(.is-alone) + .footer {
         display: block;
         width: 100%;
         height: auto;
-        filter: grayscale(1);
     }
 }
 
@@ -2753,6 +2708,12 @@ main:has(.is-alone) + .footer {
     }
 }
 
+/* the mail card stands in the corner, the light mode card is placed by theme.js */
+.prompt-card-mail {
+    right: calc(var(--frame) + 1rem);
+    bottom: calc(var(--frame-bottom) + 1rem);
+}
+
 .prompt-card-answers {
     display: flex;
     flex-wrap: wrap;
@@ -2794,7 +2755,7 @@ main:has(.is-alone) + .footer {
     }
 }
 
-.is-covered :is(.hero-intro, .hero-actions, .page-lead) {
+.is-covered :is(.hero-side, .page-lead) {
     animation-play-state: paused;
 }
 
@@ -2876,13 +2837,12 @@ main:has(.is-alone) + .footer {
     }
 }
 
-.hero-intro,
-.hero-foot .hero-actions,
+.hero-side,
 .page-lead {
     animation: arrive 700ms 150ms var(--ease-out) both;
 }
 
-.hero-foot .hero-actions {
+.hero-side + .hero-side {
     animation-delay: 260ms;
 }
 
@@ -2996,14 +2956,6 @@ main:has(.is-alone) + .footer {
         padding-block: 3.75rem 3.5rem;
     }
 
-    #contact.full {
-        padding-block: 2.5rem var(--foot-gap);
-    }
-
-    .field > span {
-        line-height: 2.6rem;
-    }
-
     .label-field {
         --field-height: 2.75rem;
         margin-top: 1rem;
@@ -3015,10 +2967,6 @@ main:has(.is-alone) + .footer {
 
     .mail .is-message textarea {
         min-height: 3.75rem;
-    }
-
-    .mail-foot {
-        padding-block: 0.75rem 0.9rem;
     }
 
     .icon-link {
@@ -3058,9 +3006,6 @@ main:has(.is-alone) + .footer {
         --reveal-pad: 0.35rem;
     }
 
-    .contact-end {
-        padding-top: 1rem;
-    }
 }
 
 /* TABLETS AND PHONES: everything stands under each other */
@@ -3075,23 +3020,46 @@ main:has(.is-alone) + .footer {
         gap: 0.15rem;
     }
 
-    .numbers,
-    .steps {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .numbers {
-        & > div:nth-child(odd) {
-            border-left: 0;
-        }
-
-        & > div:nth-child(n + 3) {
-            border-top: var(--line);
-        }
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2.25rem 1rem;
     }
 
-    .details > div {
+    .details {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .story {
+        height: 170svh;
+    }
+
+    /* the number stands small in the corner next to the title of the steps */
+    .steps-band {
+        display: block;
+    }
+
+    .steps-side {
+        z-index: 1;
+        top: 4.5rem;
+        flex-direction: row;
+        align-items: flex-end;
+        gap: 1rem;
+        height: auto;
+        padding: 1rem 0;
+        background: var(--background);
+    }
+
+    .step-count {
+        flex: none;
+        font-size: clamp(3.5rem, 19vw, 7rem);
+    }
+
+    .steps {
+        padding: 12svh 0 8svh;
+
+        & li {
+            min-height: 38svh;
+        }
     }
 
     .magnet-stage {
@@ -3173,8 +3141,40 @@ main:has(.is-alone) + .footer {
         }
     }
 
+    /* two large buttons next to each other */
+    .page-go .button {
+        flex: 1 1 40%;
+        min-width: 0;
+    }
+
+    .page-head.is-hero {
+        --title-room: 0.94;
+    }
+
+    .page-scene {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(12rem, 1fr);
+    }
+
+    /* one column: the words on the left, both buttons under them */
     .hero-foot {
-        flex-direction: column;
+        display: grid;
+        grid-template-columns: auto auto 1fr;
+        gap: 1rem;
+    }
+
+    .hero-side,
+    .hero-side + .hero-side {
+        display: contents;
+    }
+
+    .hero-side .hero-intro {
+        grid-column: 1 / -1;
+        animation: arrive 700ms 150ms var(--ease-out) both;
+    }
+
+    .hero-side + .hero-side .hero-intro {
+        display: none;
     }
 
     .hero-intro {
@@ -3229,10 +3229,6 @@ main:has(.is-alone) + .footer {
     .contact {
         grid-template-columns: minmax(0, 1fr);
         gap: 2.5rem;
-
-        & > .mail {
-            margin-right: 8px;
-        }
     }
 
     .socials {
@@ -3263,6 +3259,7 @@ main:has(.is-alone) + .footer {
         right: 0;
         bottom: calc(100% + 0.6rem);
         translate: none;
+        background: var(--background);
 
         &::after {
             inset: 100% 0 -0.7rem;
@@ -3400,18 +3397,14 @@ main:has(.is-alone) + .footer {
     }
 
     .hero-foot {
-        gap: 1rem;
+        grid-template-columns: 1.6fr 1fr;
+        gap: 1rem 0.75rem;
 
         .button {
-            flex: 1 1 auto;
+            min-width: 0;
             min-height: 3rem;
             padding: 0.5rem clamp(0.5rem, 2.6vw, 1rem);
             font-size: clamp(0.875rem, 4vw, 1rem);
-        }
-
-        .hero-actions {
-            align-self: stretch;
-            gap: 0.75rem;
         }
     }
 
@@ -3467,42 +3460,16 @@ main:has(.is-alone) + .footer {
         flex: 1 1 50%;
     }
 
-    .field {
-        grid-template-columns: 5.75rem 1fr;
-    }
-
-    .mail-foot {
-        & code {
-            display: none;
-        }
-
-        .button {
-            width: 100%;
-        }
-    }
-
-    .contact-end {
-        padding-top: 0.75rem;
-    }
-
     .footer-foot {
         gap: 0 0.75rem;
     }
 
-    .contact-end .footer-foot > span:nth-child(2) {
+    #contact .footer-foot > span:nth-child(2) {
         display: none;
     }
 
     .direct .direct-lead {
         padding-block: 0.5rem;
-    }
-
-    .status-picker {
-        --face: 2.125rem;
-    }
-
-    .status-head {
-        padding-block: 0.2rem;
     }
 
     .page-head {

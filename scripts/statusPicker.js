@@ -1,16 +1,16 @@
-/*the dot on the portrait that opens into three subjects*/
+/*the dot on the portrait that opens into three things: save my contact, open the mail app, copy the address or the mail*/
 const statusPicker = document.querySelector("#status-picker");
-const statusButtons = [...statusPicker.querySelectorAll("[role='radio']")];
+const statusButtons = [...statusPicker.querySelectorAll("button, a")];
 const statusTip = statusPicker.querySelector(".status-tip");
-const statusText = document.querySelector("#status-text");
+const [statusLine, statusHint] = document.querySelector("#status-text").children;
 const statusSubject = document.querySelector("#mail-subject");
+const statusMessage = document.querySelector("#mail-body");
+const statusAddress = document.querySelector("#mail-composer").dataset.mail;
 const statusOpenDelay = 120;
 const statusCloseDelay = 350;
 
 let statusTimer = null;
 let isStatusLocked = false;
-// only a subject filled in here may be replaced
-let filledSubject = "";
 
 // opens the pill
 function openStatus() {
@@ -24,6 +24,31 @@ function closeStatus() {
     statusPicker.classList.remove("is-open", "has-tip");
 }
 
+// a day from now, the way you would say it here
+function answerTime() {
+    const time = new Date(Date.now() + 86400000).toLocaleTimeString("nl-BE", { timeZone: localZone, hour: "2-digit", minute: "2-digit" });
+    return "schrijf nu, dan antwoord ik vóór morgen " + time;
+}
+
+function hasMail() {
+    return Boolean(statusSubject.value.trim() || statusMessage.value.trim());
+}
+
+// copying takes the whole mail once there is one
+function followMail() {
+    statusPicker.querySelector("[data-does='copy']").setAttribute("aria-label", hasMail() ? "kopieer de mail" : "kopieer het adres");
+}
+
+const statusFirst = statusLine.textContent;
+function greetStatus() {
+    sayStatus(statusFirst, answerTime());
+}
+
+document.querySelector("#mail-composer").addEventListener("input", function () {
+    followMail();
+    if (!hasMail()) greetStatus();
+});
+
 // the label slides to a button
 function nameStatus(button) {
     statusTip.textContent = button.getAttribute("aria-label");
@@ -31,21 +56,42 @@ function nameStatus(button) {
     statusPicker.classList.add("has-tip");
 }
 
-// picks a subject and fills it in
-function checkStatus(button) {
-    statusButtons.forEach(function (one) {
-        one.setAttribute("aria-checked", String(one === button));
-        one.tabIndex = one === button ? 0 : -1;
-    });
-    statusText.textContent = button.dataset.line;
-    if (!statusSubject.value || statusSubject.value === filledSubject) {
-        filledSubject = button.dataset.subject;
-        statusSubject.value = filledSubject;
-        statusSubject.dispatchEvent(new Event("input"));
-    }
+function sayStatus(line, hint) {
+    statusLine.textContent = line;
+    statusHint.textContent = hint;
+}
+
+function sayCopied(isMail) {
+    if (isMail) sayStatus("je mail is gekopieerd", "met mijn adres erbij, plak hem waar je wil");
+    else sayStatus(statusAddress, "gekopieerd");
+}
+
+// for who writes mail in the browser: address, subject and text to paste
+function copyMail() {
+    const isMail = hasMail(), text = isMail ? `${statusAddress}\n${statusSubject.value}\n\n${statusMessage.value}` : statusAddress;
+    function showError() { sayStatus(statusAddress, "kopiëren lukte niet, selecteer het hier"); }
+    if (!navigator.clipboard) return showError();
+    navigator.clipboard.writeText(text).then(function () { sayCopied(isMail); }, showError);
+}
+
+// the same as the button under the message
+function openMail() {
+    document.querySelector("#mail-composer").requestSubmit();
+    sayStatus("je mail-app gaat open", hasMail() ? "je tekst staat er al in" : "mijn adres staat er al in");
+}
+
+const statusActions = {
+    copy: copyMail,
+    mail: openMail,
+    save: function () { sayStatus("open het bestand", "dan sta ik in je contacten"); }
+};
+
+function pickStatus(button) {
+    statusButtons.forEach(function (one) { one.classList.toggle("is-current", one === button); });
     statusPicker.classList.remove("is-picked");
     void statusPicker.offsetWidth;
     statusPicker.classList.add("is-picked");
+    statusActions[button.dataset.does]();
 }
 
 statusPicker.addEventListener("pointerenter", function (e) {
@@ -62,14 +108,15 @@ statusPicker.addEventListener("pointerleave", function (e) {
 });
 
 statusPicker.addEventListener("click", function (e) {
-    const button = e.target.closest("[role='radio']");
+    const button = e.target.closest("button, a");
     if (!statusPicker.classList.contains("is-open")) {
+        e.preventDefault();
         isStatusLocked = false;
         openStatus();
         return;
     }
     if (!button) return;
-    checkStatus(button);
+    pickStatus(button);
     isStatusLocked = true;
     closeStatus();
 });
@@ -78,7 +125,6 @@ document.addEventListener("pointerdown", function (e) {
 });
 
 statusButtons.forEach(function (button) {
-    button.addEventListener("pointerenter", function () { if (statusPicker.classList.contains("is-open")) nameStatus(button); });
     button.addEventListener("pointermove", function () { if (statusPicker.classList.contains("is-open")) nameStatus(button); });
 });
 
@@ -88,15 +134,11 @@ statusPicker.addEventListener("focusin", function (e) {
     nameStatus(e.target);
 });
 statusPicker.addEventListener("focusout", function (e) { if (!statusPicker.contains(e.relatedTarget)) closeStatus(); });
-// the arrows move and pick
-statusPicker.addEventListener("keydown", function (e) {
-    const steps = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
-    if (e.key === "Escape") closeStatus();
-    if (!steps[e.key]) return;
-    e.preventDefault();
-    const next = statusButtons[(statusButtons.indexOf(document.activeElement) + steps[e.key] + statusButtons.length) % statusButtons.length];
-    checkStatus(next);
-    next.focus();
-    openStatus();
-    nameStatus(next);
+statusPicker.addEventListener("keydown", function (e) { if (e.key === "Escape") closeStatus(); });
+
+greetStatus();
+followMail();
+// the time in it stays right
+document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && statusLine.textContent === statusFirst) greetStatus();
 });

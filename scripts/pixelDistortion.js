@@ -37,16 +37,8 @@ function addDistortion(frame) {
     let isReady = false, isInView = false, hasOpened = false;
     const mouse = { x: 0, y: 0, speedX: 0, speedY: 0, isKnown: false };
 
-    const program = gl.createProgram();
-    [[gl.VERTEX_SHADER, distortVertex], [gl.FRAGMENT_SHADER, distortFragment]].forEach(function ([type, text]) {
-        const shader = gl.createShader(type);
-        gl.shaderSource(shader, text);
-        gl.compileShader(shader);
-        gl.attachShader(program, shader);
-    });
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
-    gl.useProgram(program);
+    const program = makeProgram(gl, distortVertex, distortFragment);
+    if (!program) return;
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const spot = gl.getAttribLocation(program, "spot");

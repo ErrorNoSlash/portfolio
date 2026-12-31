@@ -1,0 +1,687 @@
+/* STAR PICTURES: lines from star to star (constellation.js) */
+.constellation {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: var(--foreground);
+    pointer-events: none;
+}
+
+.constellation-line {
+    stroke: var(--foreground);
+    stroke-width: 1.25px;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0.7;
+    transition:
+        stroke-dashoffset 300ms ease,
+        opacity 300ms ease;
+
+    .galaxy.is-open & {
+        stroke-dashoffset: 0;
+        transition:
+            stroke-dashoffset 500ms var(--ease-out) calc(1600ms + var(--i) * 70ms),
+            opacity 300ms ease;
+    }
+
+    /* the twin you point at, and brighter the one you write on */
+    :is(.mail:has(#mail-subject:hover) &.is-1, .mail:has(#mail-body:hover) &.is-2) {
+        opacity: 1;
+        stroke-width: 2px;
+    }
+
+    .mail:focus-within & {
+        opacity: 0.3;
+    }
+
+    :is(.mail:has(#mail-subject:focus) &.is-1, .mail:has(#mail-body:focus) &.is-2) {
+        opacity: 1;
+        stroke-width: 2.5px;
+    }
+}
+
+.constellation-star {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: scale 350ms var(--ease-out);
+
+    .galaxy.is-shown & {
+        animation: star-twinkle 4s ease-in-out calc(var(--i) * -1.3s) infinite;
+    }
+}
+
+:is(.mail:has(#mail-subject:focus) .constellation-star.is-1, .mail:has(#mail-body:focus) .constellation-star.is-2) {
+    animation: none;
+    scale: 1.6;
+}
+
+.constellation-light {
+    fill: none;
+    stroke: var(--foreground);
+    stroke-width: 2px;
+    stroke-linecap: round;
+    stroke-dasharray: 0.12 1.12;
+    stroke-dashoffset: 0.12;
+    opacity: 0;
+    transition: opacity 400ms ease;
+
+    :is(.mail:has(#mail-subject:focus) &.is-1, .mail:has(#mail-body:focus) &.is-2) {
+        opacity: 1;
+        animation: star-light 2.8s ease-in-out infinite;
+    }
+}
+
+@keyframes star-twinkle {
+    50% {
+        opacity: 0.55;
+        transform: scale(0.78) rotate(8deg);
+    }
+}
+
+@keyframes star-light {
+    to {
+        stroke-dashoffset: -1.12;
+    }
+}
+
+/* STAR BUTTON: a small star picture around the words, light and dark change places under the mouse */
+.star-button {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border: 0;
+    background: none;
+    color: var(--foreground);
+    font: 700 0.9375rem/1.2 var(--font-mono);
+    cursor: pointer;
+    transition:
+        color 250ms ease,
+        scale 140ms var(--ease-out);
+
+    & .constellation {
+        z-index: -1;
+    }
+
+    & .constellation-fill {
+        fill: color-mix(in srgb, var(--background) 80%, transparent);
+        transition: fill 250ms ease;
+    }
+
+    & .constellation-line {
+        opacity: 0.85;
+    }
+
+    &.is-filled {
+        color: var(--background);
+
+        & .constellation-fill {
+            fill: var(--foreground);
+        }
+    }
+
+    @media (hover: hover) {
+        &:is(:hover, :focus-visible) {
+            outline: none;
+            color: var(--background);
+
+            & .constellation-fill {
+                fill: var(--foreground);
+            }
+        }
+
+        &.is-filled:is(:hover, :focus-visible) {
+            color: var(--foreground);
+
+            & .constellation-fill {
+                fill: var(--background);
+            }
+
+            & .constellation-line {
+                stroke-width: 2px;
+                opacity: 1;
+            }
+        }
+    }
+
+    &:active {
+        scale: 0.97;
+    }
+}
+
+/* THE FLIGHT: only the sea flies, the words wait until you land again (flyThrough.js) */
+.is-flying #contact {
+    overflow: clip;
+
+    & .night-scene {
+        will-change: transform;
+    }
+
+    & .night-scene > :not(.footer-night) {
+        animation: words-away 220ms ease both;
+    }
+}
+
+.is-landing .night-scene > :not(.footer-night) {
+    animation: words-back 600ms ease backwards;
+}
+
+@keyframes words-away {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes words-back {
+    from {
+        opacity: 0;
+    }
+}
+
+/* GALAXY: the sky behind the moon, with the mail form (galaxy.js) */
+.galaxy {
+    --desk-gap: clamp(1rem, 3vw, 3.5rem);
+    position: fixed;
+    inset: 0;
+    z-index: 1040;
+    display: grid;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    background: var(--background);
+    background-image: radial-gradient(60% 55% at 50% 50%, color-mix(in srgb, var(--foreground) 9%, transparent), transparent);
+    color: var(--foreground);
+    visibility: hidden;
+
+    &.is-shown {
+        visibility: visible;
+    }
+
+    /* the galaxy steps back while you write */
+    &:has(.mail :focus) > .galaxy-stars {
+        opacity: 0.4;
+    }
+
+    & > .galaxy-stars {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transition: opacity 500ms ease;
+    }
+
+    /* the form comes when you are almost there, and is gone before you leave */
+    & > :is(.galaxy-back, .galaxy-desk) {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(1.5rem);
+        transition:
+            opacity 260ms ease,
+            transform 260ms ease,
+            visibility 0s 260ms;
+    }
+
+    &.is-open > :is(.galaxy-back, .galaxy-desk) {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition:
+            opacity 600ms ease 1500ms,
+            transform 800ms var(--ease-out) 1500ms;
+    }
+}
+
+.galaxy-back {
+    position: absolute;
+    top: var(--desk-gap);
+    left: var(--desk-gap);
+    z-index: 1;
+}
+
+/* two star pictures in the sky, the galaxy lies between them */
+.galaxy-desk {
+    position: relative;
+    min-height: 34rem;
+    pointer-events: none;
+
+    /* no stars behind the words, even less while you write */
+    & > ::before {
+        content: "";
+        position: absolute;
+        inset: -8% -4%;
+        background: radial-gradient(closest-side, var(--background) 50%, transparent);
+        opacity: 0.7;
+        transition: opacity 400ms ease;
+    }
+
+    & > :focus-within::before {
+        opacity: 0.95;
+    }
+
+    & > * {
+        position: absolute;
+        pointer-events: auto;
+    }
+
+    /* the names, like on a star map */
+    & small {
+        position: absolute;
+        font: 400 0.75rem/1 var(--font-mono);
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        opacity: 0.75;
+    }
+
+    & .mail {
+        top: clamp(4.75rem, 12svh, 8.5rem);
+        left: 4.5vw;
+        width: clamp(25rem, 37vw, 42rem);
+        height: clamp(19rem, 45svh, 28rem);
+    }
+
+    & .status {
+        right: 4.5vw;
+        bottom: clamp(1.5rem, 7svh, 5rem);
+        width: clamp(20rem, 27vw, 27rem);
+        height: clamp(13rem, 34svh, 22rem);
+
+        & small {
+            top: 0;
+            right: 0;
+        }
+    }
+
+    @media (max-width: 860px) {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 0;
+        padding: 3.75rem 1.25rem 1.5rem;
+
+        & > * {
+            position: relative;
+            inset: auto;
+        }
+
+        & > ::before {
+            inset: 0;
+        }
+
+        & .mail {
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: clamp(16rem, 36svh, 26rem);
+        }
+
+        & .status {
+            right: 0;
+            bottom: 0;
+            width: min(100%, 24rem);
+            height: clamp(12.5rem, 27svh, 21rem);
+            margin-inline: auto;
+        }
+    }
+}
+
+/* STATUS: the portrait and the words next to it */
+.status {
+    display: flex;
+    align-items: center;
+    gap: 1.35rem;
+}
+
+.status-text {
+    min-width: 0;
+    transition:
+        opacity 200ms ease,
+        transform 300ms var(--ease-out);
+
+    & b {
+        display: block;
+        font: 800 clamp(1.0625rem, 4cqi, 1.5rem)/1.2 var(--font-text);
+        letter-spacing: -0.015em;
+    }
+
+    & span {
+        display: block;
+        margin-top: 0.3rem;
+        color: var(--muted);
+        font: 400 0.875rem/1.4 var(--font-mono);
+    }
+}
+
+.status-picker.is-open + .status-text {
+    opacity: 0;
+    transform: translateX(1rem);
+}
+
+/* the dot on the portrait opens into three buttons (statusPicker.js) */
+.status-picker {
+    --dot: calc(var(--face) * 0.46);
+    --pad: calc(var(--face) * 0.09);
+    --step: calc(var(--button) + var(--pad));
+    position: relative;
+    z-index: 3;
+    flex: none;
+    width: var(--face);
+    height: var(--face);
+    cursor: pointer;
+
+    & img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 1px solid var(--foreground);
+        border-radius: 50%;
+        object-fit: cover;
+        transition: transform 440ms var(--ease-out);
+    }
+
+    &.is-open img {
+        transform: scale(1.08);
+    }
+}
+
+.status-pill {
+    position: absolute;
+    left: calc(var(--face) * 0.66);
+    bottom: calc(var(--face) * -0.1);
+    width: var(--dot);
+    height: var(--dot);
+    border-radius: var(--face);
+    background: var(--background);
+    box-shadow: 0 0 0 1px transparent;
+    transition:
+        bottom 360ms var(--ease-out),
+        width 360ms var(--ease-out),
+        height 360ms var(--ease-out),
+        box-shadow 360ms var(--ease-out);
+}
+
+.status-picker.is-open .status-pill {
+    bottom: calc((var(--face) - var(--button)) / 2 - var(--pad));
+    width: calc(var(--step) * 3 + var(--pad));
+    height: calc(var(--button) + var(--pad) * 2);
+    box-shadow: 0 0 0 1px var(--foreground);
+    transition-duration: 440ms;
+}
+
+.status-pill :is(button, a) {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    display: grid;
+    place-items: center;
+    width: calc(100% - 4px);
+    height: calc(100% - 4px);
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    overflow: hidden;
+    background: none;
+    color: var(--foreground);
+    opacity: 0;
+    visibility: hidden;
+    filter: blur(4px);
+    transition:
+        top 360ms var(--ease-out),
+        left 360ms var(--ease-out),
+        width 360ms var(--ease-out),
+        height 360ms var(--ease-out),
+        opacity 360ms var(--ease-out),
+        visibility 360ms,
+        filter 360ms var(--ease-out),
+        border-color 360ms var(--ease-out),
+        background-color 160ms ease,
+        color 160ms ease;
+
+    &.is-current {
+        z-index: 1;
+        border-color: var(--foreground);
+        background: var(--foreground);
+        color: var(--background);
+        opacity: 1;
+        visibility: visible;
+        filter: none;
+    }
+}
+
+.status-picker.is-open .status-pill :is(button, a) {
+    top: var(--pad);
+    left: calc(var(--pad) + var(--step) * var(--i));
+    width: var(--button);
+    height: var(--button);
+    opacity: 1;
+    visibility: visible;
+    filter: none;
+    transition-duration: 440ms, 440ms, 440ms, 440ms, 440ms, 440ms, 440ms, 440ms, 160ms, 160ms;
+    transition-delay: calc(var(--i) * 40ms), calc(var(--i) * 40ms), calc(var(--i) * 40ms), calc(var(--i) * 40ms), calc(var(--i) * 40ms), calc(var(--i) * 40ms), calc(var(--i) * 40ms), calc(var(--i) * 40ms), 0s, 0s;
+
+    &:is(:hover, :focus-visible):not(.is-current) {
+        border-color: var(--foreground);
+    }
+}
+
+.status-pill {
+    & :is(button, a):focus-visible {
+        outline-offset: 1px;
+    }
+
+    & svg {
+        width: 62%;
+        height: 62%;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    & :is(button, a)::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(115deg, transparent 32%, var(--background) 50%, transparent 68%);
+        transform: translateX(-110%);
+    }
+}
+
+.is-picked .status-pill :is(button, a).is-current::after {
+    animation: status-shine 420ms 260ms ease both;
+}
+
+@keyframes status-shine {
+    to {
+        transform: translateX(110%);
+    }
+}
+
+.status-tip {
+    position: absolute;
+    bottom: calc(100% + 0.7rem);
+    left: calc(var(--face) * 0.66 + var(--pad) + var(--button) / 2 + var(--step) * var(--tip, 0));
+    padding: 0.45rem 0.8rem;
+    border-radius: 2rem;
+    background: var(--foreground);
+    color: var(--background);
+    box-shadow: 0 0 0 2px var(--background);
+    font: 700 0.9375rem/1.2 var(--font-mono);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, 0.4rem);
+    transition:
+        opacity 200ms ease,
+        transform 280ms var(--ease-out),
+        left 280ms var(--ease-out);
+}
+
+.has-tip.is-open .status-tip {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* the body of the crab is the portrait */
+.galaxy .status {
+    --face: clamp(3.75rem, 8.5svh, 5rem);
+    --button: calc(var(--face) * 0.86);
+
+    @media (max-width: 860px) {
+        --face: clamp(4rem, 9.5svh, 6rem);
+        --button: calc(var(--face) * 0.62);
+    }
+
+    & .status-picker {
+        position: absolute;
+        top: calc(48% - var(--face) / 2);
+        left: calc(36% - var(--face) / 2);
+        z-index: 2;
+    }
+
+    & .status-picker img {
+        box-shadow: 0 0 1.75rem color-mix(in srgb, var(--foreground) 25%, transparent);
+    }
+
+    & .status-text {
+        position: absolute;
+        top: 48%;
+        right: -1rem;
+        left: calc(36% + var(--face) / 2 + 1.75rem);
+        translate: 0 -50%;
+        text-wrap: balance;
+    }
+
+    /* every thing has its own arm */
+    &:has(.is-open .status-pill > :nth-child(1):is(:hover, :focus-visible)) .is-1,
+    &:has(.is-open .status-pill > :nth-child(2):is(:hover, :focus-visible)) .is-2,
+    &:has(.is-open .status-pill > :nth-child(3):is(:hover, :focus-visible)) .is-3 {
+        opacity: 1;
+        stroke-width: 2.5px;
+    }
+
+    @media (max-width: 340px) {
+        & .status-text span {
+            display: none;
+        }
+    }
+}
+
+/* two more far away, only when there is room */
+.far-stars {
+    position: absolute;
+    width: clamp(8rem, 10vw, 14rem);
+    aspect-ratio: 5 / 3;
+    opacity: 0.5;
+    pointer-events: none;
+
+    & small {
+        position: absolute;
+        top: calc(100% + 0.75rem);
+        left: 0;
+        font: 400 0.75rem/1 var(--font-mono);
+        letter-spacing: 0.08em;
+    }
+
+    &.is-bear {
+        top: 13%;
+        right: 6%;
+    }
+
+    &.is-goat {
+        bottom: 14%;
+        left: 5%;
+    }
+
+    @media (max-width: 1100px), (max-height: 680px) {
+        display: none;
+    }
+}
+
+/* the fields lie on the bodies of the twins */
+.galaxy .label-field {
+    --field-height: 3.5rem;
+    --label-left: 0.25rem;
+    position: absolute;
+    right: 9%;
+    bottom: 75.5%;
+    left: 18%;
+    margin: 0;
+
+    /* light behind the field you are in */
+    &::before {
+        content: "";
+        position: absolute;
+        inset: -12% 0 -12% -14%;
+        background: radial-gradient(closest-side, color-mix(in srgb, var(--foreground) 18%, transparent), transparent);
+        opacity: 0;
+        transition: opacity 250ms ease;
+    }
+
+    &:hover::before {
+        opacity: 0.5;
+    }
+
+    &:focus-within::before {
+        opacity: 1;
+    }
+
+    & :is(input, textarea) {
+        position: relative;
+        border: 0;
+    }
+
+    /* room for the label above your words */
+    & input {
+        padding-top: 1.1rem;
+    }
+
+    & textarea {
+        height: 100%;
+        padding-block: 1.7rem 0.5rem;
+    }
+
+    & label {
+        z-index: 1;
+    }
+
+    &:is(:hover, :focus-within) label,
+    & :is(input, textarea):focus ~ label {
+        color: var(--foreground);
+    }
+
+    & :is(input, textarea):is(:focus, :not(:placeholder-shown)) ~ label {
+        transform: translateY(-0.95rem) scale(0.78);
+    }
+
+    &.is-message {
+        top: 29%;
+        bottom: 21.5%;
+
+        /* the last star of the twins */
+        & .star-button {
+            position: absolute;
+            top: calc(100% + 0.1rem);
+            left: 87.5%;
+            translate: -50% -50%;
+        }
+    }
+}
+
+@media (min-width: 700px) and (min-height: 1000px) and (orientation: portrait) {
+    .galaxy > :is(.galaxy-back, .galaxy-desk) {
+        zoom: 1.12;
+    }
+}
+
+@media (min-width: 2000px) {
+    .galaxy > :is(.galaxy-back, .galaxy-desk) {
+        zoom: 1.3;
+    }
+}

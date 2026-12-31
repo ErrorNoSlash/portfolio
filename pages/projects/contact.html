@@ -56,6 +56,8 @@
 
     <!-- scripts -->
     <script src="../../scripts/helpers.js" defer></script>
+    <script src="../../scripts/lenis.min.js" defer></script>
+    <script src="../../scripts/smoothScroll.js" defer></script>
     <script src="../../scripts/pageTransition.js" defer></script>
     <script src="../../scripts/preloader.js" defer></script>
     <script src="../../scripts/getYear.js" defer></script>
@@ -65,10 +67,14 @@
     <script src="../../scripts/wakeProgress.js" defer></script>
     <script src="../../scripts/navFold.js" defer></script>
     <script src="../../scripts/scroll.js" defer></script>
+    <script src="../../scripts/titleWeight.js" defer></script>
+    <script src="../../scripts/pixelScene.js" defer></script>
+    <script src="../../scripts/projectScroll.js" defer></script>
     <script src="../../scripts/radialReveal.js" defer></script>
     <script src="../../scripts/directionHover.js" defer></script>
     <script src="../../scripts/footerLinks.js" defer></script>
     <script src="../../scripts/cursor.js" defer></script>
+    <script src="../../scripts/glProgram.js" defer></script>
     <script src="../../scripts/pixelDistortion.js" defer></script>
     <script src="../../scripts/popup.js" defer></script>
     <script src="../../scripts/popupMorph.js" defer></script>
@@ -131,12 +137,30 @@
         </header>
 
         <main>
-        <section class="screen page-head" data-command="cat contact.md" style="--title-size: 18.4vw">
+        <section class="screen page-head is-hero" data-command="cat contact.md" style="--title-size: 18.4vw">
             <h1 data-build>Contact</h1>
-            <div class="page-lead">
-                <p>Mijn linkpagina: wie ik ben, en zes deuren om me te bereiken.</p>
-                <div><p>Net als deze site gewone HTML, CSS en JavaScript, zonder build-stap. Alles past op één scherm, met dezelfde lettertypes, knoppen en overgangen als mijn portfolio.</p><p class="page-stack">html, css, js</p></div>
+            <div class="page-scene">
+                <div class="page-lead">
+                    <p>Mijn linkpagina: wie ik ben, en zes deuren om me te bereiken.</p>
+                    <p class="page-stack">html, css, js</p>
+                </div>
+                <!-- a small drawing as pixels, clearer under the mouse (pixelScene.js) -->
+                <figure class="pixel-scene">
+                    <img src="data:image/webp;base64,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" alt="Een envelop die door de nacht vliegt" width="360" height="203">
+                </figure>
             </div>
+            <!-- back, and everything of this project -->
+            <nav class="page-go" aria-label="Links van dit project">
+                <a class="button is-back" href="index.html"><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg> terug</a>
+                <a class="button is-filled" href="https://contact.errornoslash.be" target="_blank" rel="noopener">live <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                <a class="button" href="https://github.com/ErrorNoSlash/Contact" target="_blank" rel="noopener">code <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                <a class="button" href="https://docs.errornoslash.be/contact/" target="_blank" rel="noopener">docs <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            </nav>
+        </section>
+
+        <!-- the story, lights up while you scroll (projectScroll.js) -->
+        <section class="story" aria-label="Het verhaal">
+            <p>Net als deze site gewone HTML, CSS en JavaScript, zonder build-stap. Alles past op één scherm, met dezelfde lettertypes, knoppen en overgangen als mijn portfolio.</p>
         </section>
 
         <section class="band invert" aria-label="Het project">
@@ -152,11 +176,11 @@
                 <div>
                     <h2 class="features-title">Features</h2>
                     <ul class="features">
-                        <li class="rise">een titel uit duizenden blokjes die opzij gaan voor je muis</li>
-                        <li class="rise">werkt ook zonder JavaScript</li>
-                        <li class="rise">een 404 die toont wat je intikte</li>
-                        <li class="rise">een hulppagina voor wie geen mail-app heeft</li>
-                        <li class="rise">donker, en licht voor wie dat liever heeft</li>
+                        <li>een titel uit duizenden blokjes die opzij gaan voor je muis</li>
+                        <li>werkt ook zonder JavaScript</li>
+                        <li>een 404 die toont wat je intikte</li>
+                        <li>een hulppagina voor wie geen mail-app heeft</li>
+                        <li>donker, en licht voor wie dat liever heeft</li>
                     </ul>
                 </div>
             </div>
@@ -171,38 +195,35 @@
                 <div class="rise"><dd>2</dd><dt>kleuren</dt></div>
                 <div class="rise"><dd>0</dd><dt>build-stappen</dt></div>
             </dl>
-            <h2>Van klik naar mail</h2>
-            <ol class="steps">
-                <li class="rise"><h3>Klik</h3><p>De laatste link opent meteen je mail-app.</p></li>
-                <li class="rise"><h3>Niets gebeurd?</h3><p>De pagina merkt dat er geen app opende en toont een kaartje.</p></li>
-                <li class="rise"><h3>Hulp</h3><p>Dat kaartje leidt naar een pagina met mijn adres en gratis mail-apps.</p></li>
-                <li class="rise"><h3>Kopieer</h3><p>Eén klik en het adres staat klaar om te plakken in je webmail.</p></li>
-            </ol>
+            <!-- the number on the left counts along with the steps -->
+            <div class="steps-band">
+                <div class="steps-side"><h2>Van klik naar mail</h2></div>
+                <ol class="steps">
+                    <li><h3>Klik</h3><p>De laatste link opent meteen je mail-app.</p></li>
+                    <li><h3>Niets gebeurd?</h3><p>De pagina merkt dat er geen app opende en toont een kaartje.</p></li>
+                    <li><h3>Hulp</h3><p>Dat kaartje leidt naar een pagina met mijn adres en gratis mail-apps.</p></li>
+                    <li><h3>Kopieer</h3><p>Eén klik en het adres staat klaar om te plakken in je webmail.</p></li>
+                </ol>
+            </div>
             <h2>Onder de motorkap</h2>
             <div class="details">
-                <div class="rise"><h3>Gedeeld</h3><p>De cursor, de preloader, de knoppen en de overgang zijn dezelfde scripts als op mijn portfolio.</p></div>
-                <div class="rise"><h3>Titel</h3><p>Het woord bestaat uit duizenden losse blokjes. Ze vliegen binnen als de pagina opent en maken plaats voor je muis.</p></div>
-                <div class="rise"><h3>Telefoon</h3><p>Alles past van een kleine telefoon tot een breed scherm. Op een aanraakscherm verdwijnt de eigen cursor.</p></div>
-                <div class="rise"><h3>Online</h3><p>Elke push staat meteen live op GitHub Pages.</p></div>
+                <div><h3>Gedeeld</h3><p>De cursor, de preloader, de knoppen en de overgang zijn dezelfde scripts als op mijn portfolio.</p></div>
+                <div><h3>Titel</h3><p>Het woord bestaat uit duizenden losse blokjes. Ze vliegen binnen als de pagina opent en maken plaats voor je muis.</p></div>
+                <div><h3>Telefoon</h3><p>Alles past van een kleine telefoon tot een breed scherm. Op een aanraakscherm verdwijnt de eigen cursor.</p></div>
+                <div><h3>Online</h3><p>Elke push staat meteen live op GitHub Pages.</p></div>
             </div>
         </section>
 
         <nav class="band page-links is-joined" aria-label="Links">
-            <a class="link-row" href="https://contact.errornoslash.be" target="_blank" rel="noopener">
-                <span><b class="link-name">Live</b><small class="link-url">contact.errornoslash.be</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+            <a class="link-row is-next" href="docs.html">
+                <span><small class="link-url">volgende</small><b class="link-name">Docs</b></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
             </a>
-            <a class="link-row" href="https://github.com/ErrorNoSlash/Contact" target="_blank" rel="noopener">
-                <span><b class="link-name">Code</b><small class="link-url">github.com/ErrorNoSlash/Contact</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
-            <a class="link-row" href="https://docs.errornoslash.be/contact/" target="_blank" rel="noopener">
-                <span><b class="link-name">Docs</b><small class="link-url">docs.errornoslash.be/contact</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
-            <a class="link-row" href="index.html">
-                <span><b class="link-name">Alle projecten</b><small class="link-url">~/projecten</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
-            <a class="link-row" href="docs.html">
-                <span><b class="link-name">Volgende</b><small class="link-url">docs/</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
+            <div class="page-go">
+                <a class="button is-back" href="index.html"><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg> terug</a>
+                <a class="button is-filled" href="https://contact.errornoslash.be" target="_blank" rel="noopener">live <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                <a class="button" href="https://github.com/ErrorNoSlash/Contact" target="_blank" rel="noopener">code <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                <a class="button" href="https://docs.errornoslash.be/contact/" target="_blank" rel="noopener">docs <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            </div>
         </nav>
         </main>
 

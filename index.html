@@ -42,6 +42,8 @@
 
     <link rel="stylesheet" href="styles/normalize.css">
     <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/contact.css">
+    <link rel="stylesheet" href="styles/galaxy.css">
 
     <!-- fonts -->
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -56,6 +58,8 @@
 
     <!-- scripts -->
     <script src="scripts/helpers.js" defer></script>
+    <script src="scripts/lenis.min.js" defer></script>
+    <script src="scripts/smoothScroll.js" defer></script>
     <script src="scripts/pageTransition.js" defer></script>
     <script src="scripts/preloader.js" defer></script>
     <script src="scripts/getYear.js" defer></script>
@@ -65,9 +69,14 @@
     <script src="scripts/astronautPicture.js" defer></script>
     <script src="scripts/heroParticles.js" defer></script>
     <script src="scripts/heroName.js" defer></script>
+    <script src="scripts/morphText.js" defer></script>
+    <script src="scripts/magnetButton.js" defer></script>
     <script src="scripts/magneticCarousel.js" defer></script>
     <script src="scripts/arrowReveal.js" defer></script>
     <script src="scripts/scroll.js" defer></script>
+    <script src="scripts/titleWeight.js" defer></script>
+    <script src="scripts/pixelNight.js" defer></script>
+    <script src="scripts/nightEnd.js" defer></script>
     <script src="scripts/radialReveal.js" defer></script>
     <script src="scripts/directionHover.js" defer></script>
     <script src="scripts/ledTicker.js" defer></script>
@@ -77,11 +86,17 @@
     <script src="scripts/wakeProgress.js" defer></script>
     <script src="scripts/navFold.js" defer></script>
     <script src="scripts/localTime.js" defer></script>
+    <script src="scripts/glProgram.js" defer></script>
     <script src="scripts/pixelDistortion.js" defer></script>
     <script src="scripts/copy.js" defer></script>
     <script src="scripts/labelInput.js" defer></script>
     <script src="scripts/mailComposer.js" defer></script>
     <script src="scripts/statusPicker.js" defer></script>
+    <script src="scripts/flyThrough.js" defer></script>
+    <script src="scripts/galaxy.js" defer></script>
+    <script src="scripts/galaxyDoor.js" defer></script>
+    <script src="scripts/constellation.js" defer></script>
+    <script src="scripts/footerLinks.js" defer></script>
     <script src="scripts/popup.js" defer></script>
     <script src="scripts/popupMorph.js" defer></script>
     <script src="scripts/card.js" defer></script>
@@ -150,11 +165,16 @@
             <h1 class="hero-name" data-build><span class="sr-only">Dias Stas</span><svg id="name-art" aria-hidden="true"></svg></h1>
             <canvas class="hero-particles" id="particles" aria-hidden="true"></canvas>
             <div class="hero-foot">
-                <p class="hero-intro">front-end developer — ik bouw <mark>websites</mark>, mobiele apps &amp; software.</p>
-                <div class="hero-actions">
-                    <a class="button is-filled" href="#projecten">bekijk projecten</a>
-                    <a class="button" href="#contact">mail me</a>
+                <!-- two sides of an arch, change the words in data-words (morphText.js) -->
+                <div class="hero-side">
+                    <p class="hero-intro">front-end developer —<br> ik bouw <mark data-words="websites, mobiele apps, software, servers, plugins">websites</mark></p>
+                    <a class="button is-filled" data-magnet href="#projecten">bekijk projecten</a>
                 </div>
+                <div class="hero-side">
+                    <p class="hero-intro">vanuit belgië —<br> open voor <mark data-words="jouw project, een vraag, praten over code">jouw project</mark></p>
+                    <a class="button" data-magnet href="#contact">mail me</a>
+                </div>
+                <svg class="morph-filter" aria-hidden="true"><filter id="morph-melt"><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 25 -9" result="melt"/><feComposite in="SourceGraphic" in2="melt" operator="atop"/></filter></svg>
             </div>
         </section>
 
@@ -263,91 +283,96 @@
             </div>
         </section>
 
-        <section class="screen band full invert" id="contact" data-command='mail -s "hallo" dias.stas@pm.me' aria-label="Contact">
+        <!-- the end of the page: grey first, then by itself the screen shrinks into a frame, the night comes up and the footer shows (nightEnd.js) -->
+        <section class="screen band invert" id="contact" data-command='mail -s "hallo" dias.stas@pm.me' aria-label="Contact">
             <canvas class="block-edge" aria-hidden="true"></canvas>
-            <div class="band-head">
-                <h2>Zeg hallo</h2>
-            </div>
-            <div class="contact">
-                <form class="window mail rise" id="mail-composer" data-mail="dias.stas@pm.me" aria-label="Schrijf een mail">
-                    <div class="window-bar"><span>nieuw bericht</span></div>
-                    <p class="field"><span>aan</span><b>dias.stas@pm.me</b></p>
-                    <!-- the empty placeholder shows the css if the field is filled in -->
-                    <div class="label-field">
-                        <input id="mail-subject" name="subject" type="text" placeholder=" " data-default="hallo!" aria-label="onderwerp" autocomplete="off" maxlength="80">
-                        <span class="label-gap" aria-hidden="true"></span>
-                        <label for="mail-subject">onderwerp</label>
-                    </div>
-                    <div class="label-field is-message">
-                        <textarea id="mail-body" name="body" rows="2" placeholder=" " aria-label="bericht"></textarea>
-                        <span class="label-gap" aria-hidden="true"></span>
-                        <label for="mail-body">bericht</label>
-                    </div>
-                    <div class="mail-foot">
-                        <code>$ mail -s "<span id="compose-preview">hallo!</span>" dias.stas@pm.me</code>
-                        <button class="button is-filled" type="submit">verstuur <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
-                    </div>
-                </form>
-                <div class="direct rise">
-                    <!-- my address, the details and the signature -->
-                    <p class="direct-lead">Heb je een project, een vraag of gewoon zin om te praten over code?</p>
-                    <div class="direct-mail">
-                        <b>dias.stas@pm.me</b>
-                        <button class="button" type="button" data-copy="dias.stas@pm.me" aria-live="polite" data-copied="gekopieerd" data-copy-failed="lukt niet hier">kopieer</button>
-                        <a class="button" href="mailto:dias.stas@pm.me">open mail <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
-                    </div>
-                    <div class="status">
-                        <!-- the dot opens into three subjects -->
-                        <div class="status-head">
-                            <div class="status-picker" id="status-picker" role="radiogroup" aria-label="Waarover wil je praten?">
-                                <img src="images/pfp-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
-                                <div class="status-pill">
-                                    <button type="button" role="radio" style="--i: 0" aria-checked="true" tabindex="0" aria-label="een project" data-line="open voor nieuwe projecten" data-subject="nieuw project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5"/></svg></button>
-                                    <button type="button" role="radio" style="--i: 1" aria-checked="false" tabindex="-1" aria-label="een vraag" data-line="open voor vragen" data-subject="een vraag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9a4 4 0 1 1 5.6 3.7c-1 .5-1.6 1.200-1.600 2.300M12 19.200v.1"/></svg></button>
-                                    <button type="button" role="radio" style="--i: 2" aria-checked="false" tabindex="-1" aria-label="praten over code" data-line="open voor een praatje" data-subject="praten over code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8.500L7 20v-4H4z"/></svg></button>
-                                </div>
-                                <span class="status-tip" aria-hidden="true">een project</span>
-                            </div>
-                            <h3 id="status-text" aria-live="polite">open voor nieuwe projecten</h3>
-                        </div>
-                        <dl>
-                            <div><dt>reactie</dt><dd>binnen 24 uur</dd></div>
-                            <div><dt>locatie</dt><dd>belgië</dd></div>
-                            <div><dt>mijn tijd</dt><dd id="local-time">--:--</dd></div>
-                            <div><dt>talen</dt><dd>nl · en</dd></div>
-                        </dl>
-                    </div>
-                <!-- the signature, writes itself -->
-                <button class="signature" type="button" aria-label="Handtekening van Dias Stas, zet hem opnieuw"><svg viewBox="-22 -314 1385 369" aria-hidden="true"><defs><mask id="sign-0" maskUnits="userSpaceOnUse" x="-22" y="-314" width="1385" height="369"><g transform="translate(0 0)"><path d="M149-115l4 2 18 0 6 1 5 4 4 7 2 6 1 11-4 48 0 13 3 11 3 6 5 3 5 2 10-1 10-4 15-10 13-13 28-30 8-11 3-9 6-4 11-8 2-8 21-31 13-22 20-37 16-38 4-19 2-15-1-8-4-10-5-5-7-3-17 1-20 6-22 12-19 15-19 20-14 18-18 30-10 22-7 22-2 20 2 13 7 12 10 9 11 5 10 2 27-1 3 1" stroke-width="27" pathLength="1" style="--at:0.00s;--time:0.46s"/><path d="M304-90l1 1 8-1 10-4 17-9 50-28 11-5 12-3" stroke-width="18" pathLength="1" style="--at:0.46s;--time:0.07s"/><path d="M296-285l-6 0-7 3-16 11-24 23-20 23-21 28-47 68-4 6-2 8-5 4-8 11-7 6-3 8-23 34-19 27-23 27-11 11-15 10-8 3-9 1-6-1-2-5 4-16 8-11 10-14 26-27 39-33 22-14 6-2 4 2" stroke-width="24" pathLength="1" style="--at:0.53s;--time:0.34s"/></g><rect x="-22" y="-314" width="1385" height="369" style="--at:0.87s"/></mask><mask id="sign-1" maskUnits="userSpaceOnUse" x="-22" y="-314" width="1385" height="369"><g transform="translate(315 0)"><path d="M62-75l-22 28-12 20-5 20 2 2 3 1 12-2 13-7 32-23 41-31" stroke-width="28" pathLength="1" style="--at:0.87s;--time:0.11s"/><path d="M79-102l9-11" stroke-width="21" pathLength="1" style="--at:0.98s;--time:0.01s"/></g><rect x="-22" y="-314" width="1385" height="369" style="--at:0.98s"/></mask><mask id="sign-2" maskUnits="userSpaceOnUse" x="-22" y="-314" width="1385" height="369"><g transform="translate(390 0)"><path d="M59-21l11-14 8-7" stroke-width="19" pathLength="1" style="--at:0.98s;--time:0.02s"/><path d="M87-51l9-6 7-8 4-11 0-3-4-4-6-1-13 2-10 3-11 6-10 7-15 13-12 13-10 15-4 15 3 3 4 1 11-3 18-11 9-2 1 1 0 17 4 4 7-1 8-1 7-4 20-11 65-49" stroke-width="31" pathLength="1" style="--at:1.00s;--time:0.20s"/></g><rect x="-22" y="-314" width="1385" height="369" style="--at:1.20s"/></mask><mask id="sign-3" maskUnits="userSpaceOnUse" x="-22" y="-314" width="1385" height="369"><g transform="translate(510 0)"><path d="M8-9l1 4 4 4 4 2 5 1 7-1 4-2 11-12 5-29 2-17 13-25" stroke-width="19" pathLength="1" style="--at:1.20s;--time:0.07s"/><path d="M50-59l-4-1-7 2-8 7-2 4" stroke-width="17" pathLength="1" style="--at:1.27s;--time:0.01s"/><path d="M45-13l4 2 6-2 4-2 31-21 40-30" stroke-width="18" pathLength="1" style="--at:1.28s;--time:0.06s"/></g><rect x="-22" y="-314" width="1385" height="369" style="--at:1.34s"/></mask><mask id="sign-4" maskUnits="userSpaceOnUse" x="-22" y="-314" width="1385" height="369"><g transform="translate(670 0)"><path d="M16 7l26-6 24-8 40-17 26-12 3-3 5 0 49-28 5-8 7-2 10 0 7-2 6-8 60-38 14-4 22-26 13-4 40-31 34-30 11-11 14-16 7-12 3-8 2-10-2-6-4-2-12 1-10 3-9 5-11 7-16 15-18 22-18 28-19 31-2 6-3 11" stroke-width="24" pathLength="1" style="--at:1.34s;--time:0.40s"/><path d="M297-128l-2 11-14 25-2 9-9 6-3 9-12 20-14 17-11 12-8 7-9 6-14 4-12-1-10-3-10-5-10-8-13-14-3-6" stroke-width="21" pathLength="1" style="--at:1.74s;--time:0.13s"/><path d="M136-40l-2-5-17-22-3-11-1-1-10-3-12-1-25-4-24-6-18-8-10-8-2-5-1-6 3-7 3-3 6-2 9-1 10 1 9 2 15 7 16 12 16 18 4 10" stroke-width="24" pathLength="1" style="--at:1.87s;--time:0.15s"/><path d="M114-78l4-2 36 2 36 1 4 1" stroke-width="15" pathLength="1" style="--at:2.02s;--time:0.04s"/><path d="M219-79l4 2 38-2 6 0 3 2" stroke-width="15" pathLength="1" style="--at:2.06s;--time:0.03s"/><path d="M279-83l3 2 8 0 47-6 25-6 4-3" stroke-width="15" pathLength="1" style="--at:2.09s;--time:0.05s"/></g><rect x="-22" y="-314" width="1385" height="369" style="--at:2.14s"/></mask><mask id="sign-5" maskUnits="userSpaceOnUse" x="-22" y="-314" width="1385" height="369"><g transform="translate(1013 0)"><path d="M38-159l8-4 39-7 64-6 27-1 66 0 23 2" stroke-width="41" pathLength="1" style="--at:2.14s;--time:0.13s"/><path d="M129-174l-1 11-4 8-58 68-18 24-13 19-9 18-3 18 1 3 1 1 8 0 7-2 11-6 33-22 42-33" stroke-width="24" pathLength="1" style="--at:2.27s;--time:0.18s"/></g><rect x="-22" y="-314" width="1385" height="369" style="--at:2.45s"/></mask><mask id="sign-6" maskUnits="userSpaceOnUse" x="-22" y="-314" width="1385" height="369"><g transform="translate(1089 0)"><path d="M59-21l11-14 8-7" stroke-width="19" pathLength="1" style="--at:2.45s;--time:0.02s"/><path d="M87-51l9-6 7-8 4-11 0-3-4-4-6-1-13 2-10 3-11 6-10 7-15 13-12 13-10 15-4 15 3 3 4 1 11-3 18-11 9-2 1 1 0 17 4 4 7-1 8-1 7-4 20-11 65-49" stroke-width="31" pathLength="1" style="--at:2.46s;--time:0.20s"/></g><rect x="-22" y="-314" width="1385" height="369" style="--at:2.66s"/></mask><mask id="sign-7" maskUnits="userSpaceOnUse" x="-22" y="-314" width="1385" height="369"><g transform="translate(1209 0)"><path d="M8-9l1 4 4 4 4 2 5 1 7-1 4-2 11-12 5-29 2-17 13-25" stroke-width="19" pathLength="1" style="--at:2.66s;--time:0.07s"/><path d="M50-59l-4-1-7 2-8 7-2 4" stroke-width="17" pathLength="1" style="--at:2.73s;--time:0.01s"/><path d="M45-13l4 2 6-2 4-2 31-21 40-30" stroke-width="18" pathLength="1" style="--at:2.74s;--time:0.06s"/></g><rect x="-22" y="-314" width="1385" height="369" style="--at:2.80s"/></mask></defs><path d="M0 0m207-6l0 0q11 0 31-19q20-19 44-50l0 0q-12 2-23 2l0 0q-26 0-38-12q-13-12-13-34q0-23 15-53q15-30 36-57q22-26 51-44q28-19 53-19l0 0q27 0 27 29q0 29-23 76q-23 47-57 94l0 0q25-10 52-27q26-17 35-22q9-4 13-4q4 0 7 2q3 2 3 5l0 0q0 6-13 8q-13 3-49 23q-36 21-58 28l0 0q-28 38-55 62q-27 23-43 23l0 0q-24 0-24-33l0 0q0-9 2-27q2-17 2-22l0 0q0-31-18-31l0 0q-7 0-15 2l0 0q-23 34-37 54q-14 19-33 42l0 0q-37 43-67 43l0 0q-12 0-12-9l0 0q0-18 44-61q44-44 86-68l0 0q25-38 40-60q14-21 36-51q23-29 41-48l0 0q27-26 45-26l0 0q8 0 8 4l0 0q0 3-2 4l0 0q-6 3-9 5l0 0q-32 21-69 69l0 0q-24 32-64 91l0 0q8-2 15-2q8 0 14 3q5 3 8 9l0 0q4 10 4 24l0 0l-5 54q0 23 15 23zm72-80l0 0q6 0 12-1l0 0q35-47 60-97q25-49 25-74q0-25-21-25l0 0q-25 0-56 26q-30 26-50 62q-21 37-21 65l0 0q0 44 51 44zm-255 108l0 0q15 0 38-29q22-28 61-87l0 0q-35 21-71 58q-35 37-35 52l0 0q0 6 7 6z" mask="url(#sign-0)"/><path d="M315 0m88-121q4 0 6 3q2 2 2 6q0 5-6 12q-6 6-10 6q-5 0-7-2q-2-3-2-6q0-4 7-11q6-8 10-8zm24 61l9-7q3-2 5-2q2 0 2 3l0 0l0 1q1 0-22 17q-23 18-49 36q-26 17-33 17l0 0q-12 0-12-9l0 0q0-12 20-44q20-32 30-32l0 0q6 0 6 5q0 5-18 28q-18 23-18 33l0 0q0 6 4 6q4 0 21-11l0 0q30-20 55-41l0 0z" mask="url(#sign-1)"/><path d="M390 0m86-48l0 0q-2 0-2-2q0-2 2-4l0 0q14-11 14-20l0 0q0-5-10-6l0 0q-18 0-43 26q-25 26-25 38l0 0q0 5 5 5q5 0 13-7l0 0q8-5 28-24l0 0q5-5 10-5l0 0q5 0 5 5l0 0q0 2-1 4q-1 1-4 5q-4 3-6 7l0 0q-7 10-7 13l0 0q0 8 6 8l0 0q9 0 32-15q23-16 42-31l0 0l19-15q3-2 6-2q2 0 2 2l0 0l0 1q-31 26-65 49q-34 23-45 23l0 0q-13 0-13-14l0 0q0-3 1-6q2-3 2-4q0-1-1-1l0 0q-1 0-16 10q-14 11-24 11q-11 0-11-11q0-11 15-30q15-19 40-35q25-15 49-15l0 0q6 0 10 2q4 3 4 9q0 6-12 17q-12 12-20 12z" mask="url(#sign-2)"/><path d="M510 0m113-58l11-8q3-2 5-2q3 0 3 2l0 0l0 1q-31 26-65 49q-35 23-44 23q-9 0-15-4q-6-3-6-7q0-5 2-8q2-3 4-3q2 0 7 6q5 7 9 7l0 0q9 0 14-20q6-20 6-27q0-7-1-7q-1 0-2 0l0 0l-12 10l-1-6q25-20 29-27l0 0q2-7 7-7l0 0q2 0 2 2q0 2-2 9q-3 7-8 30q-4 23-4 27q0 3 2 3l0 0q28-17 59-43l0 0z" mask="url(#sign-3)"/><path d="M670 0m130-40l0 0q-10-12-25-35l0 0q-105-11-105-44l0 0q0-8 8-13q8-4 24-4l0 0q40 0 79 50l0 0q40 4 91 4l0 0l4 0q52-30 96-62l0 0q18-32 31-54q13-21 32-44l0 0q37-48 78-48l0 0q11 0 11 10l0 0q0 23-38 61q-39 37-102 81l0 0q-20 36-29 53l0 0q56-4 81-13l0 0l1 0q1 0 1 2q0 2-2 6l0 0q-30 9-87 14l0 0q-21 38-42 58q-20 21-40 21l0 0q-33 0-62-37l0 0q-57 29-101 44l0 0q-6 2-14 2q-8 0-8-6l0 0q0-3 3-5q3-3 9-3l0 0q32 0 106-38zm76-32l0 0q-30 18-60 33l0 0q27 33 49 33l0 0q17 0 33-18q16-17 36-50l0 0q-25 2-58 2zm226-208l0 0q-28 0-56 37l0 0q-23 31-50 82l0 0q50-37 80-68q31-30 31-47l0 0q0-4-5-4zm-413 159l0 0q0 23 77 33l0 0q-31-41-62-41l0 0q-15 0-15 8zm123 76l0 0q24-13 47-27l0 0l-1 0q-35 0-68-2l0 0q16 21 22 29zm149-78l0 0q-22 14-67 41l0 0q30 0 45-2l0 0q7-13 22-39z" mask="url(#sign-4)"/><path d="M1013 0m260-170l0 0l-57-2q-35 0-70 2l0 0l2 8q0 5-26 34q-26 29-52 63q-26 34-26 51l0 0q0 6 5 6q4 0 21-11l0 0q30-20 55-41l0 0l9-7q3-2 5-2q2 0 2 3l0 0l0 1q2 0-21 17q-23 18-50 36q-26 17-33 17l0 0q-11 0-11-10l0 0q0-15 17-42q17-27 37-51q20-24 38-45q19-21 20-26l0 0q-44 4-67 10l0 0l-8 1q-4 1-4 6l0 0q0 3-5 3q-6 0-14-3q-8-2-8-7q0-5 8-7l0 0q59-10 84-12q25-2 33-3q8-1 25-1q18 0 24 0l0 0q18-1 42-1q24 0 29 2q6 2 6 7l0 0q0 4-10 4z" mask="url(#sign-5)"/><path d="M1089 0m86-48l0 0q-2 0-2-2q0-2 2-4l0 0q14-11 14-20l0 0q0-5-10-6l0 0q-18 0-43 26q-25 26-25 38l0 0q0 5 5 5q5 0 13-7l0 0q8-5 28-24l0 0q5-5 10-5l0 0q5 0 5 5l0 0q0 2-1 4q-1 1-4 5q-4 3-6 7l0 0q-7 10-7 13l0 0q0 8 6 8l0 0q9 0 32-15q23-16 42-31l0 0l19-15q3-2 6-2q2 0 2 2l0 0l0 1q-31 26-65 49q-34 23-45 23l0 0q-13 0-13-14l0 0q0-3 1-6q2-3 2-4q0-1-1-1l0 0q-1 0-16 10q-14 11-24 11q-11 0-11-11q0-11 15-30q15-19 40-35q25-15 49-15l0 0q6 0 10 2q4 3 4 9q0 6-12 17q-12 12-20 12z" mask="url(#sign-6)"/><path d="M1209 0m113-58l11-8q3-2 5-2q3 0 3 2l0 0l0 1q-31 26-65 49q-35 23-44 23q-9 0-15-4q-6-3-6-7q0-5 2-8q2-3 4-3q2 0 7 6q5 7 9 7l0 0q9 0 14-20q6-20 6-27q0-7-1-7q-1 0-2 0l0 0l-12 10l-1-6q25-20 29-27l0 0q2-7 7-7l0 0q2 0 2 2q0 2-2 9q-3 7-8 30q-4 23-4 27q0 3 2 3l0 0q28-17 59-43l0 0z" mask="url(#sign-7)"/></svg></button>
+            <div class="night-scene full">
+                <!-- an eclipse over the sea, only on big screens (pixelNight.js) -->
+                <canvas class="footer-night" aria-hidden="true"></canvas>
+                <!-- the door to the galaxy (galaxyDoor.js), the ring in it opens a mail -->
+                <div class="moon">
+                    <button class="moon-door" type="button" aria-label="Ga in de zon">
+                        <!-- an orbit along the edge of the sun, the words are a part of it -->
+                        <svg class="moon-orbit" viewBox="0 0 200 200" aria-hidden="true">
+                            <path id="moon-words" d="M17.5 100a82.5 82.5 0 0 0 165 0" fill="none"/>
+                            <path class="moon-line" d="M41.5 154.6a80 80 0 1 1 117 0"/>
+                            <path class="moon-star" d="M46.5 154.2l1.2 4.8 4.8 1.2-4.8 1.2-1.2 4.8-1.2-4.8-4.8-1.2 4.8-1.2zM153.5 154.2l1.2 4.8 4.8 1.2-4.8 1.2-1.2 4.8-1.2-4.8-4.8-1.2 4.8-1.2z"/>
+                            <circle class="moon-dot" cx="100" cy="20" r="2.4"/>
+                            <path class="moon-under" d="M65.5 179.3a86.5 86.5 0 0 0 69 0" pathLength="1"/>
+                            <text><textPath href="#moon-words" startOffset="50%">ga binnen</textPath></text>
+                        </svg>
+                    </button>
+                    <a class="moon-ring" data-magnet href="mailto:dias.stas@pm.me" aria-label="Schrijf me een mail"><svg aria-hidden="true"><use href="#icon-mail"/></svg></a>
+                </div>
+                <div class="band-head">
+                    <h2>Zeg hallo</h2>
+                    <p>Heb je een project, een vraag of gewoon zin om te praten over code?</p>
+                </div>
+                <!-- my clock, in the reflection (localTime.js) -->
+                <div class="my-time">
+                    <b id="local-time">--:--</b>
+                    <p><span id="local-part"></span><span id="local-ahead"></span></p>
                 </div>
             </div>
-            <footer class="contact-end" role="contentinfo">
-            <nav class="socials" aria-label="Socials in de footer">
-                <a class="icon-link" href="https://blog.errornoslash.be/" target="_blank" rel="noopener" aria-label="Blog" title="Blog">
-                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-blog"/></svg><span class="icon-text"><span class="icon-label">Blog</span><small class="icon-handle">blog.errornoslash.be</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-                </a>
-                <a class="icon-link" href="https://github.com/ErrorNoSlash" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
-                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-github"/></svg><span class="icon-text"><span class="icon-label">GitHub</span><small class="icon-handle">ErrorNoSlash</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-                </a>
-                <a class="icon-link" href="https://gitlab.com/ErrorN0Slash/" target="_blank" rel="noopener" aria-label="GitLab" title="GitLab">
-                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-gitlab"/></svg><span class="icon-text"><span class="icon-label">GitLab</span><small class="icon-handle">ErrorN0Slash</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-                </a>
-                <a class="icon-link" href="https://mastodon.social/@slashy" target="_blank" rel="me noopener" aria-label="Mastodon" title="Mastodon">
-                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-mastodon"/></svg><span class="icon-text"><span class="icon-label">Mastodon</span><small class="icon-handle">@slashy</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-                </a>
-                <a class="icon-link" href="mailto:dias.stas@pm.me" aria-label="Mail" title="Mail">
-                    <svg viewBox="0 0 256 256" aria-hidden="true"><use href="#icon-mail"/></svg><span class="icon-text"><span class="icon-label">Mail</span><small class="icon-handle">dias.stas@pm.me</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-                </a>
-            </nav>
-                <div class="footer-foot">
-                <span>Dias Stas ©<span id="year"></span></span>
+            <span class="night-frame" aria-hidden="true"></span>
+            <footer class="footer-foot">
+                <!-- the signature, writes itself -->
+                <span class="footer-sign"><button class="signature" type="button" aria-label="Handtekening van Dias Stas, zet hem opnieuw"><svg viewBox="-22 -314 1385 369" aria-hidden="true"><defs><mask id="sign-0" maskUnits="userSpaceOnUse" x="-22" y="-314" width="1385" height="369"><g transform="translate(0 0)"><path d="M149-115l4 2 18 0 6 1 5 4 4 7 2 6 1 11-4 48 0 13 3 11 3 6 5 3 5 2 10-1 10-4 15-10 13-13 28-30 8-11 3-9 6-4 11-8 2-8 21-31 13-22 20-37 16-38 4-19 2-15-1-8-4-10-5-5-7-3-17 1-20 6-22 12-19 15-19 20-14 18-18 30-10 22-7 22-2 20 2 13 7 12 10 9 11 5 10 2 27-1 3 1" stroke-width="27" pathLength="1" style="--at:0.00s;--time:0.46s"/><path d="M304-90l1 1 8-1 10-4 17-9 50-28 11-5 12-3" stroke-width="18" pathLength="1" style="--at:0.46s;--time:0.07s"/><path d="M296-285l-6 0-7 3-16 11-24 23-20 23-21 28-47 68-4 6-2 8-5 4-8 11-7 6-3 8-23 34-19 27-23 27-11 11-15 10-8 3-9 1-6-1-2-5 4-16 8-11 10-14 26-27 39-33 22-14 6-2 4 2" stroke-width="24" pathLength="1" style="--at:0.53s;--time:0.34s"/></g><rect x="-22" y="-314" width="1385" height="369" style="--at:0.87s"/></mask><mask id="sign-1" maskUnits="userSpaceOnUse" x="-22" y="-314" width="1385" height="369"><g transform="translate(315 0)"><path d="M62-75l-22 28-12 20-5 20 2 2 3 1 12-2 13-7 32-23 41-31" stroke-width="28" pathLength="1" style="--at:0.87s;--time:0.11s"/><path d="M79-102l9-11" stroke-width="21" pathLength="1" style="--at:0.98s;--time:0.01s"/></g><rect x="-22" y="-314" width="1385" height="369" style="--at:0.98s"/></mask><mask id="sign-2" maskUnits="userSpaceOnUse" x="-22" y="-314" width="1385" height="369"><g transform="translate(390 0)"><path d="M59-21l11-14 8-7" stroke-width="19" pathLength="1" style="--at:0.98s;--time:0.02s"/><path d="M87-51l9-6 7-8 4-11 0-3-4-4-6-1-13 2-10 3-11 6-10 7-15 13-12 13-10 15-4 15 3 3 4 1 11-3 18-11 9-2 1 1 0 17 4 4 7-1 8-1 7-4 20-11 65-49" stroke-width="31" pathLength="1" style="--at:1.00s;--time:0.20s"/></g><rect x="-22" y="-314" width="1385" height="369" style="--at:1.20s"/></mask><mask id="sign-3" maskUnits="userSpaceOnUse" x="-22" y="-314" width="1385" height="369"><g transform="translate(510 0)"><path d="M8-9l1 4 4 4 4 2 5 1 7-1 4-2 11-12 5-29 2-17 13-25" stroke-width="19" pathLength="1" style="--at:1.20s;--time:0.07s"/><path d="M50-59l-4-1-7 2-8 7-2 4" stroke-width="17" pathLength="1" style="--at:1.27s;--time:0.01s"/><path d="M45-13l4 2 6-2 4-2 31-21 40-30" stroke-width="18" pathLength="1" style="--at:1.28s;--time:0.06s"/></g><rect x="-22" y="-314" width="1385" height="369" style="--at:1.34s"/></mask><mask id="sign-4" maskUnits="userSpaceOnUse" x="-22" y="-314" width="1385" height="369"><g transform="translate(670 0)"><path d="M16 7l26-6 24-8 40-17 26-12 3-3 5 0 49-28 5-8 7-2 10 0 7-2 6-8 60-38 14-4 22-26 13-4 40-31 34-30 11-11 14-16 7-12 3-8 2-10-2-6-4-2-12 1-10 3-9 5-11 7-16 15-18 22-18 28-19 31-2 6-3 11" stroke-width="24" pathLength="1" style="--at:1.34s;--time:0.40s"/><path d="M297-128l-2 11-14 25-2 9-9 6-3 9-12 20-14 17-11 12-8 7-9 6-14 4-12-1-10-3-10-5-10-8-13-14-3-6" stroke-width="21" pathLength="1" style="--at:1.74s;--time:0.13s"/><path d="M136-40l-2-5-17-22-3-11-1-1-10-3-12-1-25-4-24-6-18-8-10-8-2-5-1-6 3-7 3-3 6-2 9-1 10 1 9 2 15 7 16 12 16 18 4 10" stroke-width="24" pathLength="1" style="--at:1.87s;--time:0.15s"/><path d="M114-78l4-2 36 2 36 1 4 1" stroke-width="15" pathLength="1" style="--at:2.02s;--time:0.04s"/><path d="M219-79l4 2 38-2 6 0 3 2" stroke-width="15" pathLength="1" style="--at:2.06s;--time:0.03s"/><path d="M279-83l3 2 8 0 47-6 25-6 4-3" stroke-width="15" pathLength="1" style="--at:2.09s;--time:0.05s"/></g><rect x="-22" y="-314" width="1385" height="369" style="--at:2.14s"/></mask><mask id="sign-5" maskUnits="userSpaceOnUse" x="-22" y="-314" width="1385" height="369"><g transform="translate(1013 0)"><path d="M38-159l8-4 39-7 64-6 27-1 66 0 23 2" stroke-width="41" pathLength="1" style="--at:2.14s;--time:0.13s"/><path d="M129-174l-1 11-4 8-58 68-18 24-13 19-9 18-3 18 1 3 1 1 8 0 7-2 11-6 33-22 42-33" stroke-width="24" pathLength="1" style="--at:2.27s;--time:0.18s"/></g><rect x="-22" y="-314" width="1385" height="369" style="--at:2.45s"/></mask><mask id="sign-6" maskUnits="userSpaceOnUse" x="-22" y="-314" width="1385" height="369"><g transform="translate(1089 0)"><path d="M59-21l11-14 8-7" stroke-width="19" pathLength="1" style="--at:2.45s;--time:0.02s"/><path d="M87-51l9-6 7-8 4-11 0-3-4-4-6-1-13 2-10 3-11 6-10 7-15 13-12 13-10 15-4 15 3 3 4 1 11-3 18-11 9-2 1 1 0 17 4 4 7-1 8-1 7-4 20-11 65-49" stroke-width="31" pathLength="1" style="--at:2.46s;--time:0.20s"/></g><rect x="-22" y="-314" width="1385" height="369" style="--at:2.66s"/></mask><mask id="sign-7" maskUnits="userSpaceOnUse" x="-22" y="-314" width="1385" height="369"><g transform="translate(1209 0)"><path d="M8-9l1 4 4 4 4 2 5 1 7-1 4-2 11-12 5-29 2-17 13-25" stroke-width="19" pathLength="1" style="--at:2.66s;--time:0.07s"/><path d="M50-59l-4-1-7 2-8 7-2 4" stroke-width="17" pathLength="1" style="--at:2.73s;--time:0.01s"/><path d="M45-13l4 2 6-2 4-2 31-21 40-30" stroke-width="18" pathLength="1" style="--at:2.74s;--time:0.06s"/></g><rect x="-22" y="-314" width="1385" height="369" style="--at:2.80s"/></mask></defs><path d="M0 0m207-6l0 0q11 0 31-19q20-19 44-50l0 0q-12 2-23 2l0 0q-26 0-38-12q-13-12-13-34q0-23 15-53q15-30 36-57q22-26 51-44q28-19 53-19l0 0q27 0 27 29q0 29-23 76q-23 47-57 94l0 0q25-10 52-27q26-17 35-22q9-4 13-4q4 0 7 2q3 2 3 5l0 0q0 6-13 8q-13 3-49 23q-36 21-58 28l0 0q-28 38-55 62q-27 23-43 23l0 0q-24 0-24-33l0 0q0-9 2-27q2-17 2-22l0 0q0-31-18-31l0 0q-7 0-15 2l0 0q-23 34-37 54q-14 19-33 42l0 0q-37 43-67 43l0 0q-12 0-12-9l0 0q0-18 44-61q44-44 86-68l0 0q25-38 40-60q14-21 36-51q23-29 41-48l0 0q27-26 45-26l0 0q8 0 8 4l0 0q0 3-2 4l0 0q-6 3-9 5l0 0q-32 21-69 69l0 0q-24 32-64 91l0 0q8-2 15-2q8 0 14 3q5 3 8 9l0 0q4 10 4 24l0 0l-5 54q0 23 15 23zm72-80l0 0q6 0 12-1l0 0q35-47 60-97q25-49 25-74q0-25-21-25l0 0q-25 0-56 26q-30 26-50 62q-21 37-21 65l0 0q0 44 51 44zm-255 108l0 0q15 0 38-29q22-28 61-87l0 0q-35 21-71 58q-35 37-35 52l0 0q0 6 7 6z" mask="url(#sign-0)"/><path d="M315 0m88-121q4 0 6 3q2 2 2 6q0 5-6 12q-6 6-10 6q-5 0-7-2q-2-3-2-6q0-4 7-11q6-8 10-8zm24 61l9-7q3-2 5-2q2 0 2 3l0 0l0 1q1 0-22 17q-23 18-49 36q-26 17-33 17l0 0q-12 0-12-9l0 0q0-12 20-44q20-32 30-32l0 0q6 0 6 5q0 5-18 28q-18 23-18 33l0 0q0 6 4 6q4 0 21-11l0 0q30-20 55-41l0 0z" mask="url(#sign-1)"/><path d="M390 0m86-48l0 0q-2 0-2-2q0-2 2-4l0 0q14-11 14-20l0 0q0-5-10-6l0 0q-18 0-43 26q-25 26-25 38l0 0q0 5 5 5q5 0 13-7l0 0q8-5 28-24l0 0q5-5 10-5l0 0q5 0 5 5l0 0q0 2-1 4q-1 1-4 5q-4 3-6 7l0 0q-7 10-7 13l0 0q0 8 6 8l0 0q9 0 32-15q23-16 42-31l0 0l19-15q3-2 6-2q2 0 2 2l0 0l0 1q-31 26-65 49q-34 23-45 23l0 0q-13 0-13-14l0 0q0-3 1-6q2-3 2-4q0-1-1-1l0 0q-1 0-16 10q-14 11-24 11q-11 0-11-11q0-11 15-30q15-19 40-35q25-15 49-15l0 0q6 0 10 2q4 3 4 9q0 6-12 17q-12 12-20 12z" mask="url(#sign-2)"/><path d="M510 0m113-58l11-8q3-2 5-2q3 0 3 2l0 0l0 1q-31 26-65 49q-35 23-44 23q-9 0-15-4q-6-3-6-7q0-5 2-8q2-3 4-3q2 0 7 6q5 7 9 7l0 0q9 0 14-20q6-20 6-27q0-7-1-7q-1 0-2 0l0 0l-12 10l-1-6q25-20 29-27l0 0q2-7 7-7l0 0q2 0 2 2q0 2-2 9q-3 7-8 30q-4 23-4 27q0 3 2 3l0 0q28-17 59-43l0 0z" mask="url(#sign-3)"/><path d="M670 0m130-40l0 0q-10-12-25-35l0 0q-105-11-105-44l0 0q0-8 8-13q8-4 24-4l0 0q40 0 79 50l0 0q40 4 91 4l0 0l4 0q52-30 96-62l0 0q18-32 31-54q13-21 32-44l0 0q37-48 78-48l0 0q11 0 11 10l0 0q0 23-38 61q-39 37-102 81l0 0q-20 36-29 53l0 0q56-4 81-13l0 0l1 0q1 0 1 2q0 2-2 6l0 0q-30 9-87 14l0 0q-21 38-42 58q-20 21-40 21l0 0q-33 0-62-37l0 0q-57 29-101 44l0 0q-6 2-14 2q-8 0-8-6l0 0q0-3 3-5q3-3 9-3l0 0q32 0 106-38zm76-32l0 0q-30 18-60 33l0 0q27 33 49 33l0 0q17 0 33-18q16-17 36-50l0 0q-25 2-58 2zm226-208l0 0q-28 0-56 37l0 0q-23 31-50 82l0 0q50-37 80-68q31-30 31-47l0 0q0-4-5-4zm-413 159l0 0q0 23 77 33l0 0q-31-41-62-41l0 0q-15 0-15 8zm123 76l0 0q24-13 47-27l0 0l-1 0q-35 0-68-2l0 0q16 21 22 29zm149-78l0 0q-22 14-67 41l0 0q30 0 45-2l0 0q7-13 22-39z" mask="url(#sign-4)"/><path d="M1013 0m260-170l0 0l-57-2q-35 0-70 2l0 0l2 8q0 5-26 34q-26 29-52 63q-26 34-26 51l0 0q0 6 5 6q4 0 21-11l0 0q30-20 55-41l0 0l9-7q3-2 5-2q2 0 2 3l0 0l0 1q2 0-21 17q-23 18-50 36q-26 17-33 17l0 0q-11 0-11-10l0 0q0-15 17-42q17-27 37-51q20-24 38-45q19-21 20-26l0 0q-44 4-67 10l0 0l-8 1q-4 1-4 6l0 0q0 3-5 3q-6 0-14-3q-8-2-8-7q0-5 8-7l0 0q59-10 84-12q25-2 33-3q8-1 25-1q18 0 24 0l0 0q18-1 42-1q24 0 29 2q6 2 6 7l0 0q0 4-10 4z" mask="url(#sign-5)"/><path d="M1089 0m86-48l0 0q-2 0-2-2q0-2 2-4l0 0q14-11 14-20l0 0q0-5-10-6l0 0q-18 0-43 26q-25 26-25 38l0 0q0 5 5 5q5 0 13-7l0 0q8-5 28-24l0 0q5-5 10-5l0 0q5 0 5 5l0 0q0 2-1 4q-1 1-4 5q-4 3-6 7l0 0q-7 10-7 13l0 0q0 8 6 8l0 0q9 0 32-15q23-16 42-31l0 0l19-15q3-2 6-2q2 0 2 2l0 0l0 1q-31 26-65 49q-34 23-45 23l0 0q-13 0-13-14l0 0q0-3 1-6q2-3 2-4q0-1-1-1l0 0q-1 0-16 10q-14 11-24 11q-11 0-11-11q0-11 15-30q15-19 40-35q25-15 49-15l0 0q6 0 10 2q4 3 4 9q0 6-12 17q-12 12-20 12z" mask="url(#sign-6)"/><path d="M1209 0m113-58l11-8q3-2 5-2q3 0 3 2l0 0l0 1q-31 26-65 49q-35 23-44 23q-9 0-15-4q-6-3-6-7q0-5 2-8q2-3 4-3q2 0 7 6q5 7 9 7l0 0q9 0 14-20q6-20 6-27q0-7-1-7q-1 0-2 0l0 0l-12 10l-1-6q25-20 29-27l0 0q2-7 7-7l0 0q2 0 2 2q0 2-2 9q-3 7-8 30q-4 23-4 27q0 3 2 3l0 0q28-17 59-43l0 0z" mask="url(#sign-7)"/></svg></button><span>©<span id="year"></span></span></span>
                 <span>driven by curiosity</span>
-                <span><a href="#home">top</a></span>
-            </div>
+                <span>
+                    <span class="footer-links">
+                        <a class="footer-links-word" href="https://contact.errornoslash.be/">links</a>
+                        <!-- my socials, they slide out of "links" -->
+                        <span class="footer-links-icons">
+                            <a class="social" style="--i: 4" href="https://blog.errornoslash.be/" target="_blank" rel="noopener" aria-label="Blog"><svg aria-hidden="true"><use href="#icon-blog"/></svg></a>
+                            <a class="social" style="--i: 3" href="https://github.com/ErrorNoSlash" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#icon-github"/></svg></a>
+                            <a class="social" style="--i: 2" href="https://gitlab.com/ErrorN0Slash/" target="_blank" rel="noopener" aria-label="GitLab"><svg aria-hidden="true"><use href="#icon-gitlab"/></svg></a>
+                            <a class="social" style="--i: 1" href="https://mastodon.social/@slashy" target="_blank" rel="me noopener" aria-label="Mastodon"><svg aria-hidden="true"><use href="#icon-mastodon"/></svg></a>
+                            <a class="social" style="--i: 0" href="mailto:dias.stas@pm.me" aria-label="Mail"><svg aria-hidden="true"><use href="#icon-mail"/></svg></a>
+                        </span>
+                    </span>
+                    <a href="#home">top</a>
+                </span>
             </footer>
         </section>
         </main>
 
+    </div>
+
+    <!-- inside the moon: a galaxy with the mail form (galaxy.js) -->
+    <div class="galaxy" id="galaxy" role="dialog" aria-modal="true" aria-label="Schrijf me een mail" inert>
+        <canvas class="galaxy-stars" aria-hidden="true"></canvas>
+        <div class="far-stars is-bear" data-stars="bear" aria-hidden="true"><small>grote beer</small></div>
+        <div class="far-stars is-goat" data-stars="goat" aria-hidden="true"><small>steenbok</small></div>
+        <button class="star-button galaxy-back" type="button" data-stars="button">terug</button>
+        <div class="galaxy-desk">
+            <!-- two fields on the bodies of the twins, the empty placeholder shows the css if one is filled in -->
+            <form class="mail" id="mail-composer" data-stars="twins" data-mail="dias.stas@pm.me" aria-label="Schrijf een mail">
+                <div class="label-field">
+                    <input id="mail-subject" name="subject" type="text" placeholder=" " data-default="hallo!" aria-label="onderwerp" autocomplete="off" maxlength="80">
+                    <label for="mail-subject">onderwerp</label>
+                </div>
+                <div class="label-field is-message">
+                    <textarea id="mail-body" name="body" rows="2" placeholder=" " aria-label="bericht"></textarea>
+                    <label for="mail-body">bericht</label>
+                    <button class="star-button is-filled" type="submit" data-stars="button">verstuur <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+                </div>
+            </form>
+            <!-- the portrait is the body of the crab, its dot opens into three things (statusPicker.js) -->
+            <div class="status" data-stars="crab">
+                <div class="status-picker" id="status-picker" data-body role="group" aria-label="Hulp bij je mail">
+                    <img src="images/pfp-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
+                    <div class="status-pill">
+                        <a class="is-current" style="--i: 0" aria-label="bewaar mijn contact" data-does="save" href="dias-stas.vcf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 11.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM3 20c0-3.5 3-5.5 7-5.5 1.5 0 2.8.3 3.900.8M18 14v7M14.5 17.5h7"/></svg></a>
+                        <button type="button" style="--i: 1" aria-label="open je mail-app" data-does="mail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6h17v12.5h-17zM4 6.5l8 6.5 8-6.5"/></svg></button>
+                        <button type="button" style="--i: 2" aria-label="kopieer het adres" data-does="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM15 5H4v11"/></svg></button>
+                    </div>
+                    <span class="status-tip" aria-hidden="true"></span>
+                </div>
+                <p class="status-text" id="status-text" aria-live="polite"><b>hulp nodig? klik op mij</b><span></span></p>
+                <small aria-hidden="true">kreeft</small>
+            </div>
+        </div>
     </div>
 
     <!-- menu panel for phones -->

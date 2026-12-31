@@ -56,6 +56,8 @@
 
     <!-- scripts -->
     <script src="../../scripts/helpers.js" defer></script>
+    <script src="../../scripts/lenis.min.js" defer></script>
+    <script src="../../scripts/smoothScroll.js" defer></script>
     <script src="../../scripts/pageTransition.js" defer></script>
     <script src="../../scripts/preloader.js" defer></script>
     <script src="../../scripts/getYear.js" defer></script>
@@ -65,10 +67,14 @@
     <script src="../../scripts/wakeProgress.js" defer></script>
     <script src="../../scripts/navFold.js" defer></script>
     <script src="../../scripts/scroll.js" defer></script>
+    <script src="../../scripts/titleWeight.js" defer></script>
+    <script src="../../scripts/pixelScene.js" defer></script>
+    <script src="../../scripts/projectScroll.js" defer></script>
     <script src="../../scripts/radialReveal.js" defer></script>
     <script src="../../scripts/directionHover.js" defer></script>
     <script src="../../scripts/footerLinks.js" defer></script>
     <script src="../../scripts/cursor.js" defer></script>
+    <script src="../../scripts/glProgram.js" defer></script>
     <script src="../../scripts/pixelDistortion.js" defer></script>
     <script src="../../scripts/popup.js" defer></script>
     <script src="../../scripts/popupMorph.js" defer></script>
@@ -131,12 +137,30 @@
         </header>
 
         <main>
-        <section class="screen page-head" data-command="cat homelab.md" style="--title-size: 17.2vw">
+        <section class="screen page-head is-hero" data-command="cat homelab.md" style="--title-size: 16.6vw">
             <h1 data-build>Homelab</h1>
-            <div class="page-lead">
-                <p>Mijn thuisserver, thalamus. NixOS regelt de machine, Docker de apps.</p>
-                <div><p>Alles staat in git: wat niet in een repo zit, staat niet op de server. Een verse installatie en twee repo’s zetten alles weer terug.</p><p class="page-stack">nix, docker</p></div>
+            <div class="page-scene">
+                <div class="page-lead">
+                    <p>Mijn thuisserver, thalamus. NixOS regelt de machine, Docker de apps.</p>
+                    <p class="page-stack">nix, docker</p>
+                </div>
+                <!-- a small drawing as pixels, clearer under the mouse (pixelScene.js) -->
+                <figure class="pixel-scene">
+                    <img src="data:image/webp;base64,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" alt="Drie servers" width="360" height="203">
+                </figure>
             </div>
+            <!-- back, and everything of this project -->
+            <nav class="page-go" aria-label="Links van dit project">
+                <a class="button is-back" href="index.html"><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg> terug</a>
+                <a class="button is-filled" href="https://gitlab.com/nixos-projects/nix-homelab" target="_blank" rel="noopener">code <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                <a class="button" href="https://docs.errornoslash.be/homelab/" target="_blank" rel="noopener">docs <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                <a class="button" href="https://blog.errornoslash.be/blog/redesign-homelab-v1/" target="_blank" rel="noopener">post <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            </nav>
+        </section>
+
+        <!-- the story, lights up while you scroll (projectScroll.js) -->
+        <section class="story" aria-label="Het verhaal">
+            <p>Alles staat in git: wat niet in een repo zit, staat niet op de server. Een verse installatie en twee repo’s zetten alles weer terug.</p>
         </section>
 
         <section class="band invert" aria-label="Het project">
@@ -145,7 +169,7 @@
                 <div class="window project-window rise">
                     <div class="window-bar"><span>slashy@thalamus:~$</span></div>
                     <!-- the server in ascii, liquid under the mouse -->
-                    <figure class="screenshot is-colored" data-distort="../../scripts/copies/homelab.js" data-build>
+                    <figure class="screenshot" data-distort="../../scripts/copies/homelab.js" data-build>
                         <img src="../../images/project-homelab-960.webp" srcset="../../images/project-homelab-480.webp 480w, ../../images/project-homelab-960.webp 960w" sizes="(max-width: 960px) 92vw, 55vw" alt="Drie serverkasten met lampjes, getekend met letters en tekens" width="960" height="600" decoding="async">
                     </figure>
                     <!-- what runs on it -->
@@ -162,11 +186,11 @@
                 <div>
                     <h2 class="features-title">Features</h2>
                     <ul class="features">
-                        <li class="rise">de hele machine uit één flake</li>
-                        <li class="rise">elke app in een eigen map, met een eigen compose-bestand</li>
-                        <li class="rise">wachtwoorden versleuteld in git met sops</li>
-                        <li class="rise">beheerpagina’s alleen thuis of via Tailscale</li>
-                        <li class="rise">elke nacht een back-up</li>
+                        <li>de hele machine uit één flake</li>
+                        <li>elke app in een eigen map, met een eigen compose-bestand</li>
+                        <li>wachtwoorden versleuteld in git met sops</li>
+                        <li>beheerpagina’s alleen thuis of via Tailscale</li>
+                        <li>elke nacht een back-up</li>
                     </ul>
                 </div>
             </div>
@@ -181,38 +205,35 @@
                 <div class="rise"><dd>20+</dd><dt>services</dt></div>
                 <div class="rise"><dd>1</dd><dt>voordeur</dt></div>
             </dl>
-            <h2>Zo kom je bij een app</h2>
-            <ol class="steps">
-                <li class="rise"><h3>Firewall</h3><p>OPNsense laat maar een handvol poorten door.</p></li>
-                <li class="rise"><h3>Proxy</h3><p>Nginx Proxy Manager is de enige weg naar binnen. Elke app heeft een eigen subdomein met een certificaat.</p></li>
-                <li class="rise"><h3>Toegang</h3><p>Een app is open, alleen voor thuis, of vraagt nog een extra login met Authentik.</p></li>
-                <li class="rise"><h3>App</h3><p>Pas dan kom je bij de container. Databases zitten in een eigen netwerk, waar de proxy niet bij kan.</p></li>
-            </ol>
+            <!-- the number on the left counts along with the steps -->
+            <div class="steps-band">
+                <div class="steps-side"><h2>Zo kom je bij een app</h2></div>
+                <ol class="steps">
+                    <li><h3>Firewall</h3><p>OPNsense laat maar een handvol poorten door.</p></li>
+                    <li><h3>Proxy</h3><p>Nginx Proxy Manager is de enige weg naar binnen. Elke app heeft een eigen subdomein met een certificaat.</p></li>
+                    <li><h3>Toegang</h3><p>Een app is open, alleen voor thuis, of vraagt nog een extra login met Authentik.</p></li>
+                    <li><h3>App</h3><p>Pas dan kom je bij de container. Databases zitten in een eigen netwerk, waar de proxy niet bij kan.</p></li>
+                </ol>
+            </div>
             <h2>Onder de motorkap</h2>
             <div class="details">
-                <div class="rise"><h3>Geheimen</h3><p>Alle wachtwoorden zitten in één versleuteld bestand. Bij het starten worden ze alleen voor dat ene commando geopend, nooit leesbaar weggeschreven.</p></div>
-                <div class="rise"><h3>Toezicht</h3><p>Glance toont of alles draait, Beszel houdt processor, geheugen en schijf bij. Gaat er iets mis, dan krijg ik een melding op mijn telefoon.</p></div>
-                <div class="rise"><h3>Updates</h3><p>Elke versie staat vast, dus een herstart brengt nooit verrassingen. Diun zegt wanneer er iets nieuws is, en ik lees eerst wat er verandert.</p></div>
-                <div class="rise"><h3>Nog te doen</h3><p>Back-ups die ook buiten het huis staan, want nu staan ze nog op dezelfde machine.</p></div>
+                <div><h3>Geheimen</h3><p>Alle wachtwoorden zitten in één versleuteld bestand. Bij het starten worden ze alleen voor dat ene commando geopend, nooit leesbaar weggeschreven.</p></div>
+                <div><h3>Toezicht</h3><p>Glance toont of alles draait, Beszel houdt processor, geheugen en schijf bij. Gaat er iets mis, dan krijg ik een melding op mijn telefoon.</p></div>
+                <div><h3>Updates</h3><p>Elke versie staat vast, dus een herstart brengt nooit verrassingen. Diun zegt wanneer er iets nieuws is, en ik lees eerst wat er verandert.</p></div>
+                <div><h3>Nog te doen</h3><p>Back-ups die ook buiten het huis staan, want nu staan ze nog op dezelfde machine.</p></div>
             </div>
         </section>
 
         <nav class="band page-links is-joined" aria-label="Links">
-            <a class="link-row" href="https://gitlab.com/nixos-projects/nix-homelab" target="_blank" rel="noopener">
-                <span><b class="link-name">Code</b><small class="link-url">gitlab.com/nixos-projects/nix-homelab</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+            <a class="link-row is-next" href="contact.html">
+                <span><small class="link-url">volgende</small><b class="link-name">Contact</b></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
             </a>
-            <a class="link-row" href="https://docs.errornoslash.be/homelab/" target="_blank" rel="noopener">
-                <span><b class="link-name">Docs</b><small class="link-url">docs.errornoslash.be/homelab</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
-            <a class="link-row" href="https://blog.errornoslash.be/blog/redesign-homelab-v1/" target="_blank" rel="noopener">
-                <span><b class="link-name">Post</b><small class="link-url">blog.errornoslash.be</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
-            <a class="link-row" href="index.html">
-                <span><b class="link-name">Alle projecten</b><small class="link-url">~/projecten</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
-            <a class="link-row" href="contact.html">
-                <span><b class="link-name">Volgende</b><small class="link-url">contact/</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
+            <div class="page-go">
+                <a class="button is-back" href="index.html"><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg> terug</a>
+                <a class="button is-filled" href="https://gitlab.com/nixos-projects/nix-homelab" target="_blank" rel="noopener">code <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                <a class="button" href="https://docs.errornoslash.be/homelab/" target="_blank" rel="noopener">docs <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                <a class="button" href="https://blog.errornoslash.be/blog/redesign-homelab-v1/" target="_blank" rel="noopener">post <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            </div>
         </nav>
         </main>
 

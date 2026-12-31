@@ -56,6 +56,8 @@
 
     <!-- scripts -->
     <script src="../../scripts/helpers.js" defer></script>
+    <script src="../../scripts/lenis.min.js" defer></script>
+    <script src="../../scripts/smoothScroll.js" defer></script>
     <script src="../../scripts/pageTransition.js" defer></script>
     <script src="../../scripts/preloader.js" defer></script>
     <script src="../../scripts/getYear.js" defer></script>
@@ -65,10 +67,14 @@
     <script src="../../scripts/wakeProgress.js" defer></script>
     <script src="../../scripts/navFold.js" defer></script>
     <script src="../../scripts/scroll.js" defer></script>
+    <script src="../../scripts/titleWeight.js" defer></script>
+    <script src="../../scripts/pixelScene.js" defer></script>
+    <script src="../../scripts/projectScroll.js" defer></script>
     <script src="../../scripts/radialReveal.js" defer></script>
     <script src="../../scripts/directionHover.js" defer></script>
     <script src="../../scripts/footerLinks.js" defer></script>
     <script src="../../scripts/cursor.js" defer></script>
+    <script src="../../scripts/glProgram.js" defer></script>
     <script src="../../scripts/pixelDistortion.js" defer></script>
     <script src="../../scripts/popup.js" defer></script>
     <script src="../../scripts/popupMorph.js" defer></script>
@@ -131,12 +137,29 @@
         </header>
 
         <main>
-        <section class="screen page-head" data-command="cat slashyos.md" style="--title-size: 16vw">
+        <section class="screen page-head is-hero" data-command="cat slashyos.md" style="--title-size: 15.5vw; --title-drop: 0.09em">
             <h1 data-build>SlashyOS</h1>
-            <div class="page-lead">
-                <p>Omdat alles in één flake staat, is de config van beide machines altijd hetzelfde en makkelijk terug te vinden in git.</p>
-                <div><p>Elke rebuild maakt een nieuwe generatie, dus als er iets stuk gaat kan ik gewoon terug naar de vorige.</p><p class="page-stack">nix, linux</p></div>
+            <div class="page-scene">
+                <div class="page-lead">
+                    <p>Omdat alles in één flake staat, is de config van beide machines altijd hetzelfde en makkelijk terug te vinden in git.</p>
+                    <p class="page-stack">nix, linux</p>
+                </div>
+                <!-- a small drawing as pixels, clearer under the mouse (pixelScene.js) -->
+                <figure class="pixel-scene">
+                    <img src="data:image/webp;base64,UklGRmAOAABXRUJQVlA4IFQOAABwYACdASpoAcsAPrFWpE4nJKMiIpK6yOAWCWlu/GxTArpqF/2c63+6blGbTzZTtqboNB2cgH5J8xaSdzkk+7y3Xd8R63NQD8lz/U8gH2L7BO6iDmRI/psBMOcmEpJb5AZXyP2O5wNWHESLIHSuKxE/oZqTwBoqQ7b7q8kC9svHzdhqGZviINAkrRohkAYmx2RLno+03+5IUD/BWU0CCbIQCI0UXSeggaVGSCt5RuSPkPDgini+3Q2hwC6vxBvpY5G2fHl61X3go7W+p9j7zEXL9trFoobWSimcu4Vk8uf+A8hznN1ysaZXya8G45luqOMig8FsRnzZftyv/mPEHEJrxKVNOXor8ET0R/DCoL+h1q/6OeYQaz9rHfm4KioLE1N+W+o31lsjU/2vjxJLydKBUxAvG+PiWLwfAzuD/WCrejkW8CCc7yPSSlwhdW4/dI0HSYhfduqYHw7CqyEsViQz4jL8V5cCdFO8i+2eE0iQ1GBYpwD7fXQ6uM5oqnrRz2HHmwYKGluOVjGL4CgVwQjQQt3vTnfgXoMRfeyeLT8EnQBfqKlpUgJ51rc9qef5bXdnNvfdVGK8bSviU1hhGCcpuekDziMsI/yWopCULm0iTEkN4B9ujTT0bhp6YGVWY6Qmj4WAmL6gKl+7jjLcdyr+7yzzM0eqBiZoTPxA0vEw3fFEU7jtse2m8usvlKgX8PBebASbYYCzuQxMpLrhQEPPv2VDKxmTRT56yAmiel7seIqEIUz7aO2880jpZmo5CkBjANwfW1ZtIru8A96tNSxfcUrq0/XiHwROi6+gb86qNlVUyq1Dk2LYLpoS9TsPxTVusIO+X+jr9VxAayVtR0A9q9PL89ejSdGm4v2FSfC1fET9V8gMgfiUSVvSd/KXUT1tzXsWCHVNso75i6S62XJdOG1YYiQBB/KTBlA5BSA9GyTsyJMUJ+oDXgkdKythmSDk1wEPMHXjcw8suaIp18pQN4b0q9ql1lrCJEDECq4XTRqSxp/QCgn7IpjImZFpzxQjbxnHl3rvxHpXTYAA/vYdb6wjtMknVSbOgWafPWDrTLnPdtaXgepXdu4Zklwf+/3BoYZbR2mAtVH6MoKhPo6lgJy1xqM9/9OszpvU8v1LHduc13hDJBm9cObUHUjDA3vtUDLU7oPcGerdW8uZFP/+CT9t4/mOAld1v52lrzUKzYwNE49sjW/tZph1K8036gy5q4xKuW/JEkadmlYp40l38U91hirELlLywtkZJ+ZhZakcNRcm5SOoxqOIWN6AmrMqeb69POzQaK4WmCe0XKh8w2HhQvWZQUvt89LaIQQRJbG8lYo+z0gk8BUy4QJUPveOCK1ozAXAbjGlW/Sqx9G4BiZmqEMM3XCLQYCY3wC+FT8zZ79pf5V5gkgIiqizzN5wCHxAckwIWp2chMkWblA8yS1SXF5t0ds1+2L16eSBrs2B8VdtLLIeHsTKlrnQYzHa7MF8tw5mGH3H+o1FhcaR73AxdBAr6vPHbNau8OtKIoXUUD7qgdbRgA4elCymcdmqB3vX0HZtLM/ReOBo9puHWHfO3AOIuCMKSo4NEq5nbappNmtmREbpcmg7bETV2Q8EFFUAx6JXXZePoG0dveFlvpCcoxAvxX4CST6CBzke1u48eBiUl0tFhOuYTyo0iEwjq2q+c8p+RY9UHyCC/4Mye6RHX1dr/a2w9lAtBVBCEGHIOQw1lzycBu9zgbtX/5v2Y8UJSDpdOQCj/lkFj03fgJqLE41zco5mi2kY7/9vhxg1/TmxflG6/5sRBrszBR0NXQkw4Ihu/VO2+x177OHA6PppWRf8a3HOWpePhfoJtQppGLdRjklP8dsZcv+SdM+ViDJ1fA6KhS67uMV5ffAnTOobBJrDS2XiXLy2w8HZDIZhFWGT4WRKPt2lL0t0BstOCQKNdjvO2bnbi7YpVh9jqKTcVXA9Wwxv7pZsI6KW9ODMvPAqTrtuPFoHOpHK2K3T2K6Q7lI0gn3LOHaELDYEIE6s4NKBDwb5GLibUFpCOMTxSh8h+p5DJS/7F0Ni4PffrkxLFWs6WQeFgT3pMQvAMcHB/YWZBBeJaBHAlaCAiQJHoHVIeCjiS3eNzES2YHjb14ePwontzUXnzECdibxW6QnX8OQWFOBW9Gd3tLktzmJDre++Z3k+1JR5oS4H+fjq3pft0ArA+MjKpcUYEjs/7Xn8BVI0118VXdrMO5vSE/nXbvcy00hKctgr1PFvGY+PncNsGaQfPHXm5jZk2TEHqS5W1YJ+uureX49JvlO1kW4FEyjtNsEpIUJAAtZ0/aTyDXGu1vbRjz81NxksnEjNaC9AMOsc3ViKMOZeL/IS80ZzSv+SYjm9LcNRSa8Kmislu3yFtXEih6exp9nfp4qQ2oJxOCxc0oZPHqz3e/NSOjTqaJD+5vLgKCmVTYtC+KfmUWrYnF7vlIef12ukZ+pSevLceHiFr/ee9Z942hvamoN/FLBawqpVM9u+or24MczC3+fEvX0Ia7tLaw3J+nfCSSTYz59oSXGaHHaU1zdJDUobRKuv6/lHnEN8RsqSTyi3AFdAcjM/n9+Z/U0WCrAh9Wds0ilgJ7X+NXtRAwHB8S3jBT5lBjYXYSfoBrzUZnMLWMB13D8hC9T8MbjqeJFSrCRWSoT1YNdQGWTJHcARclHcIaBfXRcyInxkCiZgpcRxHiDUq2shyT0me1x7n/UNtgEb+3M+gYIBkbMQ8n5DfXgHeBWuaP51MN2WaYJHpD/UxB+kYiWY7KMSrpgkxih1zb3vukM2Mw2NFW/Spx693e5lNxzv5caWA+UcTtB42QNxo3GIsrrGZ8iNKbQYWSlNLUjdbpq9Xzz6VWlwGpekjYEurUEgoXM5ketMeQeSrGpLGO+MjXHpQoHzDlY+4S0hwP5iXQvd1HHmlZTGT807jxQQ/r77SjsLQ/ylmmG1mjLTesCa8jWVhY8/GNqmKpAPGXXYu/b1iobKAPpg5Tl3dfI62TBzoSPlsNUHZFfw3XOyzG4aaVO/muCkjK9raiid1tb+lTG6ieJJsErN44oYNiwaXgA4Fz2PTi8mND6TnnayxQXwLyG+v9SkgrvfR1Z71WALfU3f1aEbNMfgKUuviWO3GI/ELTNrR5Rus1KtGqNOvWBZdNCxFjaKZio1iJw46RGicm9/v3tiSu6uDFTQ6r3Tv9jZUhgZRJ3z3qKmjE9xSUsP+DM85V4+FTlrJKlelXkqbykYbJntec6GqOM1bdOVRP5AxEmF/zRyap5o33W6+lPVQOjpzjf3NL5gBUzQnc6Nt4odrScENEcLWB2xFyekvFRbodVGqh3yE5bTjWsJyOeRz3pk9kwIi1pCpuYkOLRIn97pVp8Jr30Dg8Qm+Av0h2agulRxPAsjrHeWNla6iy96UFseTEiSUZ8pFarx7+vOvx+YPTGAIC/seIENwFB5eRlmzR4LSF+Wp+acyHjTAkjeq4vO8oKOOlIUIIBgsjESc7pJcN8h07upc1fC6+K7CTSJMZrvQfeNByhKVl2Pz4q30AIzsHtGFmfmS1oiX5cFofa7VNzIc49xx2z/C4aBQ+g1BGPjiQKopvoENTX+L4Pxh7oIEzVM6FVjNu6rUY8ZpCOq4gREgAh0Ss/oozuvPi89eDcQdi2aYcGxiTOXWRwABKllQcuqWOjp6lTyfY/ko9/uFtTAi/YBCKTpimrknlr2x8iQHzIQys8LZM+GzbAWcav0QdUHWCO0n4WcD76unaQAnvA2GYfldY9bi4oAU0X5OWkK1nUoyHP6eHBYXOOLoVFMKFyBGO/VwgMt2TFZ9P2cgLxPzbn22hN9YVPZ4rxsVvSejM3MGFne/7LlyFGPrivhnC8tEyUr8m6sEAxkhxHuEMHwvgmvoFlsbwzjUKqvMDcKScxZL89syvFEfnJeN2tiBFFZtyw9YFl7k8rRzsoh9eXlyprIApnWWaFWTHjktSjRxjE03SKnmoGRAE9QIPOz5THw1AdZgJBtHGBl8N4Thj2bchY+8meNLDR+x7vBQngIvw9IJ3fHtfScJkqdXiH57Pf3gK6x7J5Lpn3SSHA1rPxbLXwuGZMJ+fuggJ1wyq2Y3CFlt1ATj5ngTzV4dqOSJfu6YRRIoh8YejANjB+UnzrRZjievWA7JNaKwXErHf/ftD7XqJfSdSUClVa7m98UjyMFzHsMpO6fVkKDD8VReHpf/r+2JXvTxjf2ZQ4Ut0Fib9TUbWP32dAjMwEvUMPV7aKKBsFquHXjDYxgh3N4FeB2Nv1PbuUdjtZkAlSBXRadZmLBYzm0doj+I/cD1JfcIeNscNcjv9CObME2tBVBk5e8/wEB+CRCp83kOeXW/RKEuRZKyx9tr2dbcV39ZgcCDpPVXtarCBJgGJqY0pf9FvtrlKrNOj+x9xMQCxPz4GjcjFKnuYqTJcHEBWcOXkZPUv6FovWee+L4pvzLkwHWfcX0VCVlaje2bFYOFhhX/cegzl18Sw8UBPgfKBNWG4oS6tD7t17Qc0GDGkQm/sOQIKKSld0XCjZNKUcqYHwZUN2kDWkhC0Nh++iHwl8OBtsg4dgtYYCh/3T7Yu3Q8RV2EZUkHaS7onghueFaD9J+rVqqYSVwLia32po62/G0hs8c9FwTnpOiWNIxPrOUcvBPxXajLzl5v2ue1ElGyWLVRbxd0Ri0yRYEJgscjTiAt5Ltvne5DjviAUL0cGdinsvpNapsBJ1tLR/1zFXQTtl0vSXTF+1LUcitOdV1cMlgxsCmUOKFntKiDba1H+gHWenvEjgIu1QJf4KmajGgSKujT0FzheappNmM3Z36vdZLTkG6IbgAcCOGQdE+eVRj8Hrm3v8uSqQzrnA8tOSty9K2gomIpcKqbnQabK7rsTnL0Qfd5qfeTL5emxir64AAAA==" alt="Een zwevende berg" width="360" height="203">
+                </figure>
             </div>
+            <!-- back, and everything of this project -->
+            <nav class="page-go" aria-label="Links van dit project">
+                <a class="button is-back" href="index.html"><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg> terug</a>
+                <a class="button is-filled" href="https://gitlab.com/nixos-projects/slashyos" target="_blank" rel="noopener">code <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                <a class="button" href="https://docs.errornoslash.be/slashyos/" target="_blank" rel="noopener">docs <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            </nav>
+        </section>
+
+        <!-- the story, lights up while you scroll (projectScroll.js) -->
+        <section class="story is-short" aria-label="Het verhaal">
+            <p>Elke rebuild maakt een nieuwe generatie, dus als er iets stuk gaat kan ik gewoon terug naar de vorige.</p>
         </section>
 
         <section class="band invert" aria-label="Het project">
@@ -152,9 +175,9 @@
                 <div>
                     <h2 class="features-title">Features</h2>
                     <ul class="features">
-                        <li class="rise">multihost — laptop en desktop uit dezelfde flake</li>
-                        <li class="rise">modulaire opbouw, per host in of uit te schakelen</li>
-                        <li class="rise">rollbacks via NixOS-generaties</li>
+                        <li>multihost — laptop en desktop uit dezelfde flake</li>
+                        <li>modulaire opbouw, per host in of uit te schakelen</li>
+                        <li>rollbacks via NixOS-generaties</li>
                     </ul>
                 </div>
             </div>
@@ -169,36 +192,35 @@
                 <div class="rise"><dd>5</dd><dt>generaties om naar terug te gaan</dt></div>
                 <div class="rise"><dd>5</dd><dt>dev shells</dt></div>
             </dl>
-            <h2>Eén wallpaper kleurt alles</h2>
-            <ol class="steps">
-                <li class="rise"><h3>Wallpaper</h3><p>Elke machine heeft een eigen wallpaper, als één regel in haar config.</p></li>
-                <li class="rise"><h3>Stylix</h3><p>Haalt daar een donker palet uit.</p></li>
-                <li class="rise"><h3>Rebuild</h3><p>Eén kort commando bouwt het systeem en zet het om.</p></li>
-                <li class="rise"><h3>Overal</h3><p>Het bootscherm, de login, de shell, de terminal en de apps passen bij elkaar.</p></li>
-            </ol>
+            <!-- the number on the left counts along with the steps -->
+            <div class="steps-band">
+                <div class="steps-side"><h2>Eén wallpaper kleurt alles</h2></div>
+                <ol class="steps">
+                    <li><h3>Wallpaper</h3><p>Elke machine heeft een eigen wallpaper, als één regel in haar config.</p></li>
+                    <li><h3>Stylix</h3><p>Haalt daar een donker palet uit.</p></li>
+                    <li><h3>Rebuild</h3><p>Eén kort commando bouwt het systeem en zet het om.</p></li>
+                    <li><h3>Overal</h3><p>Het bootscherm, de login, de shell, de terminal en de apps passen bij elkaar.</p></li>
+                </ol>
+            </div>
             <h2>Onder de motorkap</h2>
             <div class="details">
-                <div class="rise"><h3>Machines</h3><p>Pallidus is mijn AMD-desktop, theseus mijn Framework-laptop. Wat ze delen staat één keer in een basisbundel. Per machine komen daar alleen de hardware, de bootloader en een paar waarden bij.</p></div>
-                <div class="rise"><h3>Desktop</h3><p>Niri schuift de vensters naast elkaar in plaats van ze te stapelen. Noctalia doet de balk, de launcher, de meldingen en het slotscherm.</p></div>
-                <div class="rise"><h3>Lockdown</h3><p>Eén toets zet de laptop dicht: scherm op slot, nieuwe usb-apparaten geweigerd, wifi en bluetooth uit, microfoon gedempt. Nog een keer, en alles staat weer zoals het was.</p></div>
-                <div class="rise"><h3>Dev shells</h3><p>Voor python, front-end, docs, zola en netwerken staat een omgeving klaar. Ze gaat vanzelf open in de map van het project.</p></div>
-                <div class="rise"><h3>Controle</h3><p>Bij elke push kijkt GitLab of de config van beide machines klopt, en of er geen dode code in zit.</p></div>
+                <div><h3>Machines</h3><p>Pallidus is mijn AMD-desktop, theseus mijn Framework-laptop. Wat ze delen staat één keer in een basisbundel. Per machine komen daar alleen de hardware, de bootloader en een paar waarden bij.</p></div>
+                <div><h3>Desktop</h3><p>Niri schuift de vensters naast elkaar in plaats van ze te stapelen. Noctalia doet de balk, de launcher, de meldingen en het slotscherm.</p></div>
+                <div><h3>Lockdown</h3><p>Eén toets zet de laptop dicht: scherm op slot, nieuwe usb-apparaten geweigerd, wifi en bluetooth uit, microfoon gedempt. Nog een keer, en alles staat weer zoals het was.</p></div>
+                <div><h3>Dev shells</h3><p>Voor python, front-end, docs, zola en netwerken staat een omgeving klaar. Ze gaat vanzelf open in de map van het project.</p></div>
+                <div><h3>Controle</h3><p>Bij elke push kijkt GitLab of de config van beide machines klopt, en of er geen dode code in zit.</p></div>
             </div>
         </section>
 
         <nav class="band page-links is-joined" aria-label="Links">
-            <a class="link-row" href="https://gitlab.com/nixos-projects/slashyos" target="_blank" rel="noopener">
-                <span><b class="link-name">Code</b><small class="link-url">gitlab.com/nixos-projects/slashyos</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+            <a class="link-row is-next" href="blog.html">
+                <span><small class="link-url">volgende</small><b class="link-name">Blog</b></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
             </a>
-            <a class="link-row" href="https://docs.errornoslash.be/slashyos/" target="_blank" rel="noopener">
-                <span><b class="link-name">Docs</b><small class="link-url">docs.errornoslash.be/slashyos</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
-            <a class="link-row" href="index.html">
-                <span><b class="link-name">Alle projecten</b><small class="link-url">~/projecten</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
-            <a class="link-row" href="blog.html">
-                <span><b class="link-name">Volgende</b><small class="link-url">blog/</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
+            <div class="page-go">
+                <a class="button is-back" href="index.html"><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg> terug</a>
+                <a class="button is-filled" href="https://gitlab.com/nixos-projects/slashyos" target="_blank" rel="noopener">code <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                <a class="button" href="https://docs.errornoslash.be/slashyos/" target="_blank" rel="noopener">docs <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            </div>
         </nav>
         </main>
 

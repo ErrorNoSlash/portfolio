@@ -56,6 +56,8 @@
 
     <!-- scripts -->
     <script src="../../scripts/helpers.js" defer></script>
+    <script src="../../scripts/lenis.min.js" defer></script>
+    <script src="../../scripts/smoothScroll.js" defer></script>
     <script src="../../scripts/pageTransition.js" defer></script>
     <script src="../../scripts/preloader.js" defer></script>
     <script src="../../scripts/getYear.js" defer></script>
@@ -65,6 +67,9 @@
     <script src="../../scripts/wakeProgress.js" defer></script>
     <script src="../../scripts/navFold.js" defer></script>
     <script src="../../scripts/scroll.js" defer></script>
+    <script src="../../scripts/titleWeight.js" defer></script>
+    <script src="../../scripts/pixelScene.js" defer></script>
+    <script src="../../scripts/projectScroll.js" defer></script>
     <script src="../../scripts/radialReveal.js" defer></script>
     <script src="../../scripts/directionHover.js" defer></script>
     <script src="../../scripts/footerLinks.js" defer></script>
@@ -130,12 +135,30 @@
         </header>
 
         <main>
-        <section class="screen page-head" data-command="cat blog.md" style="--title-size: 24vw">
+        <section class="screen page-head is-hero" data-command="cat blog.md" style="--title-size: 33.5vw; --title-drop: 0.09em">
             <h1 data-build>Blog</h1>
-            <div class="page-lead">
-                <p>Mijn blog, gehost op GitHub Pages en live op <a href="https://blog.errornoslash.be" target="_blank" rel="noopener">blog.errornoslash.be</a>. Hier documenteer ik de projecten die ik maak.</p>
-                <div><p>Gebouwd met Zola: één binary, geen runtime, output is gewoon statische HTML. Het Terminus-thema zit als git submodule in de repo, met daarbovenop mijn eigen sjablonen en stijl. Posts zijn Markdown-bestanden met wat front matter, en een push naar main bouwt en deployt de site.</p><p class="page-stack">zola, rust</p></div>
+            <div class="page-scene">
+                <div class="page-lead">
+                    <p>Mijn blog, gehost op GitHub Pages en live op <a href="https://blog.errornoslash.be" target="_blank" rel="noopener">blog.errornoslash.be</a>. Hier documenteer ik de projecten die ik maak.</p>
+                    <p class="page-stack">zola, rust</p>
+                </div>
+                <!-- a small drawing as pixels, clearer under the mouse (pixelScene.js) -->
+                <figure class="pixel-scene">
+                    <img src="data:image/webp;base64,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" alt="Een blad papier met een pen" width="360" height="203">
+                </figure>
             </div>
+            <!-- back, and everything of this project -->
+            <nav class="page-go" aria-label="Links van dit project">
+                <a class="button is-back" href="index.html"><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg> terug</a>
+                <a class="button is-filled" href="https://blog.errornoslash.be" target="_blank" rel="noopener">live <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                <a class="button" href="https://github.com/ErrorNoSlash/blog" target="_blank" rel="noopener">code <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                <a class="button" href="https://docs.errornoslash.be/blog/" target="_blank" rel="noopener">docs <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            </nav>
+        </section>
+
+        <!-- the story, lights up while you scroll (projectScroll.js) -->
+        <section class="story is-long" aria-label="Het verhaal">
+            <p>Gebouwd met Zola: één binary, geen runtime, output is gewoon statische HTML. Het Terminus-thema zit als git submodule in de repo, met daarbovenop mijn eigen sjablonen en stijl. Posts zijn Markdown-bestanden met wat front matter, en een push naar main bouwt en deployt de site.</p>
         </section>
 
         <section class="band invert" aria-label="Het project">
@@ -167,11 +190,11 @@ een Markdown-bestand.</pre>
                 <div>
                     <h2 class="features-title">Features</h2>
                     <ul class="features">
-                        <li class="rise">statisch gegenereerd met Zola, geen runtime nodig</li>
-                        <li class="rise">eigen sjablonen en stijl bovenop Terminus</li>
-                        <li class="rise">tags met een eigen pagina en feed per term</li>
-                        <li class="rise">nix devshell voor een reproduceerbare build</li>
-                        <li class="rise">posts schrijven is één Markdown-bestand toevoegen</li>
+                        <li>statisch gegenereerd met Zola, geen runtime nodig</li>
+                        <li>eigen sjablonen en stijl bovenop Terminus</li>
+                        <li>tags met een eigen pagina en feed per term</li>
+                        <li>nix devshell voor een reproduceerbare build</li>
+                        <li>posts schrijven is één Markdown-bestand toevoegen</li>
                     </ul>
                 </div>
             </div>
@@ -186,35 +209,35 @@ een Markdown-bestand.</pre>
                 <div class="rise"><dd>5</dd><dt>breedtes van elke afbeelding</dt></div>
                 <div class="rise"><dd>1</dd><dt>bestand per post</dt></div>
             </dl>
-            <h2>Van Markdown naar live</h2>
-            <ol class="steps">
-                <li class="rise"><h3>Schrijven</h3><p>In een Markdown-bestand, of in de browser met Pages CMS.</p></li>
-                <li class="rise"><h3>Push</h3><p>De post gaat naar main, meer hoef ik niet te doen.</p></li>
-                <li class="rise"><h3>Bouwen</h3><p>GitHub Actions haalt het thema op en laat een vaste versie van Zola de site maken.</p></li>
-                <li class="rise"><h3>Live</h3><p>De pagina’s gaan naar GitHub Pages.</p></li>
-            </ol>
+            <!-- the number on the left counts along with the steps -->
+            <div class="steps-band">
+                <div class="steps-side"><h2>Van Markdown naar live</h2></div>
+                <ol class="steps">
+                    <li><h3>Schrijven</h3><p>In een Markdown-bestand, of in de browser met Pages CMS.</p></li>
+                    <li><h3>Push</h3><p>De post gaat naar main, meer hoef ik niet te doen.</p></li>
+                    <li><h3>Bouwen</h3><p>GitHub Actions haalt het thema op en laat een vaste versie van Zola de site maken.</p></li>
+                    <li><h3>Live</h3><p>De pagina’s gaan naar GitHub Pages.</p></li>
+                </ol>
+            </div>
             <h2>Onder de motorkap</h2>
             <div class="details">
-                <div class="rise"><h3>Thema</h3><p>Terminus zit als submodule in de repo en blijft onaangeraakt. Mijn eigen versies van bestanden liggen ernaast en gaan voor, dus het thema bijwerken blijft makkelijk.</p></div>
-                <div class="rise"><h3>Vinden</h3><p>Het archief toont alle posts per jaar. Tags en categorieën hebben elk een eigen pagina en een eigen feed.</p></div>
-                <div class="rise"><h3>Pages CMS</h3><p>Een formulier met titel, adres, datum en tags. Handig om iets te schrijven zonder editor bij de hand.</p></div>
-                <div class="rise"><h3>Stijl</h3><p>Dezelfde lettertypes, vierkante blokken, cursor en overgangen als mijn andere sites.</p></div>
+                <div><h3>Thema</h3><p>Terminus zit als submodule in de repo en blijft onaangeraakt. Mijn eigen versies van bestanden liggen ernaast en gaan voor, dus het thema bijwerken blijft makkelijk.</p></div>
+                <div><h3>Vinden</h3><p>Het archief toont alle posts per jaar. Tags en categorieën hebben elk een eigen pagina en een eigen feed.</p></div>
+                <div><h3>Pages CMS</h3><p>Een formulier met titel, adres, datum en tags. Handig om iets te schrijven zonder editor bij de hand.</p></div>
+                <div><h3>Stijl</h3><p>Dezelfde lettertypes, vierkante blokken, cursor en overgangen als mijn andere sites.</p></div>
             </div>
         </section>
 
         <nav class="band page-links is-joined" aria-label="Links">
-            <a class="link-row" href="https://blog.errornoslash.be" target="_blank" rel="noopener">
-                <span><b class="link-name">Live</b><small class="link-url">blog.errornoslash.be</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+            <a class="link-row is-next" href="ds-network.html">
+                <span><small class="link-url">volgende</small><b class="link-name">DS Network</b></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
             </a>
-            <a class="link-row" href="https://github.com/ErrorNoSlash/blog" target="_blank" rel="noopener">
-                <span><b class="link-name">Code</b><small class="link-url">github.com/ErrorNoSlash/blog</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
-            <a class="link-row" href="index.html">
-                <span><b class="link-name">Alle projecten</b><small class="link-url">~/projecten</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
-            <a class="link-row" href="ds-network.html">
-                <span><b class="link-name">Volgende</b><small class="link-url">ds-network/</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
+            <div class="page-go">
+                <a class="button is-back" href="index.html"><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg> terug</a>
+                <a class="button is-filled" href="https://blog.errornoslash.be" target="_blank" rel="noopener">live <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                <a class="button" href="https://github.com/ErrorNoSlash/blog" target="_blank" rel="noopener">code <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                <a class="button" href="https://docs.errornoslash.be/blog/" target="_blank" rel="noopener">docs <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            </div>
         </nav>
         </main>
 

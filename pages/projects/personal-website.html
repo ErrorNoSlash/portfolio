@@ -56,6 +56,8 @@
 
     <!-- scripts -->
     <script src="../../scripts/helpers.js" defer></script>
+    <script src="../../scripts/lenis.min.js" defer></script>
+    <script src="../../scripts/smoothScroll.js" defer></script>
     <script src="../../scripts/pageTransition.js" defer></script>
     <script src="../../scripts/preloader.js" defer></script>
     <script src="../../scripts/getYear.js" defer></script>
@@ -65,6 +67,9 @@
     <script src="../../scripts/wakeProgress.js" defer></script>
     <script src="../../scripts/navFold.js" defer></script>
     <script src="../../scripts/scroll.js" defer></script>
+    <script src="../../scripts/titleWeight.js" defer></script>
+    <script src="../../scripts/pixelScene.js" defer></script>
+    <script src="../../scripts/projectScroll.js" defer></script>
     <script src="../../scripts/radialReveal.js" defer></script>
     <script src="../../scripts/directionHover.js" defer></script>
     <script src="../../scripts/footerLinks.js" defer></script>
@@ -131,12 +136,30 @@
         </header>
 
         <main>
-        <section class="screen page-head" data-command="cat personal-website.md" style="--title-size: 18.5vw">
+        <section class="screen page-head is-hero" data-command="cat personal-website.md" style="--title-size: 18.5vw">
             <h1 data-build>Website</h1>
-            <div class="page-lead">
-                <p>Deze site. Vanilla HTML, CSS en JavaScript — geen frameworks, geen build-stap.</p>
-                <div><p>Opnieuw gebouwd uit vierkante blokken: één raster van lijnen, twee lettertypes en verder alleen zwart, wit en grijs. De astronaut op de homepage bestaat uit duizenden losse deeltjes die live worden getekend.</p><p class="page-stack">html, css, js</p></div>
+            <div class="page-scene">
+                <div class="page-lead">
+                    <p>Deze site. Vanilla HTML, CSS en JavaScript — geen frameworks, geen build-stap.</p>
+                    <p class="page-stack">html, css, js</p>
+                </div>
+                <!-- a small drawing as pixels, clearer under the mouse (pixelScene.js) -->
+                <figure class="pixel-scene">
+                    <img src="data:image/webp;base64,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" alt="Een astronaut met een vlag op de maan" width="360" height="203">
+                </figure>
             </div>
+            <!-- back, and everything of this project -->
+            <nav class="page-go" aria-label="Links van dit project">
+                <a class="button is-back" href="index.html"><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg> terug</a>
+                <a class="button is-filled" href="../../index.html">live <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                <a class="button" href="https://github.com/ErrorNoSlash/portfolio" target="_blank" rel="noopener">code <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                <a class="button" href="https://docs.errornoslash.be/personal-website/" target="_blank" rel="noopener">docs <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            </nav>
+        </section>
+
+        <!-- the story, lights up while you scroll (projectScroll.js) -->
+        <section class="story" aria-label="Het verhaal">
+            <p>Opnieuw gebouwd uit vierkante blokken: één raster van lijnen, twee lettertypes en verder alleen zwart, wit en grijs. De astronaut op de homepage bestaat uit duizenden losse deeltjes die live worden getekend.</p>
         </section>
 
         <section class="band invert" aria-label="Het project">
@@ -158,12 +181,12 @@
                 <div>
                     <h2 class="features-title">Features</h2>
                     <ul class="features">
-                        <li class="rise">astronaut uit duizenden deeltjes die opzij gaan voor je muis</li>
-                        <li class="rise">preloader van tegels die meetelt met het laden</li>
-                        <li class="rise">pixel-overgang tussen de pagina's</li>
-                        <li class="rise">licht en donker thema</li>
-                        <li class="rise">eigen cursor: een punt die opent tot een cirkel</li>
-                        <li class="rise">volledig responsive, van telefoon tot 4k-scherm</li>
+                        <li>astronaut uit duizenden deeltjes die opzij gaan voor je muis</li>
+                        <li>preloader van tegels die meetelt met het laden</li>
+                        <li>pixel-overgang tussen de pagina's</li>
+                        <li>licht en donker thema</li>
+                        <li>eigen cursor: een punt die opent tot een cirkel</li>
+                        <li>volledig responsive, van telefoon tot 4k-scherm</li>
                     </ul>
                 </div>
             </div>
@@ -178,32 +201,35 @@
                 <div class="rise"><dd>2</dd><dt>lettertypes, van de site zelf</dt></div>
                 <div class="rise"><dd>8000</dd><dt>deeltjes in de astronaut, ongeveer</dt></div>
             </dl>
-            <h2>Zo ontstaat de astronaut</h2>
-            <ol class="steps">
-                <li class="rise"><h3>Foto</h3><p>Mijn profielfoto wordt heel klein getekend: één pixel per vakje op het scherm.</p></li>
-                <li class="rise"><h3>Licht</h3><p>Elk vakje krijgt een deeltje. Hoe lichter de foto daar, hoe groter het blokje.</p></li>
-                <li class="rise"><h3>Samen</h3><p>De deeltjes beginnen verspreid en vliegen naar hun plek zodra de pagina open is.</p></li>
-                <li class="rise"><h3>Muis</h3><p>Ze maken plaats voor de muis, en vinden daarna zelf de weg terug.</p></li>
-            </ol>
+            <!-- the number on the left counts along with the steps -->
+            <div class="steps-band">
+                <div class="steps-side"><h2>Zo ontstaat de astronaut</h2></div>
+                <ol class="steps">
+                    <li><h3>Foto</h3><p>Mijn profielfoto wordt heel klein getekend: één pixel per vakje op het scherm.</p></li>
+                    <li><h3>Licht</h3><p>Elk vakje krijgt een deeltje. Hoe lichter de foto daar, hoe groter het blokje.</p></li>
+                    <li><h3>Samen</h3><p>De deeltjes beginnen verspreid en vliegen naar hun plek zodra de pagina open is.</p></li>
+                    <li><h3>Muis</h3><p>Ze maken plaats voor de muis, en vinden daarna zelf de weg terug.</p></li>
+                </ol>
+            </div>
             <h2>Onder de motorkap</h2>
             <div class="details">
-                <div class="rise"><h3>Schermen</h3><p>De homepage is vier schermen: de landing, projecten, over en contact. Wat ertussen beweegt, volgt hoe ver je gescrold bent.</p></div>
-                <div class="rise"><h3>Overgangen</h3><p>De eerste keer telt een raster van tegels mee met het laden. Tussen de pagina’s klimmen kleine blokjes omhoog en lossen weer op.</p></div>
-                <div class="rise"><h3>Rust</h3><p>Wie minder beweging vraagt in zijn systeem, krijgt een site die stilstaat. Alles wat beweegt, stopt zodra je het niet meer ziet.</p></div>
-                <div class="rise"><h3>Mail</h3><p>Het berichtvenster heeft geen server nodig: het opent je eigen mail-app, met het onderwerp en de tekst al ingevuld.</p></div>
+                <div><h3>Schermen</h3><p>De homepage is vier schermen: de landing, projecten, over en contact. Wat ertussen beweegt, volgt hoe ver je gescrold bent.</p></div>
+                <div><h3>Overgangen</h3><p>De eerste keer telt een raster van tegels mee met het laden. Tussen de pagina’s klimmen kleine blokjes omhoog en lossen weer op.</p></div>
+                <div><h3>Rust</h3><p>Wie minder beweging vraagt in zijn systeem, krijgt een site die stilstaat. Alles wat beweegt, stopt zodra je het niet meer ziet.</p></div>
+                <div><h3>Mail</h3><p>Het berichtvenster heeft geen server nodig: het opent je eigen mail-app, met het onderwerp en de tekst al ingevuld.</p></div>
             </div>
         </section>
 
         <nav class="band page-links is-joined" aria-label="Links">
-            <a class="link-row" href="https://github.com/ErrorNoSlash/portfolio" target="_blank" rel="noopener">
-                <span><b class="link-name">Code</b><small class="link-url">github.com/ErrorNoSlash/portfolio</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
+            <a class="link-row is-next" href="slashyos.html">
+                <span><small class="link-url">volgende</small><b class="link-name">SlashyOS</b></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
             </a>
-            <a class="link-row" href="index.html">
-                <span><b class="link-name">Alle projecten</b><small class="link-url">~/projecten</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
-            <a class="link-row" href="slashyos.html">
-                <span><b class="link-name">Volgende</b><small class="link-url">slashyos/</small></span><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
+            <div class="page-go">
+                <a class="button is-back" href="index.html"><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg> terug</a>
+                <a class="button is-filled" href="../../index.html">live <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                <a class="button" href="https://github.com/ErrorNoSlash/portfolio" target="_blank" rel="noopener">code <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                <a class="button" href="https://docs.errornoslash.be/personal-website/" target="_blank" rel="noopener">docs <svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            </div>
         </nav>
         </main>
 

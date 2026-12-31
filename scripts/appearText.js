@@ -1,5 +1,5 @@
 /*the last screen opens with led rows of its own title that are wiped away*/
-const appearSection = document.querySelector("#contact");
+const appearSection = document.querySelector(".night-scene");
 const appearTitle = appearSection.querySelector("h2");
 const appearWait = 750;
 const appearWipe = 520;
