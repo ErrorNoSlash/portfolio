@@ -200,7 +200,7 @@ mark {
         box-shadow 140ms var(--ease-out);
 }
 
-:is(.button, .pill, .tab, .nav-tabs a, .theme-toggle, .mail-client)::after {
+:is(.button, .pill, .tab, .nav-tabs a, .theme-toggle, .mail-client, .star-button)::after {
     content: "";
     position: absolute;
     inset: -1px;

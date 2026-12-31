@@ -87,7 +87,7 @@
     }
 }
 
-/* STAR BUTTON: a small star picture around the words, light and dark change places under the mouse */
+/* STAR BUTTON: a small star picture around the words, the same hover as every button */
 .star-button {
     position: relative;
     isolation: isolate;
@@ -102,9 +102,7 @@
     color: var(--foreground);
     font: 700 0.9375rem/1.2 var(--font-mono);
     cursor: pointer;
-    transition:
-        color 250ms ease,
-        scale 140ms var(--ease-out);
+    transition: scale 140ms var(--ease-out);
 
     & .constellation {
         z-index: -1;
@@ -112,7 +110,6 @@
 
     & .constellation-fill {
         fill: color-mix(in srgb, var(--background) 80%, transparent);
-        transition: fill 250ms ease;
     }
 
     & .constellation-line {
@@ -127,27 +124,22 @@
         }
     }
 
-    @media (hover: hover) {
-        &:is(:hover, :focus-visible) {
-            outline: none;
-            color: var(--background);
+    /* the circle of the other buttons, in the shape of the stars (radialReveal.js) */
+    &.star-button::after {
+        inset: 0;
+        /* firefox inverts nothing with a backdrop-filter in here */
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: #fff;
+        mix-blend-mode: difference;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M2 10L44 1L99 12L96 58L93 95L48 99L3 88Z'/%3E%3C/svg%3E") 0 0 / 100% 100%;
+    }
 
-            & .constellation-fill {
-                fill: var(--foreground);
-            }
-        }
+    &:focus-visible {
+        outline: none;
 
-        &.is-filled:is(:hover, :focus-visible) {
-            color: var(--foreground);
-
-            & .constellation-fill {
-                fill: var(--background);
-            }
-
-            & .constellation-line {
-                stroke-width: 2px;
-                opacity: 1;
-            }
+        &::after {
+            clip-path: circle(100%);
         }
     }
 

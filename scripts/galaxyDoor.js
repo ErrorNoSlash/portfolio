@@ -3,6 +3,7 @@ const galaxyBox = document.querySelector("#galaxy");
 const galaxyBack = galaxyBox.querySelector(".galaxy-back");
 const galaxyDoor = document.querySelector(".moon-door");
 let isGalaxyOpen = false;
+let doorPlace = 0; // where the last screen stood when you went in
 
 const galaxyFlight = makeFlight({
     door: galaxyDoor,
@@ -17,10 +18,16 @@ const galaxyFlight = makeFlight({
         document.body.classList.remove("popup-open");
         galaxyLoop.stop();
         galaxyDoor.focus({ preventScroll: true });
-        // only now, the browser may not move the page while it flies
         if (history.state && history.state.galaxy) history.back();
+        else history.scrollRestoration = "auto";
     }
 });
+
+// back to the same place, also when the window changed or the browser moved the page
+function holdPlace() {
+    const moved = nightSection.getBoundingClientRect().top - doorPlace;
+    if (Math.abs(moved) > 1) window.scrollBy({ top: moved, behavior: "instant" });
+}
 
 function showGalaxy(isOpen) {
     if (isOpen === isGalaxyOpen) return;
@@ -34,6 +41,7 @@ function showGalaxy(isOpen) {
         startGalaxy();
         galaxyBack.focus({ preventScroll: true });
     } else {
+        holdPlace();
         isGalaxyHovered = isGalaxyPressed = false;
         nightLoop.wake();
     }
@@ -41,12 +49,23 @@ function showGalaxy(isOpen) {
 }
 
 galaxyDoor.addEventListener("click", function () {
+    if (isGalaxyOpen) return;
+    if (pageScroll) pageScroll.scrollTo(window.scrollY, { immediate: true });
+    doorPlace = nightSection.getBoundingClientRect().top;
+    // or going back would scroll to where the page was before
+    history.scrollRestoration = "manual";
     // the back button of the browser leaves the galaxy too
     if (!history.state || !history.state.galaxy) history.pushState({ galaxy: true }, "");
     showGalaxy(true);
 });
 galaxyBack.addEventListener("click", function () { showGalaxy(false); });
-window.addEventListener("popstate", function () { showGalaxy(false); });
+window.addEventListener("popstate", function () {
+    if (isGalaxyOpen) return showGalaxy(false);
+    if (history.scrollRestoration !== "manual") return;
+    // sometimes the browser scrolls to the old place anyway
+    holdPlace();
+    setTimeout(function () { history.scrollRestoration = "auto"; }, 200);
+});
 window.addEventListener("keydown", function (e) { if (e.key === "Escape") showGalaxy(false); });
 
 onMouse(galaxyBox, "pointermove", function (e) {
