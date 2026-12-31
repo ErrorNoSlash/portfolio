@@ -124,7 +124,7 @@
         }
     }
 
-    /* the circle of the other buttons in the shape of the stars, firefox can't invert with a filter here */
+    /* the circle of the other buttons in the shape of the stars */
     &::after {
         inset: 0;
         -webkit-backdrop-filter: none;

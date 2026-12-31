@@ -28,7 +28,8 @@
     --foreground: #ececec;
     --surface: #1c1c1c;
     --line-color: #8a8a8a;
-    color-scheme: dark;
+    --scheme: dark;
+    color-scheme: var(--scheme);
     --cover: #2a2a2a;
     --fill-ease: cubic-bezier(0.65, 0, 0.35, 1);
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -54,7 +55,7 @@
     --foreground: #0c0d0f;
     --surface: #ffffff;
     --line-color: #6f6f6f;
-    color-scheme: light;
+    --scheme: light;
     --cover: #b9b9b9;
 }
 
@@ -76,6 +77,17 @@
 *::before,
 *::after {
     box-sizing: border-box;
+}
+
+/* or a dark page fills the see-through frames of browser add-ons with white */
+:root > * {
+    color-scheme: only light;
+}
+
+input,
+textarea,
+.panel {
+    color-scheme: var(--scheme);
 }
 
 /* keeps Windows settings (scrollbars, text size, high contrast) from changing the site */
@@ -1066,7 +1078,7 @@ mark {
     }
 }
 
-/* the pictures of a project get their colours under the mouse, and always have them on a touchscreen */
+/* project pictures get their colours under the mouse, on a touchscreen always */
 .screenshot :is(img, .distort-canvas) {
     filter: grayscale(1);
     transition: filter 420ms var(--ease-out);
@@ -1956,7 +1968,7 @@ main:has(.is-alone) + .footer {
     }
 }
 
-/* the first screen of a project: the title, what it is next to a drawing, and all its links */
+/* the first screen of a project: title, drawing and links */
 .page-head.is-hero {
     display: grid;
     grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
@@ -2053,7 +2065,7 @@ main:has(.is-alone) + .footer {
     margin-top: clamp(1.75rem, 3vw, 3.5rem);
 }
 
-/* the story of a project in big letters, it stays while its words light up (projectScroll.js) */
+/* the story in big letters, it stays while its words light up (projectScroll.js) */
 .story {
     position: relative;
     height: 190svh;
@@ -3527,7 +3539,7 @@ main:has(.is-alone) + .footer {
     }
 }
 
-/* PHONE ON ITS SIDE: asks to turn it upright, never on a computer or with the keyboard open */
+/* PHONE ON ITS SIDE: asks to turn it upright */
 .rotate-notice {
     display: none;
     position: fixed;

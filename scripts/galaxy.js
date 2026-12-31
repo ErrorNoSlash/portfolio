@@ -16,7 +16,7 @@ let galaxyAmount = 0, galaxyStream = 0, galaxyHover = 0, galaxyPress = 0, isGala
 let galaxyMouseX = 0, galaxyMouseY = 0, galaxyLookX = 0, galaxyLookY = 0;
 let galaxySink = 0; // how far it hangs under the middle of the screen, 1 is the bottom
 
-// stars stream along their arm and rise under the mouse, the ones without an arm stand far away
+// stars stream along their arm and rise under the mouse, loose ones stand far away
 const galaxyVertex = `
 precision highp float;
 attribute vec2 path;

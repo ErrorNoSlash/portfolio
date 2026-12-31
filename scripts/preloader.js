@@ -2,8 +2,9 @@
 const preloaderSeenKey = "tilesSeen";
 const tilesShortSide = 7;
 const tileFill = 0.04;
+const tilesTime = 900;
 
-// a tile knows how much is loaded when it fills, and when it goes: from the corner at the bottom left
+// every tile knows when it fills, and when it goes: from the bottom left
 function makeTiles() {
     const width = window.innerWidth, height = window.innerHeight, ratio = window.devicePixelRatio || 1;
     const cell = Math.min(width, height) / tilesShortSide;
@@ -35,10 +36,10 @@ async function playPreloader() {
     rememberPreloader(preloaderSeenKey);
 
     const moves = tiles.map(function (tile) {
-        return playWithin(tile.element, { transform: "scale(1)" }, { transform: "scale(0)" }, uncoverTime, uncoverTime * tile.wait, uncoverTime * 0.45, "cubic-bezier(0.65, 0, 0.35, 1)");
+        return playWithin(tile.element, { transform: "scale(1)" }, { transform: "scale(0)" }, tilesTime, tilesTime * tile.wait, tilesTime * 0.45, "cubic-bezier(0.65, 0, 0.35, 1)");
     });
     cover.classList.add("is-leaving");
-    setTimeout(showPage, uncoverTime * 0.35);
+    setTimeout(showPage, tilesTime * 0.35);
     await Promise.all(moves);
     cover.remove();
 }

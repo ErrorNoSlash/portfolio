@@ -2,7 +2,7 @@
 const constellationSpace = "http://www.w3.org/2000/svg";
 const constellationGap = 9; // how far a line stays away from a star
 
-// stars as x and y in percents of the box and a size, lines as names of stars and a group to light up
+// stars: x and y in percents and a size; lines: two stars and a group to light up
 const constellations = {
     // two people next to each other: you write on their long bodies
     twins: {
