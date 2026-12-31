@@ -43,7 +43,7 @@ function bandAt(bands, place) {
     return before + (after - before) * (place - from) / (to - from);
 }
 
-// how much of the text colour is in every grey of the sky and the water, dark to light, three steps for every 1 of light
+// how much of the text colour is in every grey, from dark to light
 const nightGreys = [0, 0.022, 0.045, 0.075, 0.115, 0.16, 0.215, 0.29, 0.38, 0.5];
 
 // one of the greys, with a pattern between two of them
@@ -196,6 +196,7 @@ const nightLoop = makeLoop(function (now) {
 new ResizeObserver(paintNight).observe(nightCanvas);
 window.addEventListener("themechange", paintNight);
 watchView(nightCanvas, function (isInView) {
+    nightFooter.classList.toggle("is-awake", isInView);
     if (isInView) nightLoop.wake();
     else nightLoop.stop();
 });

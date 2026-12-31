@@ -191,7 +191,15 @@
 
     & .moon-dot {
         transform-origin: 100px 100px;
-        animation: moon-round 16s linear infinite;
+        animation: moon-round 16s linear infinite paused;
+
+        .is-awake & {
+            animation-play-state: running;
+        }
+
+        .popup-open & {
+            animation-play-state: paused;
+        }
     }
 }
 

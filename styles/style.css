@@ -627,6 +627,19 @@ mark {
     align-items: flex-start;
     justify-content: space-between;
     gap: 1.5rem;
+
+    .button {
+        min-width: 12.5em;
+        margin: 0 6px 6px 0;
+        min-height: clamp(3.25rem, 6.6svh, 4.25rem);
+        padding: 0.75rem clamp(1.4rem, 2vw, 2.25rem);
+        font-size: clamp(1.0625rem, 1.3vw, 1.375rem);
+        box-shadow: 6px 6px 0 var(--foreground);
+
+        &.is-filled:not(:hover, :active) {
+            box-shadow: 6px 6px 0 var(--line-color);
+        }
+    }
 }
 
 /* the name is the top of an arch, these are its two sides */
@@ -691,21 +704,6 @@ mark {
     position: absolute;
     width: 0;
     height: 0;
-}
-
-.hero-foot {
-    .button {
-        min-width: 12.5em;
-        margin: 0 6px 6px 0;
-        min-height: clamp(3.25rem, 6.6svh, 4.25rem);
-        padding: 0.75rem clamp(1.4rem, 2vw, 2.25rem);
-        font-size: clamp(1.0625rem, 1.3vw, 1.375rem);
-        box-shadow: 6px 6px 0 var(--foreground);
-
-        &.is-filled:not(:hover, :active) {
-            box-shadow: 6px 6px 0 var(--line-color);
-        }
-    }
 }
 
 /* only for screen readers */
@@ -793,20 +791,7 @@ mark {
         letter-spacing: 0;
         vertical-align: 0.45em;
     }
-}
 
-.reveal-badge {
-    position: absolute;
-    top: var(--reveal-pad);
-    left: var(--reveal-pad);
-    width: var(--reveal-size);
-    height: var(--reveal-size);
-    border-radius: 50%;
-    background: var(--background);
-    transition: transform var(--reveal-time);
-}
-
-.reveal-button {
     .arrow {
         position: absolute;
         top: calc(var(--reveal-pad) + var(--reveal-size) * 0.26);
@@ -833,6 +818,17 @@ mark {
     &:focus-visible .arrow.arrow {
         transform: translateX(var(--reveal-travel, 0)) rotate(45deg);
     }
+}
+
+.reveal-badge {
+    position: absolute;
+    top: var(--reveal-pad);
+    left: var(--reveal-pad);
+    width: var(--reveal-size);
+    height: var(--reveal-size);
+    border-radius: 50%;
+    background: var(--background);
+    transition: transform var(--reveal-time);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -885,6 +881,16 @@ mark {
     height: clamp(2.6rem, 7.4svh, 6rem);
     border-bottom: var(--line);
     transition: color 160ms ease;
+
+    .arrow {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+
+    .work-about,
+    .work-stack {
+        display: none;
+    }
 }
 
 .work-picture {
@@ -899,18 +905,6 @@ mark {
     letter-spacing: -0.02em;
     white-space: nowrap;
     transition: font-stretch 220ms var(--ease-out);
-}
-
-.work-row {
-    .arrow {
-        width: 1.5rem;
-        height: 1.5rem;
-    }
-
-    .work-about,
-    .work-stack {
-        display: none;
-    }
 }
 
 .work-about {
@@ -1281,17 +1275,6 @@ dd {
         border-top: var(--line);
     }
 
-    .direct-lead {
-        display: flex;
-        flex: 1 1 auto;
-        align-items: center;
-        font-size: clamp(1.1875rem, min(5.6cqi, 3svh), 3.25rem);
-        font-weight: 800;
-        line-height: 1.12;
-        letter-spacing: -0.025em;
-        text-wrap: balance;
-    }
-
     .direct-mail {
         display: grid;
         flex: 1 1 auto;
@@ -1565,6 +1548,18 @@ dd {
     position: relative;
     display: inline-block;
     margin-right: -0.5rem;
+
+    &:is(:hover, :focus-within, .is-open) .footer-links-icons {
+        visibility: visible;
+        clip-path: inset(-3rem -1px -1px -1px);
+        transition-delay: 0s;
+    }
+
+    &:is(:hover, :focus-within, .is-open) .social svg {
+        opacity: 1;
+        transform: none;
+        transition-delay: calc(var(--i) * 45ms);
+    }
 }
 
 .footer-links-icons {
@@ -1636,20 +1631,6 @@ dd {
             transform 200ms var(--ease-out);
         pointer-events: none;
         white-space: nowrap;
-    }
-}
-
-.footer-links {
-    &:is(:hover, :focus-within, .is-open) .footer-links-icons {
-        visibility: visible;
-        clip-path: inset(-3rem -1px -1px -1px);
-        transition-delay: 0s;
-    }
-
-    &:is(:hover, :focus-within, .is-open) .social svg {
-        opacity: 1;
-        transform: none;
-        transition-delay: calc(var(--i) * 45ms);
     }
 }
 
@@ -3466,10 +3447,6 @@ main:has(.is-alone) + .footer {
 
     #contact .footer-foot > span:nth-child(2) {
         display: none;
-    }
-
-    .direct .direct-lead {
-        padding-block: 0.5rem;
     }
 
     .page-head {

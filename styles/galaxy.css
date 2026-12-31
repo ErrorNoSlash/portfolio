@@ -47,7 +47,8 @@
     transform-origin: center;
     transition: scale 350ms var(--ease-out);
 
-    .galaxy.is-shown & {
+    /* a few at a time is enough to look alive */
+    .galaxy.is-shown &:nth-child(3n) {
         animation: star-twinkle 4s ease-in-out calc(var(--i) * -1.3s) infinite;
     }
 }
@@ -403,6 +404,28 @@
         width 360ms var(--ease-out),
         height 360ms var(--ease-out),
         box-shadow 360ms var(--ease-out);
+
+    & :is(button, a):focus-visible {
+        outline-offset: 1px;
+    }
+
+    & svg {
+        width: 62%;
+        height: 62%;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    & :is(button, a)::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(115deg, transparent 32%, var(--background) 50%, transparent 68%);
+        transform: translateX(-110%);
+    }
 }
 
 .status-picker.is-open .status-pill {
@@ -466,30 +489,6 @@
 
     &:is(:hover, :focus-visible):not(.is-current) {
         border-color: var(--foreground);
-    }
-}
-
-.status-pill {
-    & :is(button, a):focus-visible {
-        outline-offset: 1px;
-    }
-
-    & svg {
-        width: 62%;
-        height: 62%;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 2.4;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-    }
-
-    & :is(button, a)::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(115deg, transparent 32%, var(--background) 50%, transparent 68%);
-        transform: translateX(-110%);
     }
 }
 

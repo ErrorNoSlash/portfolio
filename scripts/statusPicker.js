@@ -1,4 +1,4 @@
-/*the dot on the portrait that opens into three things: save my contact, open the mail app, copy the address or the mail*/
+/*the dot on the portrait opens into three things: save my contact, open the mail app, copy the mail*/
 const statusPicker = document.querySelector("#status-picker");
 const statusButtons = [...statusPicker.querySelectorAll("button, a")];
 const statusTip = statusPicker.querySelector(".status-tip");
