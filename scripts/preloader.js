@@ -21,6 +21,8 @@ function makeTiles() {
 async function playPreloader() {
     const tiles = makeTiles(), cover = makeBox("preloader", "", ...tiles.map(function (tile) { return tile.element; }));
     document.body.append(cover);
+    // the page gets ready under it, so nothing has to start when the tiles go
+    htmlElement.classList.remove("is-loading");
 
     await playLoading(function (steps, time, timeOf) {
         const from = steps[0], to = steps[steps.length - 1];
@@ -35,7 +37,7 @@ async function playPreloader() {
     const moves = tiles.map(function (tile) {
         return playWithin(tile.element, { transform: "scale(1)" }, { transform: "scale(0)" }, uncoverTime, uncoverTime * tile.wait, uncoverTime * 0.45, "cubic-bezier(0.65, 0, 0.35, 1)");
     });
-    htmlElement.classList.remove("is-loading");
+    cover.classList.add("is-leaving");
     setTimeout(showPage, uncoverTime * 0.35);
     await Promise.all(moves);
     cover.remove();
