@@ -31,7 +31,7 @@ const constellations = {
 };
 
 // a star with four points
-function starShape(x, y, size) {
+function starPath(x, y, size) {
     const waist = size * 0.2;
     return `M${x} ${y - size}L${x + waist} ${y - waist}L${x + size} ${y}L${x + waist} ${y + waist}L${x} ${y + size}L${x - waist} ${y + waist}L${x - size} ${y}L${x - waist} ${y - waist}Z`;
 }
@@ -41,6 +41,12 @@ function addShape(parent, name, values) {
     Object.entries(values).forEach(function ([key, value]) { shape.setAttribute(key, value); });
     parent.append(shape);
     return shape;
+}
+
+// the shape of a button for its hover, a css image that stretches along (radialReveal.js)
+function starMask(figure) {
+    const corners = figure.lines[0][0].split(" ").map(function (name) { return figure.stars[name].slice(0, 2).join(" "); }).join("L");
+    return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='${constellationSpace}' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M${corners}Z'/></svg>`)}")`;
 }
 
 function drawConstellation(box, picture) {
@@ -72,7 +78,7 @@ function drawConstellation(box, picture) {
     });
     Object.entries(figure.stars).forEach(function ([name, star], index) {
         const place = placeOf(name);
-        addShape(picture, "path", { d: starShape(place.x, place.y, star[2] * (width < 420 ? 1.15 : 1.5)), class: `constellation-star ${groupsOf(name)}` }).style.setProperty("--i", index);
+        addShape(picture, "path", { d: starPath(place.x, place.y, star[2] * (width < 420 ? 1.15 : 1.5)), class: `constellation-star ${groupsOf(name)}` }).style.setProperty("--i", index);
     });
 }
 
@@ -81,5 +87,6 @@ document.querySelectorAll("[data-stars]").forEach(function (box) {
     picture.setAttribute("class", "constellation");
     picture.setAttribute("aria-hidden", "true");
     box.prepend(picture);
+    if (box.matches("button")) box.style.setProperty("--star-shape", starMask(constellations[box.dataset.stars]));
     new ResizeObserver(function () { drawConstellation(box, picture); }).observe(box);
 });

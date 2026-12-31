@@ -200,7 +200,13 @@ mark {
         box-shadow 140ms var(--ease-out);
 }
 
-:is(.button, .pill, .tab, .nav-tabs a, .theme-toggle, .mail-client, .star-button)::after {
+.button::after,
+.pill::after,
+.tab::after,
+.nav-tabs a::after,
+.theme-toggle::after,
+.mail-client::after,
+.star-button::after {
     content: "";
     position: absolute;
     inset: -1px;
@@ -2728,6 +2734,30 @@ main:has(.is-alone) + .footer {
 
 .is-loading .page-transition {
     background: var(--background);
+}
+
+/* the squares, a picture for every moment (pageTransition.js) */
+.page-flip {
+    position: fixed;
+    inset: 0;
+    z-index: 1110;
+
+    & > div {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+    }
+
+    & canvas {
+        position: absolute;
+        image-rendering: pixelated;
+    }
+
+    & .flip-sheet {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
 }
 
 @keyframes uncover {

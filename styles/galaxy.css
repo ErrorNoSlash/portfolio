@@ -124,15 +124,14 @@
         }
     }
 
-    /* the circle of the other buttons, in the shape of the stars (radialReveal.js) */
-    &.star-button::after {
+    /* the circle of the other buttons in the shape of the stars, firefox can't invert with a filter here */
+    &::after {
         inset: 0;
-        /* firefox inverts nothing with a backdrop-filter in here */
         -webkit-backdrop-filter: none;
         backdrop-filter: none;
         background: #fff;
         mix-blend-mode: difference;
-        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M2 10L44 1L99 12L96 58L93 95L48 99L3 88Z'/%3E%3C/svg%3E") 0 0 / 100% 100%;
+        mask: var(--star-shape) 0 0 / 100% 100%;
     }
 
     &:focus-visible {
