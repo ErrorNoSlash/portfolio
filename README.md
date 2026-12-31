@@ -232,6 +232,7 @@ The main colours (`:root` in `styles/style.css`, the light theme under `:root[da
     ├── navOnScroll.js      # nav prompt and active pill
     ├── wakeProgress.js     # progress bar in the nav, also to drag
     ├── navFold.js          # folds the nav on phones while you scroll down
+    ├── pagePlace.js        # where you are on the page, read once for every script
     ├── pixelDistortion.js  # the liquid pictures: portrait and slashyos screenshot
     ├── copies/             # the liquid pictures as text, only for opening from a folder
     ├── sitePreview.js      # live preview on the personal-website page

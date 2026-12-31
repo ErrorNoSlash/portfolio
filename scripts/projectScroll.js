@@ -5,13 +5,6 @@ const stepItems = [...stepList.children];
 const stepCount = document.createElement("div");
 const stepProgress = stepItems.map(function () { return 0; });
 
-// lights the words up, a few at the same time
-function lightWords(words, progress) {
-    words.forEach(function (word, index) {
-        word.style.opacity = 0.16 + 0.84 * clamp(progress * (words.length + 5) / 5 - index / 5);
-    });
-}
-
 const storyWords = splitText(storyBand.querySelector("p"));
 onScrollThrough(storyBand, 0.55, -0.6, function (progress) { lightWords(storyWords, progress); });
 

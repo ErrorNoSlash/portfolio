@@ -24,9 +24,31 @@ function ledColumns(text) {
     return [...columns, 0, 0, 0, 0, ...ledGlyph("●"), 0, 0, 0, 0, 0];
 }
 
+// one round of the text, boards that look the same share it
+const ledPictures = new Map();
+function ledPicture(text, cell, rows, color) {
+    const key = [text, cell, rows, color].join();
+    if (ledPictures.has(key)) return ledPictures.get(key);
+    const columns = ledColumns(text);
+    const first = (rows - ledRows) / 2, side = Math.max(Math.round(cell * 0.78), 1);
+    const sheet = document.createElement("canvas");
+    const context = sheet.getContext("2d");
+    sheet.width = columns.length * cell;
+    sheet.height = rows * cell;
+    context.fillStyle = color;
+    columns.forEach(function (bits, column) {
+        for (let row = 0; row < rows; row++) {
+            context.globalAlpha = row >= first && bits >> (row - first) & 1 ? 1 : 0.13;
+            context.fillRect(column * cell, row * cell, side, side);
+        }
+    });
+    const picture = { url: sheet.toDataURL(), width: sheet.width, height: sheet.height };
+    ledPictures.set(key, picture);
+    return picture;
+}
+
 // draws one round of the text once, the browser only has to slide it
 function makeTicker(board, text, direction, speed) {
-    const columns = ledColumns(text);
     const track = document.createElement("div");
     let slide = null, lastHeight = 0, isInView = false;
     track.className = "led-track";
@@ -38,22 +60,11 @@ function makeTicker(board, text, direction, speed) {
         lastHeight = height;
         const ratio = Math.min(window.devicePixelRatio || 1, 2);
         const cell = Math.max(Math.round(height / (ledRows + 3) * ratio), 2);
-        const rows = Math.ceil(height * ratio / cell / 2) * 2 + 1, first = (rows - ledRows) / 2;
-        const side = Math.max(Math.round(cell * 0.78), 1);
-        const sheet = document.createElement("canvas");
-        const context = sheet.getContext("2d");
-        sheet.width = columns.length * cell;
-        sheet.height = rows * cell;
-        context.fillStyle = getComputedStyle(board).color;
-        columns.forEach(function (bits, column) {
-            for (let row = 0; row < rows; row++) {
-                context.globalAlpha = row >= first && bits >> (row - first) & 1 ? 1 : 0.13;
-                context.fillRect(column * cell, row * cell, side, side);
-            }
-        });
-        const width = sheet.width / ratio;
+        const rows = Math.ceil(height * ratio / cell / 2) * 2 + 1;
+        const picture = ledPicture(text, cell, rows, getComputedStyle(board).color);
+        const width = picture.width / ratio;
         track.style.width = `calc(100% + ${width}px)`;
-        track.style.background = `url("${sheet.toDataURL()}") 0 50% / ${width}px ${sheet.height / ratio}px repeat-x`;
+        track.style.background = `url("${picture.url}") 0 50% / ${width}px ${picture.height / ratio}px repeat-x`;
         if (slide) slide.cancel();
         slide = track.animate([{ transform: "none" }, { transform: `translateX(${-width}px)` }], { duration: width / speed * 1000, iterations: Infinity, direction: direction === "right" ? "reverse" : "normal" });
         if (!isInView) slide.pause();

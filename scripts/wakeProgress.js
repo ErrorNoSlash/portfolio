@@ -2,11 +2,11 @@
 const wakeStep = 7;
 const wakeRise = 1.6;
 const wakeFall = 6.5;
-const wakePage = document.documentElement;
 
 const wakeBars = [];
 const wakeEnergy = [];
 let wakeAt = 0;
+let wakeWidth = 0;
 let wakeSpeed = 0;
 let wakeTime = performance.now();
 let isWakeDragging = false;
@@ -17,11 +17,6 @@ wake.innerHTML = `<div class="wake-track" role="slider" tabindex="0" aria-label=
 document.querySelector(".nav-prompt").after(wake);
 const wakeTrack = wake.querySelector(".wake-track");
 const wakeNumber = wake.querySelector(".wake-number");
-
-// how far the page can scroll
-function wakeScrollable() {
-    return Math.max(wakePage.scrollHeight - window.innerHeight, 0);
-}
 
 // the bars fall back
 const settleLoop = makeLoop(function (now, frames) {
@@ -38,12 +33,11 @@ const settleLoop = makeLoop(function (now, frames) {
 
 // fills the bars and wakes the ones you passed
 const wakeLoop = makeLoop(function () {
-    const scrollable = wakeScrollable();
-    wake.classList.toggle("is-still", scrollable < 2);
+    wake.classList.toggle("is-still", pagePlace.length < 2);
 
-    const at = scrollable - window.scrollY <= 2 ? 1 : Math.max(window.scrollY / scrollable, 0);
+    const at = pagePlace.length - pagePlace.y <= 2 ? 1 : Math.max(pagePlace.y / pagePlace.length, 0);
     const now = performance.now();
-    const passed = Math.abs(at - wakeAt) * wakeTrack.offsetWidth;
+    const passed = Math.abs(at - wakeAt) * wakeWidth;
     const time = clamp(now - wakeTime, 8, 50) / 1000;
     wakeSpeed = wakeSpeed * 0.5 + passed / time * 0.5;
     wakeTime = now;
@@ -70,7 +64,8 @@ const wakeLoop = makeLoop(function () {
 
 // as many bars as fit
 function buildWake() {
-    const count = Math.max(Math.floor((wakeTrack.offsetWidth + 4) / wakeStep), 2);
+    wakeWidth = wakeTrack.offsetWidth;
+    const count = Math.max(Math.floor((wakeWidth + 4) / wakeStep), 2);
     while (wakeBars.length < count) {
         const bar = document.createElement("span");
         wakeTrack.append(bar);
@@ -88,7 +83,7 @@ function buildWake() {
 function dragWake(e) {
     const box = wakeTrack.getBoundingClientRect();
     const at = clamp((e.clientX - box.left) / box.width);
-    window.scrollTo({ top: at * wakeScrollable(), behavior: "instant" });
+    window.scrollTo({ top: at * pagePlace.length, behavior: "instant" });
 }
 
 function stopWake() {
@@ -106,10 +101,15 @@ wakeTrack.addEventListener("pointermove", function (e) { if (isWakeDragging) dra
 wakeTrack.addEventListener("pointerup", stopWake);
 wakeTrack.addEventListener("pointercancel", stopWake);
 
+function scrollPageTo(top) {
+    if (pageScroll) pageScroll.scrollTo(top);
+    else window.scrollTo({ top: top, behavior: "smooth" });
+}
+
 wakeTrack.addEventListener("keydown", function (e) {
     const steps = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 };
-    if (e.key === "Home") pageScroll.scrollTo(0);
-    else if (e.key === "End") pageScroll.scrollTo(wakeScrollable());
+    if (e.key === "Home") scrollPageTo(0);
+    else if (e.key === "End") scrollPageTo(pagePlace.length);
     else if (steps[e.key]) window.scrollBy({ top: steps[e.key] * (window.innerHeight - document.querySelector(".nav").offsetHeight) });
     else return;
     e.preventDefault();
@@ -118,5 +118,5 @@ wakeTrack.addEventListener("keydown", function (e) {
 window.addEventListener("scroll", wakeLoop.wake, { passive: true });
 new ResizeObserver(buildWake).observe(wakeTrack);
 new ResizeObserver(wakeLoop.wake).observe(document.body);
-wakeAt = wakeScrollable() ? Math.min(window.scrollY / wakeScrollable(), 1) : 0;
+wakeAt = pagePlace.length ? Math.min(pagePlace.y / pagePlace.length, 1) : 0;
 buildWake();

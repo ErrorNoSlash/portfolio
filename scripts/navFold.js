@@ -2,9 +2,10 @@
 const foldNav = document.querySelector(".nav");
 const foldAfter = 24; // pixels down
 const openAfter = 12; // pixels up
-let foldLastY = window.scrollY;
-let foldTurnY = window.scrollY;
+let foldLastY = pagePlace.y;
+let foldTurnY = pagePlace.y;
 let foldLength = 0;
+let foldHeight = 0;
 
 // a small wave runs through the bars once they lie flat
 function waveBars() {
@@ -20,20 +21,21 @@ function setFolded(isFolded) {
 // the progress bar needs to know how much room the cells beside it take
 function measureFold() {
     const tabs = foldNav.querySelector(".nav-tabs");
+    foldHeight = foldNav.offsetHeight;
     foldNav.style.setProperty("--wake-left", foldNav.querySelector(".nav-logo").offsetWidth + "px");
     foldNav.style.setProperty("--wake-right", foldNav.clientWidth - tabs.offsetLeft + "px");
 }
 
 const foldLoop = makeLoop(function () {
     // phones scroll a bit past the ends
-    const length = wakeScrollable();
-    const y = clamp(window.scrollY, 0, length);
+    const length = pagePlace.length;
+    const y = clamp(pagePlace.y, 0, length);
     // a page that got shorter at its end is not a scroll up
     if (length < foldLength && y === length) foldLastY = foldTurnY = y;
     foldLength = length;
     if ((y - foldLastY) * (foldLastY - foldTurnY) < 0) foldTurnY = foldLastY;
     foldLastY = y;
-    if (y < foldNav.offsetHeight || foldTurnY - y > openAfter) setFolded(false);
+    if (y < foldHeight || foldTurnY - y > openAfter) setFolded(false);
     else if (y - foldTurnY > foldAfter && !document.body.classList.contains("popup-open")) setFolded(true);
     return false;
 });

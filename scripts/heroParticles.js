@@ -1,6 +1,12 @@
 /*the astronaut on the landing page, made of thousands of blocks*/
 const particleCanvas = document.querySelector("#particles");
 const particleContext = particleCanvas.getContext("2d");
+// the flag waves on its own: a strip of pictures that the browser plays
+const flagBoard = document.createElement("div");
+const flagCanvas = document.createElement("canvas");
+const flagContext = flagCanvas.getContext("2d");
+const flagPictures = 32; // the same number as in the css
+const flagTime = 260 * Math.PI * 2;
 const heroFoot = document.querySelector(".hero-foot");
 const particleReach = 95;
 const particleForce = 9;
@@ -19,8 +25,7 @@ let particleStart = 0;
 let particlesApart = isInsidePreview ? 0 : 1, particlesLeave = 0;
 let particleMouse = null, mouseGlideX = 0, mouseGlideY = 0, mouseSpeed = 0;
 let particlesAwake = 0;
-let isParticleSkipped = false;
-let flagBox = null, flagParticles = [], isFlagOnly = false;
+let flagBox = null, flagParticles = [], isFlagAlone = false;
 
 const astronaut = new Image();
 
@@ -28,32 +33,41 @@ const astronaut = new Image();
 function measureFlag(gap) {
     const flag = [...waves.keys()].filter(function (index) { return waves[index] > 0; });
     const xs = flag.map(function (index) { return homeX[index]; }), ys = flag.map(function (index) { return homeY[index]; });
-    const left = Math.min(...xs) - gap / 2, top = Math.min(...ys) - gap / 2 - 3;
-    flagBox = flag.length ? { left: left, top: top, width: Math.max(...xs) + gap / 2 - left, height: Math.max(...ys) + gap / 2 + 3 - top } : null;
+    const left = Math.floor(Math.min(...xs) - gap / 2), top = Math.floor(Math.min(...ys) - gap / 2) - 3;
+    flagBox = flag.length ? { left: left, top: top, width: Math.ceil(Math.max(...xs) + gap / 2 - left), height: Math.ceil(Math.max(...ys) + gap / 2 - top) + 3 } : null;
     flagParticles = flagBox ? [...homeX.keys()].filter(function (index) {
         return Math.abs(homeX[index] - left - flagBox.width / 2) < flagBox.width / 2 + gap && Math.abs(homeY[index] - top - flagBox.height / 2) < flagBox.height / 2 + gap;
     }) : [];
-    isFlagOnly = false;
 }
 
-// one frame of the flag, the rest of the picture stays
-function drawFlag(now) {
-    if (!flagBox) return;
-    particleContext.save();
-    particleContext.beginPath();
-    particleContext.rect(flagBox.left, flagBox.top, flagBox.width, flagBox.height);
-    particleContext.clip();
+// one round of the wind, all pictures under each other
+function drawFlag(ratio) {
+    const { left, top, width, height } = flagBox;
+    flagBoard.style.cssText = `inset: ${top}px auto auto ${left}px; width: ${width}px; height: ${height}px`;
+    flagCanvas.width = Math.round(width * ratio);
+    flagCanvas.height = Math.round(height * ratio) * flagPictures;
+    flagContext.fillStyle = "#fff";
+    for (let picture = 0; picture < flagPictures; picture++) {
+        flagContext.setTransform(ratio, 0, 0, ratio, -left * ratio, picture * flagCanvas.height / flagPictures - top * ratio);
+        flagParticles.forEach(function (index) {
+            const size = sizes[index];
+            flagContext.fillRect(homeX[index] - size / 2, homeY[index] + waveOf(index, picture / flagPictures * flagTime) - size / 2, size, size);
+        });
+    }
+}
+
+// the flag gets its own place once everything else stands still
+function moveFlag(isAlone, now) {
+    isFlagAlone = isAlone && Boolean(flagBox);
+    flagBoard.hidden = !isFlagAlone;
+    if (!isFlagAlone) return;
+    flagCanvas.style.animationDelay = -(now % flagTime) + "ms";
     particleContext.clearRect(flagBox.left, flagBox.top, flagBox.width, flagBox.height);
-    flagParticles.forEach(function (index) {
-        const size = sizes[index];
-        particleContext.fillRect(homeX[index] - size / 2, homeY[index] + waveOf(index, now) - size / 2, size, size);
-    });
-    particleContext.restore();
 }
 
 // how far the wind moves a particle of the flag
 function waveOf(index, now) {
-    return waves[index] ? Math.sin(now / 260 + waves[index] * 5) * 2.6 * waves[index] : 0;
+    return waves[index] ? Math.sin(now / flagTime * Math.PI * 2 + waves[index] * 5) * 2.6 * waves[index] : 0;
 }
 
 // makes a particle for every spot of the picture that is light enough
@@ -120,8 +134,11 @@ function buildParticles() {
     particleCanvas.width = Math.round(width * ratio);
     particleCanvas.height = Math.round(height * ratio);
     particleContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+    if (flagBox) drawFlag(ratio);
+    moveFlag(false);
     particlesAwake = 1;
     drawParticles(0, 1);
+    if (!isInsidePreview) particleLoop.wake();
 }
 
 // one frame of all the particles
@@ -171,30 +188,35 @@ function drawParticles(now, frames) {
     particlesAwake = furthest > 0.2 ? 1 : 0;
 }
 
-// half as many frames while nothing happens, never under 30 a second
+// they blow away while you scroll
+function leaveParticles(progress) {
+    particlesLeave = progress;
+    particleLoop.wake();
+}
+
 const particleLoop = makeLoop(function (now, frames) {
-    if (htmlElement.classList.contains("theme-switching") || !particleTotal) return;
-    const isArriving = particlesApart > 0 && !htmlElement.classList.contains("is-covered");
-    if (isArriving) {
+    if (!particleTotal) return false;
+    if (htmlElement.classList.contains("theme-switching")) return true;
+    if (particlesApart > 0 && !htmlElement.classList.contains("is-covered")) {
         particleStart = particleStart || now;
         particlesApart = clamp(1 - (now - particleStart) / particleArriveTime);
     }
-    const isCalm = !isArriving && !particleMouse && !particlesAwake && particlesLeave === 0;
-    isParticleSkipped = isCalm && !isParticleSkipped && frames < 1.1;
-    if (isParticleSkipped) return;
-    if (isCalm && isFlagOnly) return drawFlag(now);
-    if (isCalm) {
-        awayX.fill(0);
-        awayY.fill(0);
-    }
-    isFlagOnly = isCalm;
     if (particleMouse) {
         mouseGlideX += (particleMouse.x - mouseGlideX) * glideStep(0.3, frames);
         mouseGlideY += (particleMouse.y - mouseGlideY) * glideStep(0.3, frames);
     }
     mouseSpeed *= Math.pow(0.88, frames);
+    if (isFlagAlone) moveFlag(false);
     drawParticles(now, frames);
+    if (particlesApart > 0 || particleMouse || particlesAwake) return true;
+    moveFlag(particlesLeave === 0, now);
+    return false;
 });
+
+flagBoard.className = "hero-particles hero-flag";
+flagBoard.hidden = true;
+flagBoard.append(flagCanvas);
+particleCanvas.after(flagBoard);
 
 astronaut.addEventListener("load", function () {
     const sizeObserver = new ResizeObserver(buildParticles);
@@ -218,6 +240,7 @@ onMouse(landing, "pointermove", function (e) {
         mouseGlideY = y;
     }
     particleMouse = { x: x, y: y };
+    particleLoop.wake();
 });
 landing.addEventListener("pointerleave", function () { particleMouse = null; });
 
@@ -235,5 +258,6 @@ landing.addEventListener("click", function (e) {
         awayY[index] += dy / distance * push;
     }
     particlesAwake = 1;
+    particleLoop.wake();
 });
 

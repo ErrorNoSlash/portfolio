@@ -1,7 +1,7 @@
 /*everything that moves while you scroll*/
 const scrollGlide = 0.16;
 const scrollEffects = [];
-let glidingY = window.scrollY;
+let glidingY = pagePlace.y;
 
 const easeOut = function (value) { return 1 - Math.pow(1 - value, 3); };
 
@@ -32,20 +32,19 @@ function measureEffects() {
 }
 
 const glideLoop = makeLoop(function (now, frames) {
-    glidingY += (window.scrollY - glidingY) * glideStep(scrollGlide, frames);
-    if (Math.abs(window.scrollY - glidingY) < 0.3) glidingY = window.scrollY;
+    glidingY += (pagePlace.y - glidingY) * glideStep(scrollGlide, frames);
+    if (Math.abs(pagePlace.y - glidingY) < 0.3) glidingY = pagePlace.y;
 
-    const height = window.innerHeight;
-    const bottom = document.documentElement.scrollHeight - height;
+    const height = pagePlace.height;
     scrollEffects.forEach(function (effect) {
         const start = effect.top - height * effect.from;
-        const end = Math.min(effect.top - height * effect.to, bottom);
+        const end = Math.min(effect.top - height * effect.to, pagePlace.length);
         const progress = clamp((glidingY - start) / Math.max(end - start, 1));
         if (progress === effect.last) return;
         effect.last = progress;
         effect.update(progress, effect.element);
     });
-    return glidingY !== window.scrollY;
+    return glidingY !== pagePlace.y;
 });
 
 // puts every word in its own span
@@ -70,6 +69,13 @@ function splitText(element) {
     return parts;
 }
 
+// lights the words up, a few at the same time
+function lightWords(words, progress) {
+    words.forEach(function (word, index) {
+        word.style.opacity = 0.16 + 0.84 * clamp(progress * (words.length + 5) / 5 - index / 5);
+    });
+}
+
 // the width of the letters, 62 to 125
 function stretch(element, from, to, progress) {
     element.style.fontStretch = (from + (to - from) * progress).toFixed(1) + "%";
@@ -81,8 +87,8 @@ const pageTitle = document.querySelector(".page-head:not(.is-alone) h1");
 onScrollThrough(pageTitle, 0.22, -0.45, function (progress) { stretch(pageTitle, 125, 62, progress); });
 
 onScrollThrough(document.querySelector(".hero"), 0.06, -0.8, function (progress) {
-    particlesLeave = progress;
-    nameLeave = progress;
+    leaveParticles(progress);
+    leaveName(progress);
 });
 
 blockEdges.forEach(function (edge) {
@@ -98,11 +104,7 @@ document.querySelectorAll(".band-head h2, .page-links .link-name").forEach(funct
 
 const story = document.querySelector(".about-story");
 const words = story ? [...splitText(story.querySelector("h2")), ...splitText(story.querySelector("p"))] : [];
-onScrollThrough(story, 0.92, 0.36, function (progress) {
-    words.forEach(function (word, index) {
-        word.style.opacity = 0.16 + 0.84 * clamp(progress * (words.length + 5) / 5 - index / 5);
-    });
-});
+onScrollThrough(story, 0.92, 0.36, function (progress) { lightWords(words, progress); });
 
 onceInView(document.querySelectorAll(".rise"), 0.08, function (element, index) {
     element.style.setProperty("--rise-delay", Math.min(index * 60, 240) + "ms");
