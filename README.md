@@ -205,7 +205,8 @@ The main colours (`:root` in `styles/style.css`, the light theme under `:root[da
     ├── footerLinks.js      # the socials that slide out of "links" in the footer
     ├── firstPaint.js       # runs first: https, preloader or transition, saved theme
     ├── pageTransition.js   # the squares that cover the page between two pages
-    ├── preloader.js        # the tiles and the loading count
+    ├── loading.js          # how a preloader counts and waits for the page (shared)
+    ├── preloader.js        # the tiles
     ├── blocks.js           # things that appear block by block, the edges between the sections
     ├── heroName.js         # the name that fills the landing and reacts to the mouse
     ├── morphText.js        # the words on the landing that melt into the next one

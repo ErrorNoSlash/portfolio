@@ -59,6 +59,7 @@
     <script src="../../scripts/lenis.min.js" defer></script>
     <script src="../../scripts/smoothScroll.js" defer></script>
     <script src="../../scripts/pageTransition.js" defer></script>
+    <script src="../../scripts/loading.js" defer></script>
     <script src="../../scripts/preloader.js" defer></script>
     <script src="../../scripts/getYear.js" defer></script>
     <script src="../../scripts/signature.js" defer></script>
@@ -95,10 +96,10 @@
     </svg>
 
     <!-- the count of the preloader -->
-    <div class="cover-number" id="cover-number" aria-hidden="true"><span>0</span><i>%</i></div>
+    <div class="cover-number" id="cover-number" aria-hidden="true"></div>
 
     <!-- the cover between two pages -->
-    <canvas class="page-transition" id="page-transition" aria-hidden="true"></canvas>
+    <div class="page-transition" id="page-transition" aria-hidden="true"></div>
 
     <!-- custom cursor, mouse only -->
     <div class="cursor" data-cursor aria-hidden="true"></div>
