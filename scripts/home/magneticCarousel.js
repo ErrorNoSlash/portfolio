@@ -18,6 +18,7 @@ const bars = [...document.querySelectorAll(".work-row")].map(function (row) {
     button.setAttribute("aria-label", row.querySelector(".work-name").textContent);
     button.setAttribute("aria-pressed", "false");
     image.src = row.dataset.picture;
+    button.style.setProperty("--tall", `url("${new URL(row.dataset.tall, location.href)}")`);
     const label = document.createElement("span");
     label.className = "magnet-label";
     label.textContent = row.querySelector(".work-name").textContent;

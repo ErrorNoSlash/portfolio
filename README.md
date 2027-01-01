@@ -72,7 +72,7 @@ Every project page has the same build: the story on top, a window with the proje
 
 ### Moving around
 
-- **Preloader** — a grid of tiles that fill in one by one with a big percentage over it (once per browser)
+- **Preloader** — a grid of tiles that fill in one by one with a big percentage over it (once per browser); while it plays, the pictures, the fonts and the other pages come in
 - **Page transition** — small squares climb up and cover the page with the ds logo in the middle, and dissolve upwards on the next one, which already loads when you point at a link
 - **Scrolling** — the astronaut drifts apart, titles stretch from narrow to wide, the story lights up word by word, one section eats into the next, and projecten and over slow down for a moment without holding you
 - **Buttons** — a circle opens where the mouse comes in and inverts the button; links that are only text roll in from the edge the mouse came over; in a list of links the fill slides along from one row to the next; arrows turn to the right
@@ -128,7 +128,7 @@ Then visit `http://localhost:8000`.
 Served with GitHub Pages on a subdomain:
 
 1. **Settings → Pages → Source: GitHub Actions**, once
-2. Push to `main`: [`pages.yml`](.github/workflows/pages.yml) copies the site, [`assets/pack.py`](assets/pack.py) turns the scripts and styles of every page into one small file each, and that goes online. The files here stay readable
+2. Push to `main`: [`pages.yml`](.github/workflows/pages.yml) copies the site, [`assets/languages.py`](assets/languages.py) adds the English pages (`/en/`), [`assets/pack.py`](assets/pack.py) turns the scripts and styles of every page into one small file each, and that goes online. The files here stay readable
 3. Add a `CNAME` record at the DNS provider: `hello` → `errornoslash.github.io`
 4. Keep the `CNAME` file in this repo — it holds the custom domain
 
@@ -144,6 +144,7 @@ Served with GitHub Pages on a subdomain:
 | a project           | its `<a class="work-row">` in the `#projecten` screen, its page in `pages/projects/`, and its row in `pages/projects/index.html` |
 | the landing intro   | the `.hero-foot` block in the `#home` screen, the words that change are in `data-words` |
 | the story / skills  | the `.about` block in the `#over` screen                                                          |
+| a text              | the page (Dutch) and the same line in `assets/words.txt`, with its English version on the line below it. The deploy warns about a text that is missing there |
 | the tab title       | the `tabCommands` list at the top of `scripts/home/tabTitle.js`                                        |
 | the astronaut       | the constants at the top of `scripts/home/heroParticles.js`, the picture is in `scripts/home/astronautPicture.js`    |
 | the hover speed     | the `450ms` of the circle and the `340ms` of the rows in `styles/style.css`, and `revealTime` in `scripts/shared/radialReveal.js`                                       |
@@ -183,6 +184,8 @@ The main colours (`:root` in `styles/style.css`, the light theme under `:root[da
 │   ├── og-image.svg    # the old link preview image
 │   ├── homelab-logo.*  # artwork, not used on the site yet
 │   ├── build.py        # this README's SVGs (python3 assets/build.py), its fonts in src/
+│   ├── languages.py    # writes the English pages with words.txt, only for the deploy
+│   ├── words.txt       # every text in Dutch and English
 │   ├── pack.py         # makes the scripts and styles small, only for the deploy
 │   └── *.svg           # the banner, the cards and the buttons of this README
 ├── fonts/              # Archivo and Sometype Mono, served from this site (SIL OFL, licences next to them)

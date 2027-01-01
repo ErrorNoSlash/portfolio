@@ -1,0 +1,1077 @@
+The texts of the site with their translation. Two lines belong together: first as it stands in the page, then in the other language.
+Changed a text in a page? Change it here too. The deploy warns about a text that is missing here, the page then shows the original.
+
+## settings: the language of the pages in the repo, then the language at the normal address
+nl nl
+
+## pages
+draai je telefoon rechtop
+turn your phone upright
+
+[ deze site is gemaakt voor staand ]
+[ this site is made for portrait ]
+
+projecten?
+projects?
+
+over?
+about?
+
+alle projecten
+all projects
+
+sluit
+close
+
+Projecten
+Projects
+
+projecten
+projects
+
+~/projecten
+~/projects
+
+Over
+About
+
+over
+about
+
+~/over
+~/about
+
+ds/ (naar het begin)
+ds/ (to the top)
+
+ds/ (opnieuw laden)
+ds/ (reload)
+
+Secties
+Sections
+
+Lichte modus
+Light mode
+
+Donkere modus
+Dark mode
+
+Lichte modus?
+Light mode?
+
+Deze site is gemaakt voor donker. Licht is vooral voor toegankelijkheid.
+This site is made for the dark. Light is mainly there for accessibility.
+
+Licht
+Light
+
+Donker blijven
+Stay dark
+
+Handtekening van Dias Stas, zet hem opnieuw
+Signature of Dias Stas, write it again
+
+Socials in het menu
+Socials in the menu
+
+ik bouw
+I build
+
+websites, mobiele apps, software, servers, plugins
+websites, mobile apps, software, servers, plugins
+
+bekijk projecten
+view projects
+
+vanuit belgië —
+from belgium —
+
+open voor
+open to
+
+jouw project
+your project
+
+jouw project, een vraag, praten over code
+your project, a question, a chat about code
+
+Mijn NixOS-configuratie voor laptop en desktop, uit één flake.
+My NixOS configuration for laptop and desktop, from one flake.
+
+Deze site. Vanilla HTML, CSS en JavaScript met een astronaut uit duizenden losse deeltjes.
+This site. Vanilla HTML, CSS and JavaScript, with an astronaut made of thousands of loose particles.
+
+Waar ik schrijf over wat ik bouw, wat stukging en hoe ik het oploste. Zola, met PagesCMS om posts te maken.
+Where I write about what I build, what broke and how I fixed it. Zola, with PagesCMS to make posts.
+
+Een kleine Minecraft-server voor vrienden: een join-site met live status, een eigen Velocity-plugin voor de whitelist en de hele serverstack in Docker.
+A small Minecraft server for friends: a join site with live status, my own Velocity plugin for the whitelist and the whole server stack in Docker.
+
+Mijn thuisserver: NixOS uit één flake, Docker-stacks met versleutelde secrets (sops) en elke nacht een back-up.
+My home server: NixOS from one flake, Docker stacks with encrypted secrets (sops) and a backup every night.
+
+Mijn linkpagina: wie ik ben en de zes deuren om me te bereiken.
+My link page: who I am and the six doors to reach me.
+
+Mijn documentatie: elk project uitgeschreven, in de stijl van mijn andere sites.
+My documentation: every project written out, in the style of my other sites.
+
+Ik bouw graag dingen voor het
+I like building things for the
+
+Van kleine experimenten tot volledige interfaces. Momenteel verdiep ik me verder in front-end development, en ik ben altijd op zoek naar nieuwe projecten om van te leren.
+From small experiments to full interfaces. I'm currently digging deeper into front-end development, and I'm always looking for new projects to learn from.
+
+Waar ik op let
+What I care about
+
+schone code
+clean code
+
+subtiele details
+subtle details
+
+snelle interfaces
+fast interfaces
+
+Nu, okt 2026
+Now, Oct 2026
+
+bouwen: deze portfolio, opnieuw
+building: this portfolio, again
+
+leren: front-end &amp; animaties
+learning: front-end &amp; animation
+
+draaien: SlashyOS op niri
+running: SlashyOS on niri
+
+schrijven: over mijn contactsite
+writing: about my contact site
+
+ga binnen
+step inside
+
+Zeg hallo
+Say hello
+
+Heb je een project, een vraag of gewoon zin om te praten over code?
+Got a project, a question, or do you just feel like talking about code?
+
+grote beer
+great bear
+
+steenbok
+capricorn
+
+kreeft
+cancer
+
+terug
+back
+
+Terug
+Back
+
+onderwerp
+subject
+
+bericht
+message
+
+verstuur
+send
+
+hulp nodig? klik op mij
+need help? click me
+
+hallo!
+hello!
+
+Dias Stas — front-end developer. Websites, mobiele apps en software, gedreven door nieuwsgierigheid.
+Dias Stas — front-end developer. Websites, mobile apps and software, driven by curiosity.
+
+nl_BE
+en_GB
+
+Dias Stas, front-end developer, naast een astronaut op de maan
+Dias Stas, front-end developer, next to an astronaut on the moon
+
+ls ./projecten
+ls ./projects
+
+ls -la ./projecten
+ls -la ./projects
+
+cat over.txt
+cat about.txt
+
+mail -s &quot;hallo&quot; dias.stas@pm.me
+mail -s &quot;hello&quot; dias.stas@pm.me
+
+Alle projecten 07
+All projects 07
+
+Alle projecten
+All projects
+
+Projecten in beeld
+Projects in pictures
+
+Profielfoto van Dias Stas
+Profile picture of Dias Stas
+
+Ga in de zon
+Step into the sun
+
+Schrijf me een mail
+Write me a mail
+
+Schrijf een mail
+Write a mail
+
+Hulp bij je mail
+Help with your mail
+
+bewaar mijn contact
+save my contact
+
+open je mail-app
+open your mail app
+
+kopieer het adres
+copy the address
+
+Dias Stas - Geen mail-app?
+Dias Stas - No mail app?
+
+Geen mail-app?
+No mail app?
+
+geen mail-app?
+no mail app?
+
+error: geen mail-app gaf antwoord
+error: no mail app answered
+
+Je browser wilde een mail-app openen, maar op dit toestel is er geen ingesteld. Mailen kan nog steeds: kopieer mijn adres en plak het in de webmail die je al gebruikt.
+Your browser wanted to open a mail app, but none is set up on this device. You can still mail me: copy my address and paste it into the webmail you already use.
+
+kopieer
+copy
+
+opnieuw
+try again
+
+Of installeer een gratis, open-source app
+Or install a free, open-source app
+
+Windows, macOS, Linux, Android: van Mozilla, de bekendste
+Windows, macOS, Linux, Android: by Mozilla, the best known
+
+iOS, Android, Windows, macOS, Linux: mijn adres zit ook bij Proton
+iOS, Android, Windows, macOS, Linux: my address is on Proton too
+
+Android: klein, snel en privacyvriendelijk
+Android: small, fast and privacy-friendly
+
+Linux: eenvoudig, voor GNOME
+Linux: simple, made for GNOME
+
+Ging er niets open toen je op mijn mailadres klikte? Zo bereik je me toch, met een paar gratis, open-source mail-apps.
+Nothing opened when you clicked my mail address? You can still reach me, with a few free, open-source mail apps.
+
+gekopieerd
+copied
+
+selecteer het
+select it
+
+Open-source mail-apps
+Open-source mail apps
+
+Dias Stas - JavaScript staat uit
+Dias Stas - JavaScript is off
+
+JS staat uit
+JS is off
+
+Deze site heeft JavaScript nodig voor het menu en alles wat beweegt. Zet het aan en laad opnieuw. De links hieronder werken nog.
+This site needs JavaScript for the menu and everything that moves. Turn it on and reload. The links below still work.
+
+error: javascript is uitgeschakeld in deze browser
+error: javascript is disabled in this browser
+
+laad opnieuw
+reload
+
+Deze pagina verschijnt als JavaScript uit staat. De links werken nog.
+This page shows when JavaScript is off. The links still work.
+
+Links van dit project
+Links of this project
+
+Het verhaal
+The story
+
+Het project
+The project
+
+Meer over het project
+More about the project
+
+Onder de motorkap
+Under the hood
+
+volgende
+next
+
+vorige
+previous
+
+dias@stas:~/projecten
+dias@stas:~/projects
+
+dias@stas:~/projecten/blog
+dias@stas:~/projects/blog
+
+dias@stas:~/projecten/contact
+dias@stas:~/projects/contact
+
+dias@stas:~/projecten/docs
+dias@stas:~/projects/docs
+
+dias@stas:~/projecten/ds-network
+dias@stas:~/projects/ds-network
+
+dias@stas:~/projecten/homelab
+dias@stas:~/projects/homelab
+
+dias@stas:~/projecten/personal-website
+dias@stas:~/projects/personal-website
+
+dias@stas:~/projecten/slashyos
+dias@stas:~/projects/slashyos
+
+Mijn blog, gehost op GitHub Pages en live op
+My blog, hosted on GitHub Pages and live at
+
+. Hier documenteer ik de projecten die ik maak.
+. This is where I document the projects I make.
+
+Gebouwd met Zola: één binary, geen runtime, output is gewoon statische HTML. Het Terminus-thema zit als git submodule in de repo, met daarbovenop mijn eigen sjablonen en stijl. Posts zijn Markdown-bestanden met wat front matter, en een push naar main bouwt en deployt de site.
+Built with Zola: one binary, no runtime, the output is plain static HTML. The Terminus theme sits in the repo as a git submodule, with my own templates and style on top. Posts are Markdown files with some front matter, and a push to main builds and deploys the site.
+
++++ title = "hallo wereld" date = 2026-10-14 [taxonomies] tags = ["nix", "web"] +++ # hallo wereld Mijn eerste post: gewoon een Markdown-bestand.
++++&#10;title = "hello world"&#10;date = 2026-10-14&#10;&#10;[taxonomies]&#10;tags = ["nix", "web"]&#10;+++&#10;&#10;# hello world&#10;&#10;My first post: just&#10;a Markdown file.
+
+hallo wereld
+hello world
+
+Mijn eerste post: gewoon een Markdown-bestand.
+My first post: just a Markdown file.
+
+statisch gegenereerd met Zola, geen runtime nodig
+statically generated with Zola, no runtime needed
+
+eigen sjablonen en stijl bovenop Terminus
+my own templates and style on top of Terminus
+
+tags met een eigen pagina en feed per term
+tags with their own page and feed each
+
+nix devshell voor een reproduceerbare build
+nix devshell for a reproducible build
+
+posts schrijven is één Markdown-bestand toevoegen
+writing a post is adding one Markdown file
+
+binary, geen runtime
+binary, no runtime
+
+kleurenschema’s
+colour schemes
+
+breedtes van elke afbeelding
+widths of every picture
+
+bestand per post
+file per post
+
+Van Markdown naar live
+From Markdown to live
+
+Schrijven
+Write
+
+In een Markdown-bestand, of in de browser met Pages CMS.
+In a Markdown file, or in the browser with Pages CMS.
+
+De post gaat naar main, meer hoef ik niet te doen.
+The post goes to main, that's all I have to do.
+
+Bouwen
+Build
+
+GitHub Actions haalt het thema op en laat een vaste versie van Zola de site maken.
+GitHub Actions fetches the theme and lets a fixed version of Zola make the site.
+
+De pagina’s gaan naar GitHub Pages.
+The pages go to GitHub Pages.
+
+Thema
+Theme
+
+Terminus zit als submodule in de repo en blijft onaangeraakt. Mijn eigen versies van bestanden liggen ernaast en gaan voor, dus het thema bijwerken blijft makkelijk.
+Terminus sits in the repo as a submodule and stays untouched. My own versions of files lie next to it and win, so updating the theme stays easy.
+
+Vinden
+Find
+
+Het archief toont alle posts per jaar. Tags en categorieën hebben elk een eigen pagina en een eigen feed.
+The archive shows every post by year. Tags and categories each have a page and a feed of their own.
+
+Een formulier met titel, adres, datum en tags. Handig om iets te schrijven zonder editor bij de hand.
+A form with a title, an address, a date and tags. Handy for writing without an editor nearby.
+
+Stijl
+Style
+
+Dezelfde lettertypes, vierkante blokken, cursor en overgangen als mijn andere sites.
+The same fonts, square blocks, cursor and transitions as my other sites.
+
+Mijn blog — statisch gegenereerd met Zola, live op blog.errornoslash.be.
+My blog — statically generated with Zola, live at blog.errornoslash.be.
+
+Een blad papier met een pen
+A sheet of paper with a pen
+
+De blog: wie ik ben, en de nieuwste posts eronder
+The blog: who I am, with the latest posts below
+
+De pagina die eruit komt
+The page that comes out
+
+Mijn linkpagina: wie ik ben, en zes deuren om me te bereiken.
+My link page: who I am, and six doors to reach me.
+
+Net als deze site gewone HTML, CSS en JavaScript, zonder build-stap. Alles past op één scherm, met dezelfde lettertypes, knoppen en overgangen als mijn portfolio.
+Plain HTML, CSS and JavaScript like this site, without a build step. Everything fits on one screen, with the same fonts, buttons and transitions as my portfolio.
+
+een titel uit duizenden blokjes die opzij gaan voor je muis
+a title of thousands of blocks that step aside for your mouse
+
+werkt ook zonder JavaScript
+works without JavaScript too
+
+een 404 die toont wat je intikte
+a 404 that shows what you typed
+
+een hulppagina voor wie geen mail-app heeft
+a help page for people without a mail app
+
+donker, en licht voor wie dat liever heeft
+dark, and light for those who prefer it
+
+deuren
+doors
+
+scherm
+screen
+
+kleuren
+colours
+
+build-stappen
+build steps
+
+Van klik naar mail
+From click to mail
+
+Klik
+Click
+
+De laatste link opent meteen je mail-app.
+The last link opens your mail app right away.
+
+Niets gebeurd?
+Nothing happened?
+
+De pagina merkt dat er geen app opende en toont een kaartje.
+The page notices that no app opened and shows a card.
+
+Hulp
+Help
+
+Dat kaartje leidt naar een pagina met mijn adres en gratis mail-apps.
+That card leads to a page with my address and free mail apps.
+
+Kopieer
+Copy
+
+Eén klik en het adres staat klaar om te plakken in je webmail.
+One click and the address is ready to paste into your webmail.
+
+Gedeeld
+Shared
+
+De cursor, de preloader, de knoppen en de overgang zijn dezelfde scripts als op mijn portfolio.
+The cursor, the preloader, the buttons and the transition are the same scripts as on my portfolio.
+
+Titel
+Title
+
+Het woord bestaat uit duizenden losse blokjes. Ze vliegen binnen als de pagina opent en maken plaats voor je muis.
+The word is made of thousands of loose blocks. They fly in when the page opens and make room for your mouse.
+
+Telefoon
+Phone
+
+Alles past van een kleine telefoon tot een breed scherm. Op een aanraakscherm verdwijnt de eigen cursor.
+Everything fits, from a small phone to a wide screen. On a touchscreen the custom cursor disappears.
+
+Elke push staat meteen live op GitHub Pages.
+Every push goes live on GitHub Pages right away.
+
+Mijn linkpagina: zes deuren om me te bereiken, in de stijl van mijn portfolio.
+My link page: six doors to reach me, in the style of my portfolio.
+
+Een envelop die door de nacht vliegt
+An envelope flying through the night
+
+De contactpagina: een grote titel, het portret en zes links
+The contact page: a big title, the portrait and six links
+
+Mijn documentatie: elk project uitgeschreven, in plaats van weggestopt in een README.
+My documentation: every project written out, instead of tucked away in a README.
+
+Elk project heeft er een eigen pagina. De README in de repo blijft kort en verwijst ernaar. In de stijl van mijn andere sites.
+Every project has a page of its own there. The README in the repo stays short and points to it. In the style of my other sites.
+
+websites, systemen en servers elk in een eigen deel
+websites, systems and servers each in their own part
+
+zoeken door alles
+search through everything
+
+licht en donker
+light and dark
+
+spiekbriefjes voor spelers en admins
+cheat sheets for players and admins
+
+de broncode staat open
+the source is open
+
+delen
+parts
+
+spiekbriefjes
+cheat sheets
+
+Van tekst naar pagina
+From text to page
+
+Elke pagina is een gewoon tekstbestand in de repo.
+Every page is a plain text file in the repo.
+
+Maakt er een site van, met een menu en een inhoudsopgave.
+Turns it into a site, with a menu and a table of contents.
+
+GitHub bouwt bij elke wijziging opnieuw.
+GitHub builds again with every change.
+
+De site staat op GitHub Pages.
+The site is on GitHub Pages.
+
+Waarom
+Why
+
+Een README is snel te lang. Hier is plaats voor de keuzes achter een project, niet alleen voor hoe je het start.
+A README gets too long quickly. Here is room for the choices behind a project, not just for how to start it.
+
+Opbouw
+Structure
+
+Een pagina legt uit hoe iets in elkaar zit, hoe ik het gebruik en hoe ik het aanpas. Zo weet ik het later zelf ook nog.
+A page explains how something is put together, how I use it and how I change it. That way I still know it myself later.
+
+Spiekbriefjes
+Cheat sheets
+
+DS Network heeft er twee: één met wat spelers moeten weten, en één voor wie helpt met beheren.
+DS Network has two: one with what players need to know, and one for those who help run it.
+
+Mijn documentatie: elk project uitgeschreven op één plek.
+My documentation: every project written out in one place.
+
+Een open boek
+An open book
+
+De documentatie: de pagina over de homelab, met een menu links en een inhoudsopgave rechts
+The documentation: the page about the homelab, with a menu on the left and a table of contents on the right
+
+Een kleine Minecraft-server voor vrienden. Java en Bedrock spelen samen, op hetzelfde adres.
+A small Minecraft server for friends. Java and Bedrock play together, on the same address.
+
+Een proxy brengt iedereen naar de wereld die hij kiest, een whitelist houdt vreemden buiten. De site, de api en de whitelist-plugin zijn van mezelf, de rest draait in Docker op mijn homelab.
+A proxy takes everyone to the world they pick, a whitelist keeps strangers out. The site, the api and the whitelist plugin are my own, the rest runs in Docker on my homelab.
+
+java en bedrock op één adres
+java and bedrock on one address
+
+live status van elke wereld op de site
+live status of every world on the site
+
+aanvragen goedkeuren vanaf mijn telefoon
+approving requests from my phone
+
+praten met wie dichtbij staat, op survival
+talking to whoever is close by, on survival
+
+vijf ranks die in elke wereld gelden
+five ranks that count in every world
+
+edities samen
+editions together
+
+servers achter één proxy
+servers behind one proxy
+
+dependencies in de api
+dependencies in the api
+
+Zo kom je erop
+How you get on
+
+Aanvragen
+Ask
+
+Je vult op de site je editie, je naam en wie je bent in.
+On the site you fill in your edition, your name and who you are.
+
+Controle
+Check
+
+De api kijkt of de naam klopt. Een Java-naam gaat langs Mojang.
+The api checks that the name is right. A Java name is checked with Mojang.
+
+Melding
+Message
+
+Ik krijg een bericht op mijn telefoon, met een knop voor ja en een voor nee.
+I get a message on my phone, with a button for yes and one for no.
+
+Spelen
+Play
+
+De plugin ziet de nieuwe whitelist binnen enkele seconden. Bij je volgende poging ben je binnen.
+The plugin sees the new whitelist within seconds. On your next try you're in.
+
+Velocity is de voordeur. Geyser en Floodgate laten Bedrock-spelers binnen zonder Java-account, en ViaVersion doet hetzelfde voor nieuwere versies van het spel.
+Velocity is the front door. Geyser and Floodgate let Bedrock players in without a Java account, and ViaVersion does the same for newer versions of the game.
+
+De whitelist zit in de proxy, dus één lijst geldt voor het hele netwerk. Wie eraf gaat, wordt meteen losgekoppeld.
+The whitelist lives in the proxy, so one list counts for the whole network. Whoever is taken off is disconnected right away.
+
+Veiligheid
+Security
+
+De api kan in haar container niets wegschrijven buiten wat nodig is. De knoppen in de melding werken één keer, en een verborgen veld vangt bots.
+In its container the api can only write what it has to. The buttons in the message work once, and a hidden field catches bots.
+
+Beheer
+Running it
+
+Kleine scripts starten de servers, maken back-ups en zetten een oude wereld in het archief. Op de site staat dan ook dat ze gearchiveerd is.
+Small scripts start the servers, make backups and put an old world in the archive. The site then shows it as archived.
+
+Een kleine Minecraft-server voor vrienden, voor Java en Bedrock op hetzelfde adres.
+A small Minecraft server for friends, for Java and Bedrock on the same address.
+
+Een weide van blokken bij zonsondergang
+A meadow of blocks at sunset
+
+De join-site van DS Network: een grote titel, de status en het aanvraagformulier
+The join site of DS Network: a big title, the status and the request form
+
+Mijn thuisserver, thalamus. NixOS regelt de machine, Docker de apps.
+My home server, thalamus. NixOS takes care of the machine, Docker of the apps.
+
+Alles staat in git: wat niet in een repo zit, staat niet op de server. Een verse installatie en twee repo’s zetten alles weer terug.
+Everything is in git: what isn't in a repo isn't on the server. A fresh install and two repos bring it all back.
+
+bestanden
+files
+
+dagelijks
+daily
+
+praten
+talking
+
+Matrix met Element
+Matrix with Element
+
+spelen
+playing
+
+toegang
+access
+
+toezicht
+watching
+
+de hele machine uit één flake
+the whole machine from one flake
+
+elke app in een eigen map, met een eigen compose-bestand
+every app in its own folder, with its own compose file
+
+wachtwoorden versleuteld in git met sops
+passwords encrypted in git with sops
+
+beheerpagina’s alleen thuis of via Tailscale
+admin pages only at home or over Tailscale
+
+elke nacht een back-up
+a backup every night
+
+repo’s
+repos
+
+voordeur
+front door
+
+Zo kom je bij een app
+How you reach an app
+
+OPNsense laat maar een handvol poorten door.
+OPNsense only lets a handful of ports through.
+
+Nginx Proxy Manager is de enige weg naar binnen. Elke app heeft een eigen subdomein met een certificaat.
+Nginx Proxy Manager is the only way in. Every app has its own subdomain with a certificate.
+
+Toegang
+Access
+
+Een app is open, alleen voor thuis, of vraagt nog een extra login met Authentik.
+An app is open, home only, or asks for an extra login with Authentik.
+
+Pas dan kom je bij de container. Databases zitten in een eigen netwerk, waar de proxy niet bij kan.
+Only then do you reach the container. Databases sit in a network of their own that the proxy can't reach.
+
+Geheimen
+Secrets
+
+Alle wachtwoorden zitten in één versleuteld bestand. Bij het starten worden ze alleen voor dat ene commando geopend, nooit leesbaar weggeschreven.
+All passwords are in one encrypted file. On start they are opened for that one command only, never written down in plain text.
+
+Toezicht
+Watching
+
+Glance toont of alles draait, Beszel houdt processor, geheugen en schijf bij. Gaat er iets mis, dan krijg ik een melding op mijn telefoon.
+Glance shows whether everything runs, Beszel keeps track of processor, memory and disk. If something goes wrong, I get a message on my phone.
+
+Elke versie staat vast, dus een herstart brengt nooit verrassingen. Diun zegt wanneer er iets nieuws is, en ik lees eerst wat er verandert.
+Every version is pinned, so a restart never brings surprises. Diun tells me when there is something new, and I read what changes first.
+
+Nog te doen
+Still to do
+
+Back-ups die ook buiten het huis staan, want nu staan ze nog op dezelfde machine.
+Backups outside the house too, because for now they are on the same machine.
+
+Mijn thuisserver: NixOS voor de machine, Docker voor de apps, en alles in git.
+My home server: NixOS for the machine, Docker for the apps, and everything in git.
+
+Drie servers
+Three servers
+
+Drie serverkasten met lampjes, getekend met letters en tekens
+Three server racks with little lights, drawn with letters and characters
+
+&gt; 7 projecten gevonden
+&gt; 7 projects found
+
+alles 07
+all 07
+
+systeem 01
+system 01
+
+besturingssysteem
+operating system
+
+documentatie
+documentation
+
+Alle projecten van Dias Stas: websites, een NixOS-systeem, een blog, een Minecraft-server, een homelab en documentatie.
+All projects by Dias Stas: websites, a NixOS system, a blog, a Minecraft server, a homelab and documentation.
+
+Projecten - Dias Stas
+Projects - Dias Stas
+
+Filter op soort
+Filter by kind
+
+Deze site. Vanilla HTML, CSS en JavaScript — geen frameworks, geen build-stap.
+This site. Vanilla HTML, CSS and JavaScript — no frameworks, no build step.
+
+Opnieuw gebouwd uit vierkante blokken: één raster van lijnen, twee lettertypes en verder alleen zwart, wit en grijs. De astronaut op de homepage bestaat uit duizenden losse deeltjes die live worden getekend.
+Rebuilt from square blocks: one grid of lines, two fonts and only black, white and grey. The astronaut on the home page is made of thousands of loose particles that are drawn live.
+
+astronaut uit duizenden deeltjes die opzij gaan voor je muis
+an astronaut of thousands of particles that step aside for your mouse
+
+preloader van tegels die meetelt met het laden
+a preloader of tiles that counts along with the loading
+
+pixel-overgang tussen de pagina's
+a pixel transition between the pages
+
+licht en donker thema
+a light and a dark theme
+
+eigen cursor: een punt die opent tot een cirkel
+a custom cursor: a dot that opens into a circle
+
+volledig responsive, van telefoon tot 4k-scherm
+fully responsive, from phone to 4k screen
+
+lettertypes, van de site zelf
+fonts, from the site itself
+
+deeltjes in de astronaut, ongeveer
+particles in the astronaut, about
+
+Zo ontstaat de astronaut
+How the astronaut is made
+
+Foto
+Photo
+
+Mijn profielfoto wordt heel klein getekend: één pixel per vakje op het scherm.
+My profile picture is drawn very small: one pixel for every cell on the screen.
+
+Elk vakje krijgt een deeltje. Hoe lichter de foto daar, hoe groter het blokje.
+Every cell gets a particle. The lighter the photo there, the bigger the block.
+
+Samen
+Together
+
+De deeltjes beginnen verspreid en vliegen naar hun plek zodra de pagina open is.
+The particles start scattered and fly to their place once the page is open.
+
+Muis
+Mouse
+
+Ze maken plaats voor de muis, en vinden daarna zelf de weg terug.
+They make room for the mouse, and then find their own way back.
+
+Schermen
+Screens
+
+De homepage is vier schermen: de landing, projecten, over en contact. Wat ertussen beweegt, volgt hoe ver je gescrold bent.
+The home page is four screens: the landing, projects, about and contact. What moves in between follows how far you scrolled.
+
+Overgangen
+Transitions
+
+De eerste keer telt een raster van tegels mee met het laden. Tussen de pagina’s klimmen kleine blokjes omhoog en lossen weer op.
+The first time, a grid of tiles counts along with the loading. Between the pages small blocks climb up and dissolve again.
+
+Rust
+Rest
+
+Alles wat beweegt, stopt zodra je het niet meer ziet.
+Everything that moves stops as soon as you can't see it any more.
+
+Het berichtvenster heeft geen server nodig: het opent je eigen mail-app, met het onderwerp en de tekst al ingevuld.
+The message window needs no server: it opens your own mail app, with the subject and the text already filled in.
+
+Personal website — deze portfolio, in vanilla HTML, CSS en JavaScript.
+Personal website — this portfolio, in vanilla HTML, CSS and JavaScript.
+
+Een astronaut met een vlag op de maan
+An astronaut with a flag on the moon
+
+Schermen van de site
+Screens of the site
+
+De homepage, verkleind
+The home page, scaled down
+
+Omdat alles in één flake staat, is de config van beide machines altijd hetzelfde en makkelijk terug te vinden in git.
+Because everything is in one flake, the config of both machines is always the same and easy to find in git.
+
+Elke rebuild maakt een nieuwe generatie, dus als er iets stuk gaat kan ik gewoon terug naar de vorige.
+Every rebuild makes a new generation, so if something breaks I simply go back to the previous one.
+
+multihost — laptop en desktop uit dezelfde flake
+multihost — laptop and desktop from the same flake
+
+modulaire opbouw, per host in of uit te schakelen
+modular, every part can be turned on or off per host
+
+rollbacks via NixOS-generaties
+rollbacks through NixOS generations
+
+generaties om naar terug te gaan
+generations to go back to
+
+Eén wallpaper kleurt alles
+One wallpaper colours everything
+
+Elke machine heeft een eigen wallpaper, als één regel in haar config.
+Every machine has its own wallpaper, as one line in its config.
+
+Haalt daar een donker palet uit.
+Takes a dark palette out of it.
+
+Eén kort commando bouwt het systeem en zet het om.
+One short command builds the system and switches to it.
+
+Overal
+Everywhere
+
+Het bootscherm, de login, de shell, de terminal en de apps passen bij elkaar.
+The boot screen, the login, the shell, the terminal and the apps all match.
+
+Pallidus is mijn AMD-desktop, theseus mijn Framework-laptop. Wat ze delen staat één keer in een basisbundel. Per machine komen daar alleen de hardware, de bootloader en een paar waarden bij.
+Pallidus is my AMD desktop, theseus my Framework laptop. What they share is written once, in a base bundle. Each machine only adds its hardware, its bootloader and a few values.
+
+Niri schuift de vensters naast elkaar in plaats van ze te stapelen. Noctalia doet de balk, de launcher, de meldingen en het slotscherm.
+Niri slides the windows next to each other instead of stacking them. Noctalia does the bar, the launcher, the notifications and the lock screen.
+
+Eén toets zet de laptop dicht: scherm op slot, nieuwe usb-apparaten geweigerd, wifi en bluetooth uit, microfoon gedempt. Nog een keer, en alles staat weer zoals het was.
+One key locks the laptop down: screen locked, new usb devices refused, wifi and bluetooth off, microphone muted. Once more, and everything is back as it was.
+
+Voor python, front-end, docs, zola en netwerken staat een omgeving klaar. Ze gaat vanzelf open in de map van het project.
+There is an environment ready for python, front-end, docs, zola and networking. It opens by itself in the folder of the project.
+
+Bij elke push kijkt GitLab of de config van beide machines klopt, en of er geen dode code in zit.
+On every push GitLab checks that the config of both machines is right, and that there is no dead code in it.
+
+SlashyOS — mijn declaratieve NixOS-configuratie voor laptop en desktop.
+SlashyOS — my declarative NixOS configuration for laptop and desktop.
+
+Een zwevende berg
+A floating mountain
+
+SlashyOS-desktop: niri op Wayland met kitty, fastfetch en btop
+The SlashyOS desktop: niri on Wayland with kitty, fastfetch and btop
+
+## scripts
+aria-label="Hoe ver je op de pagina bent"
+aria-label="How far down the page you are"
+
+"kopieer de mail"
+"copy the mail"
+
+"kopieer het adres"
+"copy the address"
+
+"schrijf nu, dan antwoord ik vóór morgen "
+"write now, and I'll answer before tomorrow "
+
+"je mail is gekopieerd"
+"your mail is copied"
+
+"met mijn adres erbij, plak hem waar je wil"
+"with my address in it, paste it where you like"
+
+"gekopieerd"
+"copied"
+
+"kopiëren lukte niet, selecteer het hier"
+"copying didn't work, select it here"
+
+"je mail-app gaat open"
+"your mail app opens"
+
+"je tekst staat er al in"
+"your text is already in it"
+
+"mijn adres staat er al in"
+"my address is already in it"
+
+"open het bestand"
+"open the file"
+
+"dan sta ik in je contacten"
+"and I'm in your contacts"
+
+.replace(".", ",");
+;
+
+["nacht", "ochtend", "middag", "avond"]
+["night", "morning", "afternoon", "evening"]
+
+" in belgië"
+" in belgium"
+
+"zelfde uur als bij jou"
+"same time as yours"
+
+`${hours} uur ${ahead > 0 ? "later" : "vroeger"} dan bij jou`
+`${hours} h ${ahead > 0 ? "ahead of" : "behind"} you`
+
+"hallo, wereld", "ls ./projecten", "cat over.txt", "sudo zeg hallo"
+"hello, world", "ls ./projects", "cat about.txt", "sudo say hello"
+
+"Ging er niets open?"
+"Nothing opened?"
+
+"Misschien staat er geen mail-app ingesteld op dit toestel."
+"This device may not have a mail app set up."
+
+"Andere manieren om te mailen"
+"Other ways to mail me"
+
+"Sluiten"
+"Close"
+
+" projecten") + " gevonden"
+" projects") + " found"
+
+`${bars.length} projecten`
+`${bars.length} projects`
+
+"Beweeg over een project om het te bekijken."
+"Move over a project to see it."
+
+"klik om het te openen"
+"click to open it"
+
+## links
+https://contact.errornoslash.be
+https://contact.errornoslash.be/en
+
+https://join.errornoslash.be
+https://join.errornoslash.be/en
+
+https://blog.errornoslash.be
+https://blog.errornoslash.be/nl
+
+https://docs.errornoslash.be
+https://docs.errornoslash.be/nl
+
+## same: no translation needed
+$ niri msg action screenshot
+14 / 10 / 2026
+Blog - Dias Stas
+Contact - Dias Stas
+DS Network - Dias Stas
+Dias Stas - Portfolio
+Dias Stas - front-end developer
+Docs - Dias Stas
+Glance, Beszel, Diun, ntfy, Umami
+Home Assistant, KitchenOwl, FreshRSS, SearXNG
+Homelab - Dias Stas
+Immich, Navidrome, Audiobookshelf, Kavita
+Nginx Proxy Manager, Authentik, Anubis
+Personal website - Dias Stas
+SlashyOS - Dias Stas
+html, css, js, java, docker
+html, css, js, node, java, docker

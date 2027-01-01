@@ -76,6 +76,8 @@
     <script src="../../scripts/shared/directionHover.js" defer></script>
     <script src="../../scripts/shared/footerLinks.js" defer></script>
     <script src="../../scripts/shared/cursor.js" defer></script>
+    <script src="../../scripts/shared/glProgram.js" defer></script>
+    <script src="../../scripts/shared/pixelDistortion.js" defer></script>
     <script src="../../scripts/shared/popup.js" defer></script>
     <script src="../../scripts/shared/popupMorph.js" defer></script>
     <script src="../../scripts/shared/card.js" defer></script>
@@ -129,6 +131,7 @@
                 <a class="nav-menu" href="#menu" data-popup="menu" aria-label="Menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14v2H1zM1 7h14v2H1zM1 11h14v2H1z"/></svg></a>
             </nav>
             <div class="nav-theme">
+                <a class="lang-toggle" href="#" hidden>en</a>
                 <button class="pill theme-toggle" type="button" aria-label="Lichte modus" data-title-light="Lichte modus" data-title-dark="Donkere modus" data-warn-head="Lichte modus?" data-warn-body="Deze site is gemaakt voor donker. Licht is vooral voor toegankelijkheid." data-warn-yes="Licht" data-warn-no="Donker blijven">
                     <!-- a sun that turns into a moon (css only) -->
                     <svg class="theme-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><mask id="theme-bite"><path fill="#fff" d="M0 0h24v24H0z"/><circle class="mark-bite" cx="12" cy="12" fill="#000"/></mask><mask id="theme-disc"><circle class="mark-disc" cx="12" cy="12" fill="#fff"/></mask><path class="mark-rays" d="M12 1.6v2.6M12 19.8v2.6M1.6 12h2.6M19.8 12h2.6M4.7 4.7l1.8 1.8M17.5 17.5l1.8 1.8M4.7 19.3l1.8-1.8M17.5 6.5l1.8-1.8"/><g mask="url(#theme-bite)"><circle class="mark-disc" cx="12" cy="12" fill="currentColor" fill-opacity="0.2"/></g><g mask="url(#theme-disc)"><circle class="mark-bite" cx="12" cy="12"/></g></svg>
@@ -167,9 +170,15 @@
             <canvas class="block-edge" aria-hidden="true"></canvas>
             <div class="project">
                 <div class="window project-window rise">
-                    <div class="window-bar"><span>zo wordt een post een pagina</span></div>
+                    <div class="window-bar"><span>blog.errornoslash.be</span></div>
+                    <!-- liquid under the mouse -->
+                    <figure class="screenshot" data-distort="../../scripts/copies/blog.js" data-build>
+                        <img src="../../images/project-blog-960.webp" srcset="../../images/project-blog-480.webp 480w, ../../images/project-blog-960.webp 960w" sizes="(max-width: 960px) 92vw, 55vw" alt="De blog: wie ik ben, en de nieuwste posts eronder" width="960" height="600" decoding="async">
+                    </figure>
                     <!-- a markdown file and the page it turns into -->
-                    <pre class="markdown-file">+++
+                    <div class="build-command">$ zola build<span class="caret"></span></div>
+                    <div class="build-steps">
+                        <pre class="markdown-file">+++
 title = "hallo wereld"
 date = 2026-10-14
 
@@ -181,13 +190,13 @@ tags = ["nix", "web"]
 
 Mijn eerste post: gewoon
 een Markdown-bestand.</pre>
-                    <div class="build-command">$ zola build<span class="caret"></span></div>
-                    <article class="built-page" aria-label="De pagina die eruit komt">
-                        <span>14 / 10 / 2026</span>
-                        <b>hallo wereld</b>
-                        <small>nix, web</small>
-                        <p>Mijn eerste post: gewoon een Markdown-bestand.</p>
-                    </article>
+                        <article class="built-page" aria-label="De pagina die eruit komt">
+                            <span>14 / 10 / 2026</span>
+                            <b>hallo wereld</b>
+                            <small>nix, web</small>
+                            <p>Mijn eerste post: gewoon een Markdown-bestand.</p>
+                        </article>
+                    </div>
                 </div>
                 <div>
                     <h2 class="features-title">Features</h2>

@@ -216,6 +216,7 @@ mark {
 .tab,
 .nav-tabs a,
 .theme-toggle,
+.lang-toggle,
 .icon-link {
     position: relative;
     overflow: hidden;
@@ -229,6 +230,7 @@ mark {
 .tab::after,
 .nav-tabs a::after,
 .theme-toggle::after,
+.lang-toggle::after,
 .star-button::after {
     content: "";
     position: absolute;
@@ -502,7 +504,8 @@ mark {
 }
 
 .nav-tabs a,
-.theme-toggle {
+.theme-toggle,
+.lang-toggle {
     display: grid;
     place-items: center;
     min-height: 0;
@@ -516,7 +519,8 @@ mark {
     transform: none !important;
 }
 
-.theme-toggle {
+.theme-toggle,
+.lang-toggle {
     width: 2.1rem;
     padding: 0;
 }
@@ -1005,9 +1009,22 @@ mark {
         opacity 260ms ease;
     position: relative;
 
-    & img {
-        filter: grayscale(var(--grey)) brightness(max(calc(0.4 + 0.6 * var(--near, 0)), var(--least, 0)));
+    & img,
+    &::after {
+        filter: grayscale(var(--grey)) brightness(max(calc(0.5 + 0.5 * var(--near, 0)), var(--least, 0)));
         transition: --grey 360ms ease;
+    }
+
+    /* a narrow bar shows the site on a narrow screen */
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--tall) top / cover;
+        opacity: calc(1 - 2.5 * var(--near, 0));
+    }
+
+    & img {
         display: block;
         width: 100%;
         height: 100%;
@@ -1015,7 +1032,8 @@ mark {
         object-position: 30% top;
     }
 
-    &.is-named img {
+    &.is-named img,
+    &.is-named::after {
         --grey: 0;
         --least: 0.85;
     }
@@ -1027,6 +1045,7 @@ mark {
 
 .magnet-label {
     position: absolute;
+    z-index: 1;
     left: 50%;
     bottom: 1rem;
     font-size: clamp(1.25rem, min(3.2vw, 4.2svh), 4rem);
@@ -2385,6 +2404,16 @@ main:has(.is-alone) + .footer {
     white-space: pre-wrap;
 }
 
+/* the file on the left, its page on the right */
+.build-steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    & > :last-child {
+        border-left: var(--thick);
+    }
+}
+
 .build-command {
     padding: 0.75rem 1.25rem;
     background: var(--foreground);
@@ -3131,7 +3160,7 @@ main:has(.is-alone) + .footer {
 
     .step-count {
         flex: none;
-        font-size: clamp(3.5rem, 19vw, 7rem);
+        font-size: clamp(3rem, 18vw, 7rem);
     }
 
     .steps {
@@ -3447,11 +3476,13 @@ main:has(.is-alone) + .footer {
     }
 
     .nav-tabs a,
-    .theme-toggle {
+    .theme-toggle,
+    .lang-toggle {
         height: 2.5rem;
     }
 
-    .theme-toggle {
+    .theme-toggle,
+    .lang-toggle {
         width: 2.5rem;
     }
 

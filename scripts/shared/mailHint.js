@@ -1,6 +1,6 @@
 /*offers mail.html when no mail app opens*/
 const mailHintText = {
-    head: "Opende er niets?",
+    head: "Ging er niets open?",
     body: "Misschien staat er geen mail-app ingesteld op dit toestel.",
     go: "Andere manieren om te mailen",
     close: "Sluiten"

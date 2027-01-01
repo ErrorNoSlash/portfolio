@@ -83,7 +83,8 @@ function makeThinTitle(title) {
         timer = setTimeout(join, thinTime + text.length * thinStep * 1.8 + 50);
     }
 
-    onMouse(title, "pointerenter", function () { thin(false); });
+    // on every move, or it stays gone after scrolling with the mouse on it
+    onMouse(title, "pointermove", function () { if (!title.classList.contains("is-thin")) thin(false); });
     onMouse(title, "pointerleave", thick);
     onNewWidth(join);
     return {
