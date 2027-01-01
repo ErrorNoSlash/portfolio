@@ -41,25 +41,32 @@ function playAppear(cover) {
 
 // once per visit
 if (!isInsidePreview) {
-    let cover = null;
-    // built one screen early, so the section is never seen without it
-    const buildObserver = new IntersectionObserver(function (entries) {
-        if (!entries[entries.length - 1].isIntersecting) return;
-        buildObserver.disconnect();
+    let cover = null, isSkipped = false;
+    function screensAway() { return appearSection.getBoundingClientRect().top / window.innerHeight; }
+
+    // ready before you come there, drawing while you scroll is what makes a phone stutter
+    function prepareAppear() {
+        if (isSkipped) return;
         cover = buildAppearRows();
         new ResizeObserver(function () { placeCover(cover); }).observe(appearSection);
         appearObserver.observe(appearSection);
-    }, { rootMargin: "100% 0px" });
+    }
     const appearObserver = new IntersectionObserver(function (entries) {
         const entry = entries[entries.length - 1];
         if (entry.intersectionRect.height < Math.min(entry.boundingClientRect.height, window.innerHeight) * 0.55) return;
         appearObserver.disconnect();
         playAppear(cover);
     }, { threshold: Array.from({ length: 21 }, function (nothing, index) { return index / 20; }) });
-    document.fonts.ready.then(function () { buildObserver.observe(appearSection); });
+    // right away when the page opens here, or else later, and not any more when it is in view by then
+    document.fonts.ready.then(function () {
+        if (screensAway() < 2) return prepareAppear();
+        pageShown.then(function () {
+            whenQuiet(function () { if (screensAway() >= 1) prepareAppear(); });
+        });
+    });
     // someone with a keyboard does not have to wait
     appearSection.addEventListener("focusin", function () {
-        buildObserver.disconnect();
+        isSkipped = true;
         appearObserver.disconnect();
         if (cover) cover.remove();
     });

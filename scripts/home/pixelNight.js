@@ -53,18 +53,8 @@ function shadeOf(light, x, y) {
 
 // colours between the background and the text of the footer
 function nightColors(amounts) {
-    const probe = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
     const style = getComputedStyle(nightFooter);
-    return amounts.map(function (amount) {
-        probe.globalAlpha = 1;
-        probe.fillStyle = style.backgroundColor;
-        probe.fillRect(0, 0, 1, 1);
-        probe.globalAlpha = amount;
-        probe.fillStyle = style.color;
-        probe.fillRect(0, 0, 1, 1);
-        const [red, green, blue] = probe.getImageData(0, 0, 1, 1).data;
-        return ((255 << 24) | (blue << 16) | (green << 8) | red) >>> 0;
-    });
+    return mixPixels(style.backgroundColor, style.color, amounts);
 }
 
 // draws everything once, only the water changes after that

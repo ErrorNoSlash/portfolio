@@ -110,7 +110,7 @@
 <body>
 
     <!-- icons (Phosphor, MIT) -->
-    <svg class="icon-sprite" hidden>
+    <svg class="icon-sprite" aria-hidden="true">
         <symbol id="icon-blog" viewBox="0 0 256 256"><path d="M184,112a8,8,0,0,1-8,8H112a8,8,0,0,1,0-16h64A8,8,0,0,1,184,112Zm-8,24H112a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm48-88V208a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V48A16,16,0,0,1,48,32H208A16,16,0,0,1,224,48ZM48,208H72V48H48Zm160,0V48H88V208H208Z"/></symbol>
         <symbol id="icon-github" viewBox="0 0 256 256"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></symbol>
         <symbol id="icon-gitlab" viewBox="0 0 256 256"><path d="M230.15,117.1,210.25,41a11.94,11.94,0,0,0-22.79-1.11L169.78,88H86.22L68.54,39.87A11.94,11.94,0,0,0,45.75,41L25.85,117.1a57.19,57.19,0,0,0,22,61l73.27,51.76a11.91,11.91,0,0,0,13.74,0l73.27-51.76A57.19,57.19,0,0,0,230.15,117.1ZM58,57.5,73.13,98.76A8,8,0,0,0,80.64,104h94.72a8,8,0,0,0,7.51-5.24L198,57.5l13.07,50L128,166.21,44.9,107.5ZM40.68,124.11,114.13,176,93.41,190.65,57.09,165A41.06,41.06,0,0,1,40.68,124.11Zm87.32,91-20.73-14.65L128,185.8l20.73,14.64ZM198.91,165l-36.32,25.66L141.87,176l73.45-51.9A41.06,41.06,0,0,1,198.91,165Z"/></symbol>
@@ -198,43 +198,43 @@
             <!-- the same projects as cards, on small screens -->
             <div class="work">
                 <nav class="work-list" aria-label="Projecten">
-                    <a class="work-row" href="pages/projects/slashyos.html" data-name="SlashyOS/" data-picture="images/slashyos-960.webp">
+                    <a class="work-row" href="pages/projects/slashyos.html" data-picture="images/slashyos-960.webp">
                         <span class="work-picture" data-build aria-hidden="true"><img src="images/slashyos-480.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></span>
                         <b class="work-name">SlashyOS/</b><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
                         <span class="work-about">Mijn NixOS-configuratie voor laptop en desktop, uit één flake.</span>
                         <span class="work-stack">nix, linux</span>
                     </a>
-                    <a class="work-row" href="pages/projects/personal-website.html" data-name="personal-website/" data-picture="images/project-website-960.webp">
+                    <a class="work-row" href="pages/projects/personal-website.html" data-picture="images/project-website-960.webp">
                         <span class="work-picture" data-build aria-hidden="true"><img src="images/project-website-480.webp" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
                         <b class="work-name">personal-website/</b><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
                         <span class="work-about">Deze site. Vanilla HTML, CSS en JavaScript met een astronaut uit duizenden losse deeltjes.</span>
                         <span class="work-stack">html, css, js</span>
                     </a>
-                    <a class="work-row" href="pages/projects/blog.html" data-name="blog/" data-picture="images/blog-870.webp">
+                    <a class="work-row" href="pages/projects/blog.html" data-picture="images/blog-870.webp">
                         <span class="work-picture" data-build aria-hidden="true"><img src="images/blog-480.webp" alt="" width="480" height="615" loading="lazy" decoding="async"></span>
                         <b class="work-name">blog/</b><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
                         <span class="work-about">Waar ik schrijf over wat ik bouw, wat stukging en hoe ik het oploste. Zola, met PagesCMS om posts te maken.</span>
                         <span class="work-stack">zola, rust</span>
                     </a>
-                    <a class="work-row" href="pages/projects/ds-network.html" data-name="ds-network/" data-picture="images/project-ds-network-960.webp">
+                    <a class="work-row" href="pages/projects/ds-network.html" data-picture="images/project-ds-network-960.webp">
                         <span class="work-picture" data-build aria-hidden="true"><img src="images/project-ds-network-480.webp" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
                         <b class="work-name">ds-network/</b><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
                         <span class="work-about">Een kleine Minecraft-server voor vrienden: een join-site met live status, een eigen Velocity-plugin voor de whitelist en de hele serverstack in Docker.</span>
                         <span class="work-stack">html, css, js, java, docker</span>
                     </a>
-                    <a class="work-row" href="pages/projects/homelab.html" data-name="homelab/" data-picture="images/project-homelab-960.webp">
+                    <a class="work-row" href="pages/projects/homelab.html" data-picture="images/project-homelab-960.webp">
                         <span class="work-picture" data-build aria-hidden="true"><img src="images/project-homelab-480.webp" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
                         <b class="work-name">homelab/</b><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
                         <span class="work-about">Mijn thuisserver: NixOS uit één flake, Docker-stacks met versleutelde secrets (sops) en elke nacht een back-up.</span>
                         <span class="work-stack">nix, docker</span>
                     </a>
-                    <a class="work-row" href="pages/projects/contact.html" data-name="contact/" data-picture="images/project-contact-960.webp">
+                    <a class="work-row" href="pages/projects/contact.html" data-picture="images/project-contact-960.webp">
                         <span class="work-picture" data-build aria-hidden="true"><img src="images/project-contact-480.webp" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
                         <b class="work-name">contact/</b><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
                         <span class="work-about">Mijn linkpagina: wie ik ben en de zes deuren om me te bereiken.</span>
                         <span class="work-stack">html, css, js</span>
                     </a>
-                    <a class="work-row" href="pages/projects/docs.html" data-name="docs/" data-picture="images/project-docs-960.webp">
+                    <a class="work-row" href="pages/projects/docs.html" data-picture="images/project-docs-960.webp">
                         <span class="work-picture" data-build aria-hidden="true"><img src="images/project-docs-480.webp" alt="" width="480" height="300" loading="lazy" decoding="async"></span>
                         <b class="work-name">docs/</b><svg class="arrow" aria-hidden="true"><use href="#icon-arrow"/></svg>
                         <span class="work-about">Mijn documentatie: elk project uitgeschreven, in de stijl van mijn andere sites.</span>
@@ -256,7 +256,7 @@
                 <div class="about-more">
                     <figure class="about-photo">
                         <div class="photo" data-distort data-build>
-                            <img src="images/pfp-1020.webp" srcset="images/pfp-480.webp 480w, images/pfp-1020.webp 1020w" sizes="(max-width: 960px) 70vw, 48vw" width="1020" height="1020" alt="Profielfoto van Dias Stas" loading="lazy" decoding="async">
+                            <img src="images/pfp-1020.webp" srcset="images/pfp-480.webp 480w, images/pfp-720.webp 720w, images/pfp-1020.webp 1020w" sizes="(max-width: 960px) 88vw, 48vw" width="1020" height="1020" alt="Profielfoto van Dias Stas" loading="lazy" decoding="async">
                         </div>
                         <figcaption><b>Dias Stas</b><span>front-end developer</span></figcaption>
                     </figure>

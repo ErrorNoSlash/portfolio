@@ -15,18 +15,9 @@ const sceneMouse = { x: 0, y: 0, atX: 0, atY: 0, glow: 0, isInside: false };
 
 // from dark to light, in light mode the darkest one is the colour of the text
 function pickSceneGreys() {
-    const probe = document.createElement("canvas").getContext("2d", { willReadFrequently: true }), style = getComputedStyle(sceneFrame);
-    const isLight = document.documentElement.dataset.theme === "light";
-    sceneGreys = [0, 0.2, 0.55, 1].map(function (amount) {
-        probe.globalAlpha = 1;
-        probe.fillStyle = isLight ? style.color : style.backgroundColor;
-        probe.fillRect(0, 0, 1, 1);
-        probe.globalAlpha = amount;
-        probe.fillStyle = isLight ? style.backgroundColor : style.color;
-        probe.fillRect(0, 0, 1, 1);
-        const [red, green, blue] = probe.getImageData(0, 0, 1, 1).data;
-        return ((255 << 24) | (blue << 16) | (green << 8) | red) >>> 0;
-    });
+    const style = getComputedStyle(sceneFrame), isLight = document.documentElement.dataset.theme === "light";
+    const [from, to] = isLight ? [style.color, style.backgroundColor] : [style.backgroundColor, style.color];
+    sceneGreys = mixPixels(from, to, [0, 0.2, 0.55, 1]);
 }
 
 // how light the drawing is at every pixel, cut to the shape of the frame

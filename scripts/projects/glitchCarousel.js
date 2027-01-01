@@ -185,7 +185,6 @@ function layGlitch() {
         const rise = cardHeight * Math.min(foldRise * fold * fold + 0.02 * Math.max(far - foldEnd, 0), 0.12);
         card.far = far;
         card.element.style.transform = foldMatrix(half + left, half + right, top - (place < 0 ? rise : 0), top - (place > 0 ? rise : 0), top + cardHeight * (1 - foldDrop * fold));
-        card.element.classList.toggle("is-middle", index === Math.round(rowTarget / cardPitch));
     }
     glitchCards.forEach(function (card, index) {
         if (seen.has(index)) return;

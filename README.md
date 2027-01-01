@@ -146,8 +146,8 @@ Served with GitHub Pages on a subdomain:
 | the story / skills  | the `.about` block in the `#over` screen                                                          |
 | the tab title       | the `tabCommands` list at the top of `scripts/home/tabTitle.js`                                        |
 | the astronaut       | the constants at the top of `scripts/home/heroParticles.js`, the picture is in `scripts/home/astronautPicture.js`    |
-| the hover speed     | the `450ms` of the circle and the `340ms` of the rows in `styles/style.css`                                       |
-| the profile picture | replace `images/pfp-480.webp` and `images/pfp-1020.webp` (the same picture, 480 and 1020 px wide) |
+| the hover speed     | the `450ms` of the circle and the `340ms` of the rows in `styles/style.css`, and `revealTime` in `scripts/shared/radialReveal.js`                                       |
+| the profile picture | replace `images/pfp-480.webp`, `pfp-720.webp` and `pfp-1020.webp` (the same picture, that many px wide) |
 | the link preview    | the Open Graph tags in every page, and `images/og-image.png` and `images/cards/` (1200×630)       |
 | colours and lines   | the CSS variables at the top of `styles/style.css`                                                |
 

@@ -12,6 +12,21 @@ function blockOrder(columns, rows) {
     return order;
 }
 
+// colours between two others, ready to write into the pixels of a picture
+function mixPixels(from, to, amounts) {
+    const probe = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+    return amounts.map(function (amount) {
+        probe.globalAlpha = 1;
+        probe.fillStyle = from;
+        probe.fillRect(0, 0, 1, 1);
+        probe.globalAlpha = amount;
+        probe.fillStyle = to;
+        probe.fillRect(0, 0, 1, 1);
+        const [red, green, blue] = probe.getImageData(0, 0, 1, 1).data;
+        return ((255 << 24) | (blue << 16) | (green << 8) | red) >>> 0;
+    });
+}
+
 // covers an element and takes the blocks away one by one
 function buildFromBlocks(element) {
     const width = element.offsetWidth;
