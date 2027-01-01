@@ -2806,7 +2806,7 @@ main:has(.is-alone) + .footer {
     background: var(--background);
 }
 
-/* the squares, one sheet that slides (pageTransition.js) */
+/* the squares, one sheet that slides (pageFlip.js) */
 .page-flip {
     position: fixed;
     inset: 0;
