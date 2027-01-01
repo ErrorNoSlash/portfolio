@@ -17,14 +17,13 @@ const bars = [...document.querySelectorAll(".work-row")].map(function (row) {
     button.className = "magnet-bar";
     button.setAttribute("aria-label", row.querySelector(".work-name").textContent);
     button.setAttribute("aria-pressed", "false");
-    image.src = row.dataset.picture;
     button.style.setProperty("--tall", `url("${new URL(row.dataset.tall, location.href)}")`);
     const label = document.createElement("span");
     label.className = "magnet-label";
     label.textContent = row.querySelector(".work-name").textContent;
     button.append(...picture.childNodes, label);
     magnet.append(button);
-    return { row: row, button: button, size: 0, wanted: 0 };
+    return { row: row, button: button, image: image, size: 0, wanted: 0 };
 });
 
 // the bars always fill the whole width together
@@ -41,6 +40,7 @@ function layoutMagnet() {
         bar.button.style.width = room * shares[index] / total + "px";
         bar.button.style.height = height * (0.84 + 0.16 * near) + "px";
         bar.button.style.setProperty("--near", near.toFixed(3));
+        bar.button.style.setProperty("--open", Math.max(bar.size - 1, 0).toFixed(3));
     });
 }
 
@@ -146,4 +146,8 @@ document.addEventListener("keydown", function (e) {
 });
 
 nameProject(null);
-new ResizeObserver(layoutMagnet).observe(magnet);
+new ResizeObserver(function () {
+    layoutMagnet();
+    // phones don't show the bars, so they don't need the pictures
+    if (magnet.clientWidth) bars.forEach(function (bar) { if (!bar.image.src.endsWith(bar.row.dataset.picture)) bar.image.src = bar.row.dataset.picture; });
+}).observe(magnet);

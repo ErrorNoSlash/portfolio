@@ -7,9 +7,10 @@ function makeThinTitle(title) {
     let text = title.textContent;
     let letters = [], timer = null;
 
-    // where every letter stands, before anything changes
+    // where every letter stands, before anything changes; the page can be zoomed while you leave the galaxy
     function letterWidths() {
-        const range = document.createRange(), em = parseFloat(getComputedStyle(title).fontSize);
+        const range = document.createRange(), style = getComputedStyle(title);
+        const em = parseFloat(style.fontSize) * title.getBoundingClientRect().width / parseFloat(style.width);
         return [...text].map(function (letter, index) {
             range.setStart(title.firstChild, index);
             range.setEnd(title.firstChild, index + 1);

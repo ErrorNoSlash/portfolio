@@ -1015,13 +1015,13 @@ mark {
         transition: --grey 360ms ease;
     }
 
-    /* a narrow bar shows the site on a narrow screen */
+    /* the site on a narrow screen, until the bar opens */
     &::after {
         content: "";
         position: absolute;
         inset: 0;
         background: var(--tall) top / cover;
-        opacity: calc(1 - 2.5 * var(--near, 0));
+        opacity: calc(1 - 2 * var(--open, 0));
     }
 
     & img {
@@ -1029,17 +1029,13 @@ mark {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: 30% top;
+        object-position: top;
     }
 
     &.is-named img,
     &.is-named::after {
         --grey: 0;
         --least: 0.85;
-    }
-
-    &.is-open img {
-        object-position: top;
     }
 }
 

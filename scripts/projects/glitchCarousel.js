@@ -14,13 +14,11 @@ const autoplayTime = 2.6;
 
 // the cards come from the list below
 const glitchProjects = [...document.querySelectorAll(".project-row")].map(function (row) {
-    const image = row.querySelector(".work-picture img");
     return {
         href: row.href,
         target: row.target,
         name: row.querySelector(".work-name").textContent,
-        source: image.srcset.split(",").pop().trim().split(" ")[0],
-        focus: Number(row.dataset.focus || 50) / 100,
+        source: row.dataset.card,
         image: null, picture: null, veil: null
     };
 });
@@ -47,7 +45,7 @@ function prepareProject(project) {
     const scale = Math.max(width / project.image.naturalWidth, height / project.image.naturalHeight);
     const wide = project.image.naturalWidth * scale, high = project.image.naturalHeight * scale;
     context.imageSmoothingQuality = "high";
-    context.drawImage(project.image, (width - wide) * project.focus, 0, wide, high);
+    context.drawImage(project.image, (width - wide) / 2, 0, wide, high);
     project.color = document.createElement("canvas");
     project.color.width = width;
     project.color.height = height;
