@@ -197,7 +197,8 @@ function leaveParticles(progress) {
 const particleLoop = makeLoop(function (now, frames) {
     if (!particleTotal) return false;
     if (htmlElement.classList.contains("theme-switching")) return true;
-    if (particlesApart > 0 && !htmlElement.classList.contains("is-covered")) {
+    if (particlesApart > 0) {
+        if (htmlElement.classList.contains("is-covered")) return true; // nobody sees them yet
         particleStart = particleStart || now;
         particlesApart = clamp(1 - (now - particleStart) / particleArriveTime);
     }

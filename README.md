@@ -127,9 +127,10 @@ Then visit `http://localhost:8000`.
 
 Served with GitHub Pages on a subdomain:
 
-1. Push to the published branch
-2. Add a `CNAME` record at the DNS provider: `hello` → `errornoslash.github.io`
-3. Keep the `CNAME` file in this repo — it holds the custom domain
+1. **Settings → Pages → Source: GitHub Actions**, once
+2. Push to `main`: [`pages.yml`](.github/workflows/pages.yml) copies the site, [`assets/pack.py`](assets/pack.py) turns the scripts and styles of every page into one small file each, and that goes online. The files here stay readable
+3. Add a `CNAME` record at the DNS provider: `hello` → `errornoslash.github.io`
+4. Keep the `CNAME` file in this repo — it holds the custom domain
 
 </details>
 
@@ -143,8 +144,8 @@ Served with GitHub Pages on a subdomain:
 | a project           | its `<a class="work-row">` in the `#projecten` screen, its page in `pages/projects/`, and its row in `pages/projects/index.html` |
 | the landing intro   | the `.hero-foot` block in the `#home` screen, the words that change are in `data-words` |
 | the story / skills  | the `.about` block in the `#over` screen                                                          |
-| the tab title       | the `tabCommands` list at the top of `scripts/tabTitle.js`                                        |
-| the astronaut       | the constants at the top of `scripts/heroParticles.js`, the picture is in `scripts/astronautPicture.js`    |
+| the tab title       | the `tabCommands` list at the top of `scripts/home/tabTitle.js`                                        |
+| the astronaut       | the constants at the top of `scripts/home/heroParticles.js`, the picture is in `scripts/home/astronautPicture.js`    |
 | the hover speed     | the `450ms` of the circle and the `340ms` of the rows in `styles/style.css`                                       |
 | the profile picture | replace `images/pfp-480.webp` and `images/pfp-1020.webp` (the same picture, 480 and 1020 px wide) |
 | the link preview    | the Open Graph tags in every page, and `images/og-image.png` and `images/cards/` (1200×630)       |
@@ -182,6 +183,7 @@ The main colours (`:root` in `styles/style.css`, the light theme under `:root[da
 │   ├── og-image.svg    # the old link preview image
 │   ├── homelab-logo.*  # artwork, not used on the site yet
 │   ├── build.py        # this README's SVGs (python3 assets/build.py), its fonts in src/
+│   ├── pack.py         # makes the scripts and styles small, only for the deploy
 │   └── *.svg           # the banner, the cards and the buttons of this README
 ├── fonts/              # Archivo and Sometype Mono, served from this site (SIL OFL, licences next to them)
 ├── images/                  # the photos come in a few widths (-480, -960 ...), the browser picks the one it needs
@@ -199,64 +201,67 @@ The main colours (`:root` in `styles/style.css`, the light theme under `:root[da
 │   ├── contact.css     # the last screen: the sea, the moon and the clock
 │   └── galaxy.css      # star pictures, star buttons and the galaxy
 └── scripts/
-    ├── helpers.js          # small tools the other scripts share: frame loop, easing, on screen or not
-    ├── lenis.min.js        # smooth scrolling, by Lenis (MIT, shared)
-    ├── smoothScroll.js     # its settings (shared)
-    ├── footerLinks.js      # the socials that slide out of "links" in the footer
-    ├── firstPaint.js       # runs first: https, preloader or transition, saved theme
-    ├── pageTransition.js   # the squares that cover the page between two pages
-    ├── pageCover.js        # the cover over a page and how it moves (shared)
-    ├── loading.js          # how a preloader counts and waits for the page (shared)
-    ├── preloader.js        # the tiles
-    ├── blocks.js           # things that appear block by block, the edges between the sections
-    ├── heroName.js         # the name that fills the landing and reacts to the mouse
-    ├── morphText.js        # the words on the landing that melt into the next one
-    ├── pixelScene.js       # the drawing in pixels on top of a project page
-    ├── projectScroll.js    # a project page while you scroll: the words that light up, the number of the steps
-    ├── titleWeight.js      # the letters of a big title that get thin under the mouse
-    ├── pixelNight.js       # the eclipse over the sea at the end of the main page
-    ├── nightEnd.js         # the contact screen that shrinks into a frame by itself
-    ├── magnetButton.js     # the main buttons lean to the mouse
-    ├── astronautPicture.js # the picture for the astronaut, as text
-    ├── heroParticles.js    # the astronaut in particles
-    ├── scroll.js           # everything that reacts to scrolling
-    ├── arrowReveal.js      # the badge that grows over the button to all projects
-    ├── magneticCarousel.js # the growing projects on the home page
-    ├── glitchCarousel.js   # the folding row of pictures on the projects page
-    ├── imageReveal.js      # the picture that floats along on the projects page
-    ├── ledTicker.js        # a board of led squares with scrolling text
-    ├── appearText.js       # the led rows of "Zeg hallo"
-    ├── radialReveal.js     # the circle in the buttons
-    ├── directionHover.js   # the rolling text links
-    ├── cursor.js           # custom cursor
-    ├── navOnScroll.js      # nav prompt and active pill
-    ├── wakeProgress.js     # progress bar in the nav, also to drag
-    ├── navFold.js          # folds the nav on phones while you scroll down
-    ├── pagePlace.js        # where you are on the page, read once for every script
-    ├── pixelDistortion.js  # the liquid pictures: portrait and slashyos screenshot
-    ├── copies/             # the liquid pictures as text, only for opening from a folder
-    ├── sitePreview.js      # live preview on the personal-website page
-    ├── projectFilter.js    # the web / systeem / server buttons on the projects page
-    ├── labelInput.js       # labels that lift into the line of the input fields
-    ├── flyThrough.js       # flies through a round door into a layer behind it, and back
-    ├── galaxy.js           # the galaxy of loose stars, only the drawing
-    ├── galaxyDoor.js       # the black sun opens the galaxy with the mail form
-    ├── glProgram.js        # builds a webgl program from two shaders
-    ├── constellation.js    # the star pictures in the galaxy: twins, crab, great bear and goat
-    ├── statusPicker.js     # the dot on the portrait: saves my contact, opens the mail app or copies the mail
-    ├── mailComposer.js     # mail window on the contact screen
-    ├── localTime.js        # my local time, the hours of the day as squares
-    ├── tabTitle.js         # typing and deleting text in the browser tab
-    ├── theme.js            # the light / dark toggle and its question
-    ├── popup.js            # the menu panel on phones (shared)
-    ├── popupMorph.js       # the panel grows out of its button (shared)
-    ├── themeReveal.js      # the circle of new colours (shared)
-    ├── card.js             # the small cards (shared)
-    ├── copy.js             # copy buttons (shared)
-    ├── mailHint.js         # offers mail.html when a mail link opens nothing
-    ├── signature.js        # the signature in the footer that writes itself
-    ├── getYear.js          # footer year
-    └── notFound.js         # shows the missing address on 404.html
+    ├── shared/                 # on more than one page, most of them the same file on my other sites
+    │   ├── helpers.js          # small tools the other scripts share: frame loop, easing, on screen or not
+    │   ├── lenis.min.js        # smooth scrolling, by Lenis (MIT, shared)
+    │   ├── smoothScroll.js     # its settings (shared)
+    │   ├── footerLinks.js      # the socials that slide out of "links" in the footer
+    │   ├── firstPaint.js       # runs first: https, preloader or transition, saved theme
+    │   ├── pageTransition.js   # the squares that cover the page between two pages
+    │   ├── pageCover.js        # the cover over a page and how it moves (shared)
+    │   ├── loading.js          # how a preloader counts and waits for the page (shared)
+    │   ├── preloader.js        # the tiles
+    │   ├── blocks.js           # things that appear block by block, the edges between the sections
+    │   ├── scroll.js           # everything that reacts to scrolling
+    │   ├── radialReveal.js     # the circle in the buttons
+    │   ├── directionHover.js   # the rolling text links
+    │   ├── cursor.js           # custom cursor
+    │   ├── navOnScroll.js      # nav prompt and active pill
+    │   ├── wakeProgress.js     # progress bar in the nav, also to drag
+    │   ├── navFold.js          # folds the nav on phones while you scroll down
+    │   ├── pagePlace.js        # where you are on the page, read once for every script
+    │   ├── pixelDistortion.js  # the liquid pictures: portrait and slashyos screenshot
+    │   ├── glProgram.js        # builds a webgl program from two shaders
+    │   ├── theme.js            # the light / dark toggle and its question
+    │   ├── popup.js            # the menu panel on phones (shared)
+    │   ├── popupMorph.js       # the panel grows out of its button (shared)
+    │   ├── themeReveal.js      # the circle of new colours (shared)
+    │   ├── card.js             # the small cards (shared)
+    │   ├── copy.js             # copy buttons (shared)
+    │   ├── mailHint.js         # offers mail.html when a mail link opens nothing
+    │   ├── signature.js        # the signature in the footer that writes itself
+    │   ├── getYear.js          # footer year
+    │   └── notFound.js         # shows the missing address on 404.html
+    ├── home/                   # only the home page
+    │   ├── heroName.js         # the name that fills the landing and reacts to the mouse
+    │   ├── morphText.js        # the words on the landing that melt into the next one
+    │   ├── pixelNight.js       # the eclipse over the sea at the end of the main page
+    │   ├── nightEnd.js         # the contact screen that shrinks into a frame by itself
+    │   ├── magnetButton.js     # the main buttons lean to the mouse
+    │   ├── astronautPicture.js # the picture for the astronaut, as text
+    │   ├── heroParticles.js    # the astronaut in particles
+    │   ├── arrowReveal.js      # the badge that grows over the button to all projects
+    │   ├── magneticCarousel.js # the growing projects on the home page
+    │   ├── ledTicker.js        # a board of led squares with scrolling text
+    │   ├── appearText.js       # the led rows of "Zeg hallo"
+    │   ├── labelInput.js       # labels that lift into the line of the input fields
+    │   ├── flyThrough.js       # flies through a round door into a layer behind it, and back
+    │   ├── galaxy.js           # the galaxy of loose stars, only the drawing
+    │   ├── galaxyDoor.js       # the black sun opens the galaxy with the mail form
+    │   ├── constellation.js    # the star pictures in the galaxy: twins, crab, great bear and goat
+    │   ├── statusPicker.js     # the dot on the portrait: saves my contact, opens the mail app or copies the mail
+    │   ├── mailComposer.js     # mail window on the contact screen
+    │   ├── localTime.js        # my local time, the hours of the day as squares
+    │   └── tabTitle.js         # typing and deleting text in the browser tab
+    ├── projects/               # the projects page and the page of every project
+    │   ├── pixelScene.js       # the drawing in pixels on top of a project page
+    │   ├── projectScroll.js    # a project page while you scroll: the words that light up, the number of the steps
+    │   ├── titleWeight.js      # the letters of a big title that get thin under the mouse
+    │   ├── glitchCarousel.js   # the folding row of pictures on the projects page
+    │   ├── imageReveal.js      # the picture that floats along on the projects page
+    │   ├── sitePreview.js      # live preview on the personal-website page
+    │   └── projectFilter.js    # the web / systeem / server buttons on the projects page
+    └── copies/                 # the liquid pictures as text, only for opening from a folder
 ```
 
 </details>
