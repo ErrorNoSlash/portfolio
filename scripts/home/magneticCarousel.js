@@ -17,7 +17,6 @@ const bars = [...document.querySelectorAll(".work-row")].map(function (row) {
     button.className = "magnet-bar";
     button.setAttribute("aria-label", row.querySelector(".work-name").textContent);
     button.setAttribute("aria-pressed", "false");
-    button.style.setProperty("--tall", `url("${new URL(row.dataset.tall, location.href)}")`);
     const label = document.createElement("span");
     label.className = "magnet-label";
     label.textContent = row.querySelector(".work-name").textContent;
@@ -146,8 +145,15 @@ document.addEventListener("keydown", function (e) {
 });
 
 nameProject(null);
-new ResizeObserver(function () {
-    layoutMagnet();
-    // phones don't show the bars, so they don't need the pictures
-    if (magnet.clientWidth) bars.forEach(function (bar) { if (!bar.image.src.endsWith(bar.row.dataset.picture)) bar.image.src = bar.row.dataset.picture; });
-}).observe(magnet);
+new ResizeObserver(layoutMagnet).observe(magnet);
+
+// the big pictures come once the page has opened; phones don't show the bars, so there they never do
+const magnetObserver = new IntersectionObserver(function (entries) {
+    if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+    magnetObserver.disconnect();
+    bars.forEach(function (bar) {
+        bar.image.src = bar.row.dataset.picture;
+        bar.button.style.setProperty("--tall", `url("${new URL(bar.row.dataset.tall, location.href)}")`);
+    });
+}, { rootMargin: "100%" });
+pageShown.then(function () { setTimeout(function () { magnetObserver.observe(magnet); }, 1500); });

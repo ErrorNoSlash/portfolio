@@ -88,6 +88,8 @@ function paintNight() {
         return cloudNoise(x * scale * 0.03, y * scale * 0.16, nightSeed + 3) - 0.702 + more;
     }
 
+    // the cloud one pixel higher, for its lit edge
+    const cloudAbove = Array.from({ length: nightColumns }, function (nothing, x) { return clouds(x, -1); });
     for (let y = 0; y < waterStart; y++) {
         const band = bandAt(skyBands, y / nightRows * stretch);
         for (let x = 0; x < nightColumns; x++) {
@@ -95,7 +97,8 @@ function paintNight() {
             const hill = side ? (side * 0.3 + placeNoise(Math.floor(x * scale / 2), 3, nightSeed) * 1.2) / scale : 0;
             let color = empty;
             if (y < horizonTop - hill) {
-                const cloud = clouds(x, y), isUnder = clouds(x, y - 1) <= 0;
+                const cloud = clouds(x, y), isUnder = cloudAbove[x] <= 0;
+                cloudAbove[x] = cloud;
                 const dx = x + 0.5 - moonX, dy = y + 0.5 - moonY, distance = Math.hypot(dx, dy);
                 // the moon lights the sky and the edges of the clouds around it
                 const glow = Math.exp(-Math.max(0, distance - radius) / (radius * 0.85));
@@ -183,9 +186,17 @@ const nightLoop = makeLoop(function (now) {
     drawWater();
 });
 
-new ResizeObserver(paintNight).observe(nightCanvas);
-window.addEventListener("themechange", paintNight);
+// it is far down, so it waits until the astronaut stands
+let isNightWatched = false;
+function watchNight() {
+    if (isNightWatched) return;
+    isNightWatched = true;
+    new ResizeObserver(paintNight).observe(nightCanvas);
+    window.addEventListener("themechange", paintNight);
+}
+pageShown.then(function () { setTimeout(whenQuiet, 2000, watchNight); });
 watchView(nightCanvas, function (isInView) {
+    if (isInView) watchNight();
     nightFooter.classList.toggle("is-awake", isInView);
     if (isInView) nightLoop.wake();
     else nightLoop.stop();

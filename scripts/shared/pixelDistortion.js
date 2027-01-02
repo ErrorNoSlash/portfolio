@@ -198,4 +198,11 @@ function addDistortion(frame) {
     if (image.complete && image.naturalWidth) usePicture();
 }
 
-document.querySelectorAll("[data-distort]").forEach(addDistortion);
+// a picture further down gets its canvas when you come near
+const distortObserver = new IntersectionObserver(function (entries) {
+    entries.filter(function (entry) { return entry.isIntersecting; }).forEach(function (entry) {
+        distortObserver.unobserve(entry.target);
+        addDistortion(entry.target);
+    });
+}, { rootMargin: "25%" });
+document.querySelectorAll("[data-distort]").forEach(function (frame) { distortObserver.observe(frame); });

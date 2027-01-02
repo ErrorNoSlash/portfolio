@@ -332,6 +332,13 @@
     color: var(--background);
 }
 
+/* the bar has room at its sides here, so the icons stop where its words do */
+@media (max-width: 960px) {
+    #contact .footer-links-icons {
+        right: var(--gutter);
+    }
+}
+
 @media (max-width: 340px) {
     #contact .footer-sign > span {
         display: none;

@@ -371,12 +371,13 @@ glitch.addEventListener("focusout", wakeGlitch);
 
 glitchProjects.forEach(function (project) {
     const image = new Image();
-    image.addEventListener("load", function () {
+    image.src = project.source;
+    // unpacked beside the page, so the cover keeps moving
+    image.decode().then(function () {
         project.image = image;
         prepareProject(project);
         wakeGlitch();
-    });
-    image.src = project.source;
+    }, function () { });
 });
 new ResizeObserver(sizeGlitch).observe(glitchStage);
 watchView(glitchStage, function (isInView) {
