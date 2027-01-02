@@ -78,7 +78,9 @@ function lightWords(words, progress) {
 
 // the width of the letters, 62 to 125
 function stretch(element, from, to, progress) {
-    element.style.fontStretch = (from + (to - from) * progress).toFixed(1) + "%";
+    // half a percent is too small to see, every step makes the browser measure the text again
+    const width = Math.round((from + (to - from) * progress) * 2) / 2 + "%";
+    if (element.style.fontStretch !== width) element.style.fontStretch = width;
 }
 
 document.documentElement.classList.add("can-move");

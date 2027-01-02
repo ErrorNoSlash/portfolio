@@ -9,7 +9,6 @@ function labelThemeButtons() {
         const text = light ? button.dataset.titleDark : button.dataset.titleLight;
         button.setAttribute("aria-label", text);
         button.title = text;
-        button.setAttribute("aria-pressed", String(light));
         button.setAttribute("aria-haspopup", light ? "false" : "dialog");
     });
 }
@@ -40,10 +39,13 @@ function switchTheme(theme, button) {
 
 // asks first, the site is made for dark
 function openThemeWarn(button) {
-    themeWarn = themeWarn || makeCard("theme", "dialog", button.dataset.warnHead, button.dataset.warnBody, [
-        cardAnswer(button.dataset.warnYes, function () { hideCard(themeWarn, true, true); switchTheme("light", button); }),
-        cardAnswer(button.dataset.warnNo, function () { hideCard(themeWarn, true); }, true)
-    ]);
+    if (!themeWarn) {
+        themeWarn = makeCard("theme", "dialog", button.dataset.warnHead, button.dataset.warnBody, [
+            cardAnswer(button.dataset.warnYes, function () { hideCard(themeWarn, true, true); switchTheme("light", button); }),
+            cardAnswer(button.dataset.warnNo, function () { hideCard(themeWarn, true); }, true)
+        ]);
+        themeWarn.growing = makeGrowing(button, themeWarn);
+    }
     const box = button.getBoundingClientRect();
     themeWarn.style.top = Math.round(box.bottom + 10) + "px";
     themeWarn.style.right = Math.max(12, Math.round(window.innerWidth - box.right)) + "px";
@@ -62,7 +64,8 @@ themeButtons.forEach(function (button) {
 });
 
 document.addEventListener("click", function (e) {
-    if (themeWarn && !themeWarn.contains(e.target)) hideCard(themeWarn);
+    // at once when a new page comes, or it stands on top of the cover
+    if (themeWarn && !themeWarn.contains(e.target)) hideCard(themeWarn, false, isLeaving);
 });
 window.addEventListener("scroll", function () { hideCard(themeWarn); }, { passive: true });
 

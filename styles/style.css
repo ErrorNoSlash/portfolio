@@ -114,6 +114,11 @@ html::-webkit-scrollbar {
     display: none;
 }
 
+/* out of sight a canvas would still cost time in every frame */
+canvas {
+    content-visibility: auto;
+}
+
 /* very big screens and 4k: everything grows along */
 @media (min-width: 2033px) {
     html {
@@ -279,6 +284,13 @@ mark {
 @media (hover: hover) and (pointer: fine) {
     :is(.link-row, .icon-link):hover::after {
         transform: none;
+    }
+}
+
+/* a finger never fills them, and every inverted layer costs a phone time */
+@media (any-hover: none) {
+    :is(.button, .pill, .tab, .nav-tabs a, .theme-toggle, .lang-toggle, .link-row, .icon-link)::after {
+        display: none;
     }
 }
 
@@ -2752,7 +2764,8 @@ main:has(.is-alone) + .footer {
         transform 180ms var(--ease-out),
         visibility 180ms;
 
-    &.is-shown {
+    &.is-shown,
+    &.is-growing {
         opacity: 1;
         visibility: visible;
         transform: none;
@@ -2763,6 +2776,19 @@ main:has(.is-alone) + .footer {
         font-size: 1.25rem;
         line-height: 1.2;
     }
+}
+
+/* the frame that grows out of the button into the card (growing.js) */
+.menu-frame {
+    position: fixed;
+    inset: 0 auto auto 0;
+    margin: 0;
+    padding: 0;
+    border: var(--thick);
+    background: color-mix(in srgb, var(--background) var(--filled, 0%), transparent);
+    box-shadow: 6px 6px 0 var(--line-color);
+    overflow: hidden;
+    pointer-events: none;
 }
 
 /* the mail card stands in the corner, the light mode card is placed by theme.js */
@@ -2778,12 +2804,17 @@ main:has(.is-alone) + .footer {
 }
 
 /* PAGE TRANSITION: covers the page until the script takes over */
-.page-transition {
+.page-transition,
+.page-flip {
     position: fixed;
-    inset: 0;
+    inset: 0 0 auto;
     z-index: 1110;
-    width: 100%;
-    height: 100%;
+    /* as high as without the address bar of a phone, or the bottom comes loose when that moves */
+    height: 100vh;
+    height: 100lvh;
+}
+
+.page-transition {
     visibility: hidden;
 }
 
@@ -2795,7 +2826,7 @@ main:has(.is-alone) + .footer {
 }
 
 .is-arriving .page-transition {
-    background: var(--logo, none) 0 0 / 100% 100% no-repeat var(--cover);
+    background: var(--logo, none) 0 0 / 100% 100svh no-repeat var(--cover);
 }
 
 .is-loading .page-transition {
@@ -2804,13 +2835,11 @@ main:has(.is-alone) + .footer {
 
 /* the squares, one sheet that slides (pageFlip.js) */
 .page-flip {
-    position: fixed;
-    inset: 0;
-    z-index: 1110;
     overflow: hidden;
 
-    & > *,
-    & .flip-solid > div {
+    & .flip-solid,
+    & .flip-sheet,
+    & .flip-place {
         position: absolute;
         inset: 0;
         width: 100%;
@@ -2819,6 +2848,11 @@ main:has(.is-alone) + .footer {
 
     & .flip-solid {
         overflow: hidden;
+    }
+
+    /* the logo in the middle of what is always in sight */
+    & .flip-place {
+        height: 100svh;
     }
 
     & canvas {

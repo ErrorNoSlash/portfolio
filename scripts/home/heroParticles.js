@@ -21,6 +21,7 @@ let particleTotal = 0;
 let homeX, homeY, awayX, awayY, sizes, seeds, waves;
 let startX, startY;
 let particleWidth = 0, particleHeight = 0;
+let particleSharp = 1, particleRatio = 0;
 let particleStart = 0;
 let particlesApart = isInsidePreview ? 0 : 1, particlesLeave = 0;
 let particleMouse = null, mouseGlideX = 0, mouseGlideY = 0, mouseSpeed = 0;
@@ -130,10 +131,10 @@ function buildParticles() {
     particleHeight = height;
     measureFlag(gap);
 
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    particleCanvas.width = Math.round(width * ratio);
-    particleCanvas.height = Math.round(height * ratio);
-    particleContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+    // half the pixels of a very sharp phone, the blocks look the same
+    const sharp = window.devicePixelRatio || 1, ratio = sharp > 2 ? sharp / 2 : sharp;
+    particleSharp = ratio;
+    sharpenParticles(ratio);
     if (flagBox) drawFlag(ratio);
     moveFlag(false);
     particlesAwake = 1;
@@ -141,8 +142,20 @@ function buildParticles() {
     if (!isInsidePreview) particleLoop.wake();
 }
 
+// how many pixels the picture has
+function sharpenParticles(ratio) {
+    const width = Math.round(particleWidth * ratio), height = Math.round(particleHeight * ratio);
+    if (ratio === particleRatio && particleCanvas.width === width && particleCanvas.height === height) return;
+    particleRatio = ratio;
+    particleCanvas.width = width;
+    particleCanvas.height = height;
+    particleContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+}
+
 // one frame of all the particles
 function drawParticles(now, frames) {
+    // on phones less sharp while they fly, that keeps the scroll smooth
+    sharpenParticles(particlesLeave > 0 && isTouchScreen() ? 1 : particleSharp);
     particleContext.clearRect(0, 0, particleWidth, particleHeight);
     particleContext.fillStyle = "#fff";
     const reach = particleReach * Math.max(1, particleWidth / 1440);

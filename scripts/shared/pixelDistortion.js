@@ -198,11 +198,11 @@ function addDistortion(frame) {
     if (image.complete && image.naturalWidth) usePicture();
 }
 
-// a picture further down gets its canvas when you come near
+// a picture further down gets its canvas when you come near, in a quiet moment so the scroll goes on
 const distortObserver = new IntersectionObserver(function (entries) {
     entries.filter(function (entry) { return entry.isIntersecting; }).forEach(function (entry) {
         distortObserver.unobserve(entry.target);
-        addDistortion(entry.target);
+        whenQuiet(function () { addDistortion(entry.target); });
     });
-}, { rootMargin: "25%" });
+}, { rootMargin: "100%" });
 document.querySelectorAll("[data-distort]").forEach(function (frame) { distortObserver.observe(frame); });

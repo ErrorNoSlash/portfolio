@@ -5,6 +5,7 @@ const nightFooter = nightCanvas.parentElement;
 const nightHead = nightFooter.querySelector(".band-head");
 const nightWave = 1.1; // how many times a second the water comes back to the same place
 const nightRipple = 4; // how far a row of water slides in front, in pixels
+const nightWaveStep = 2 * Math.cos(0.15);
 const nightSeed = 7;
 const nightDither = [0.125, 0.625, 0.875, 0.375];
 // how light the bands of the sky and the water are, from top to bottom
@@ -82,22 +83,24 @@ function paintNight() {
     const horizonTop = Math.round((horizon - 0.025) * nightRows), stretch = 0.61 / horizon;
     waterStart = Math.round((horizon + 0.022) * nightRows);
 
-    function clouds(x, y) {
+    // how many more clouds a row has
+    function cloudsIn(y) {
         const height = y / nightRows * stretch;
-        const more = cloudBands.reduce(function (sum, [amount, middleAt, thick]) { return sum + amount * Math.exp(-Math.pow((height - middleAt) / thick, 2)); }, 0);
-        return cloudNoise(x * scale * 0.03, y * scale * 0.16, nightSeed + 3) - 0.702 + more;
+        return cloudBands.reduce(function (sum, [amount, middleAt, thick]) { return sum + amount * Math.exp(-Math.pow((height - middleAt) / thick, 2)); }, 0);
     }
 
+    function cloudAt(x, y, more) { return cloudNoise(x * scale * 0.03, y * scale * 0.16, nightSeed + 3) - 0.702 + more; }
+
     // the cloud one pixel higher, for its lit edge
-    const cloudAbove = Array.from({ length: nightColumns }, function (nothing, x) { return clouds(x, -1); });
+    const above = cloudsIn(-1), cloudAbove = Array.from({ length: nightColumns }, function (nothing, x) { return cloudAt(x, -1, above); });
     for (let y = 0; y < waterStart; y++) {
-        const band = bandAt(skyBands, y / nightRows * stretch);
+        const band = bandAt(skyBands, y / nightRows * stretch), more = cloudsIn(y);
         for (let x = 0; x < nightColumns; x++) {
             const side = Math.max(0, 14 - Math.min(x, nightColumns - 1 - x) * scale);
             const hill = side ? (side * 0.3 + placeNoise(Math.floor(x * scale / 2), 3, nightSeed) * 1.2) / scale : 0;
             let color = empty;
             if (y < horizonTop - hill) {
-                const cloud = clouds(x, y), isUnder = cloudAbove[x] <= 0;
+                const cloud = cloudAt(x, y, more), isUnder = cloudAbove[x] <= 0;
                 cloudAbove[x] = cloud;
                 const dx = x + 0.5 - moonX, dy = y + 0.5 - moonY, distance = Math.hypot(dx, dy);
                 // the moon lights the sky and the edges of the clouds around it
@@ -163,9 +166,14 @@ function drawWater() {
     const rows = nightRows - waterStart, turn = nightTime * nightWave * Math.PI * 2, mouse = nightMouse * nightColumns, width = 0.12 * nightColumns;
     for (let row = 0; row < rows; row++) {
         const y = waterStart + row, size = nightRipple * (0.4 + 0.6 * row / rows);
-        const slide = size * (Math.sin(y * 2.4 + turn) + 0.5 * Math.sin(y * 1.1 - 2 * turn + 1.3));
+        const slide = size * (Math.sin(y * 2.4 + turn) + 0.5 * Math.sin(y * 1.1 - 2 * turn + 1.3)), start = y * 0.7 - 3 * turn;
+        // a wave along the row: every next point follows from the two before it, much cheaper than a sine each
+        let before = Math.sin(start - 0.15), here = Math.sin(start);
         for (let x = 0; x < nightColumns; x++) {
-            let shift = slide + size * 0.4 * Math.sin(x * 0.15 + y * 0.7 - 3 * turn);
+            let shift = slide + size * 0.4 * here;
+            const next = nightWaveStep * here - before;
+            before = here;
+            here = next;
             if (nightStir > 0.01) shift *= 1 + 3 * nightStir * (1 + 0.8 * nightPress) * Math.exp(-Math.pow((x - mouse) / width, 2));
             waterPixels[row * nightColumns + x] = waterSource[row * nightColumns + clamp(x - Math.round(shift), 0, nightColumns - 1)];
         }

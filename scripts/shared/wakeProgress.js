@@ -6,6 +6,7 @@ const wakeFall = 6.5;
 const wakeBars = [];
 const wakeEnergy = [];
 let wakeAt = 0;
+let wakeOn = -1; // how many bars are filled
 let wakeWidth = 0;
 let wakeSpeed = 0;
 let wakeTime = performance.now();
@@ -46,14 +47,18 @@ const wakeLoop = makeLoop(function () {
     const from = Math.round(wakeAt * last);
     const to = Math.round(at * last);
     wakeAt = at;
-    wakeBars.forEach(function (bar, index) { bar.classList.toggle("is-on", at > 0 && index <= to); });
 
     const percent = Math.round(at * 100);
-    wakeNumber.textContent = percent;
-    wakeTrack.setAttribute("aria-valuenow", percent);
-    wakeTrack.setAttribute("aria-valuetext", percent + "%");
+    if (wakeNumber.textContent !== String(percent)) {
+        wakeNumber.textContent = percent;
+        wakeTrack.setAttribute("aria-valuenow", percent);
+        wakeTrack.setAttribute("aria-valuetext", percent + "%");
+    }
 
-    if (from === to) return false;
+    const on = at > 0 ? to + 1 : 0;
+    if (on === wakeOn) return false;
+    wakeOn = on;
+    wakeBars.forEach(function (bar, index) { bar.classList.toggle("is-on", index < on); });
     const push = 1 - Math.exp(-wakeSpeed / 350);
     for (let index = Math.min(from, to); index <= Math.max(from, to); index++) {
         wakeEnergy[index] = Math.max(wakeEnergy[index], push);
@@ -76,6 +81,7 @@ function buildWake() {
         wakeBars.pop().remove();
         wakeEnergy.pop();
     }
+    wakeOn = -1;
     wakeLoop.wake();
 }
 

@@ -1,5 +1,5 @@
 /*a circle opens in a button where the mouse comes in*/
-const revealTargets = ".button, .pill, .tab, .nav-tabs a, .theme-toggle, .lang-toggle, .star-button";
+const revealTargets = ".button, .pill, .tab, .nav-tabs a, .theme-toggle, .lang-toggle, .star-button, .qr-button, .qr-close";
 const revealTime = 450;
 
 // puts the circle under the mouse and works out its size

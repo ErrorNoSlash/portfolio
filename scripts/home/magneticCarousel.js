@@ -133,6 +133,8 @@ bars.forEach(function (bar) {
     bar.button.addEventListener("focus", function () {
         if (openBar || !bar.button.matches(":focus-visible")) return;
         pointAt(bar);
+        // with the name and the story under it
+        magnet.parentElement.scrollIntoView({ block: "nearest" });
     });
     bar.button.addEventListener("blur", function () { if (!openBar) restBars(); });
 });

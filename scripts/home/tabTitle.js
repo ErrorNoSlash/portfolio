@@ -53,4 +53,5 @@ function tick() {
     setTimeout(tick, delay);
 }
 
-if (!isInsidePreview) tick();
+// phones and tablets show no title
+if (!isInsidePreview && !isTouchScreen()) tick();

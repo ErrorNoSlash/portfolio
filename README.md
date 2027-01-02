@@ -232,6 +232,7 @@ The main colours (`:root` in `styles/style.css`, the light theme under `:root[da
     │   ├── popupMorph.js       # the panel grows out of its button (shared)
     │   ├── themeReveal.js      # the circle of new colours (shared)
     │   ├── card.js             # the small cards (shared)
+    │   ├── growing.js          # a box that grows out of its button (shared)
     │   ├── copy.js             # copy buttons (shared)
     │   ├── mailHint.js         # offers mail.html when a mail link opens nothing
     │   ├── signature.js        # the signature in the footer that writes itself

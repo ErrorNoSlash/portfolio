@@ -16,9 +16,10 @@ function closeNight(isClosed) {
     if (!isClosed) return setNight(false);
     nightTimer = setTimeout(function () {
         nightTimer = null;
-        setNight(true);
+        // these measure the page, after the change that takes much longer
         titleWave.wave();
         sign(nightSection.querySelector(".signature"));
+        setNight(true);
     }, nightSection.querySelector(".appear") ? appearWait + 350 : 150);
 }
 

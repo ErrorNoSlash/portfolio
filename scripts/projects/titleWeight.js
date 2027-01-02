@@ -18,21 +18,28 @@ function makeThinTitle(title) {
         });
     }
 
-    // how much wider a thin letter has to be to fill the place of a thick one
-    function thinScale(letter) {
-        const probe = document.createElement("span");
-        probe.className = "letter-probe";
-        probe.textContent = letter;
-        title.append(probe);
-        const thick = probe.getBoundingClientRect().width;
-        probe.style.fontWeight = thinWeight;
-        const thin = probe.getBoundingClientRect().width;
-        probe.remove();
-        return thick / thin;
+    // every letter once more, to measure it
+    function probeLetters(weight) {
+        return [...text].map(function (letter) {
+            const probe = document.createElement("span");
+            probe.className = "letter-probe";
+            probe.style.fontWeight = weight;
+            probe.textContent = letter;
+            return probe;
+        });
+    }
+
+    // how much wider a thin letter has to be to fill the place of a thick one, all in one go
+    function thinScales() {
+        const thick = probeLetters(""), thin = probeLetters(thinWeight);
+        title.append(...thick, ...thin);
+        const scales = thick.map(function (probe, index) { return probe.getBoundingClientRect().width / thin[index].getBoundingClientRect().width; });
+        [...thick, ...thin].forEach(function (probe) { probe.remove(); });
+        return scales;
     }
 
     function split() {
-        const widths = letterWidths(), scales = [...text].map(thinScale), pieces = document.createDocumentFragment();
+        const widths = letterWidths(), scales = thinScales(), pieces = document.createDocumentFragment();
         let word = null;
         [...text].forEach(function (letter, index) {
             if (letter === " ") {
